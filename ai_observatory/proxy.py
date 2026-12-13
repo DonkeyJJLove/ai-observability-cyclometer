@@ -39,6 +39,8 @@ _MAX_HEADERS = 32768
 _MAX_HEADER_LINE = 8192
 _MAX_TARGET = 8192
 _IO_POLL_INTERVAL = 0.05
+_OVERLOAD_IO_TIMEOUT = 0.25
+_MAX_OVERLOAD_DRAIN_BYTES = 65536
 _TOKEN = re.compile(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+\Z", re.ASCII)
 _METHOD = re.compile(r"[A-Z]{1,16}\Z", re.ASCII)
 _DIGITS = re.compile(r"[0-9]{1,20}\Z", re.ASCII)
@@ -728,9 +730,29 @@ class MarkerProxy:
             "HTTP/1.1 503 Service Unavailable\r\nContent-Type: application/json\r\n"
             f"Content-Length: {len(body)}\r\nConnection: close\r\n{TRACE_HEADER}: {trace}\r\n\r\n"
         ).encode("ascii") + body
+        deadline = time.monotonic() + _OVERLOAD_IO_TIMEOUT
         try:
-            request.settimeout(0.25)
+            request.settimeout(_OVERLOAD_IO_TIMEOUT)
             request.sendall(packet)
+            # Admission happens before reading the HTTP request. An immediate
+            # close with unread input can reset the connection and discard the
+            # 503 at the peer. Half-close, then drain without another worker or
+            # parsing/forwarding the rejected request. One absolute I/O deadline
+            # and a byte cap also bound clients that keep sending or stay idle.
+            request.shutdown(socket.SHUT_WR)
+            drained = 0
+            while drained < _MAX_OVERLOAD_DRAIN_BYTES and not self._stopping.is_set():
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    break
+                request.settimeout(min(_IO_POLL_INTERVAL, remaining))
+                try:
+                    chunk = request.recv(min(4096, _MAX_OVERLOAD_DRAIN_BYTES - drained))
+                except TimeoutError:
+                    continue
+                if not chunk:
+                    break
+                drained += len(chunk)
         except OSError:
             pass
 

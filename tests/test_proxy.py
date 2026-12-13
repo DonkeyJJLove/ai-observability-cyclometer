@@ -423,15 +423,108 @@ class ProxyTests(unittest.TestCase):
         with owned_backend() as backend, MarkerProxy([backend["url"]], KEY, lambda e: None, max_inflight=1, timeout=2) as proxy:
             first = threading.Thread(target=lambda: results.append(request(proxy, target="/blocked")))
             first.start()
-            self.assertTrue(backend["entered"].wait(1))
-            self.assertEqual(request(proxy)[0], 503)
-            self.assertEqual(proxy.stats()["active"], 1)
-            self.assertEqual(proxy.stats()["overloaded"], 1)
-            backend["release"].set()
-            first.join(timeout=2)
+            try:
+                self.assertTrue(backend["entered"].wait(1))
+                self.assertEqual(request(proxy)[0], 503)
+                self.assertEqual(proxy.stats()["active"], 1)
+                self.assertEqual(proxy.stats()["overloaded"], 1)
+            finally:
+                backend["release"].set()
+                first.join(timeout=2)
             self.assertFalse(first.is_alive())
             self.assertEqual(results[0][0], 200)
             self.assertEqual(len(backend["records"]), 1)
+
+    def test_overload_response_survives_request_arriving_after_half_close(self):
+        results, events = [], []
+        drain_started = threading.Event()
+
+        class DrainProbe:
+            def __init__(self, raw):
+                self.raw = raw
+
+            def __getattr__(self, name):
+                return getattr(self.raw, name)
+
+            def recv(self, size):
+                drain_started.set()
+                return self.raw.recv(size)
+
+        with owned_backend() as backend, MarkerProxy([backend["url"]], KEY, events.append, max_inflight=1, timeout=2) as proxy:
+            original_overload = proxy._overload
+            first = threading.Thread(target=lambda: results.append(request(proxy, target="/blocked")))
+            first.start()
+            try:
+                self.assertTrue(backend["entered"].wait(1))
+                with patch.object(proxy, "_overload", lambda connection: original_overload(DrainProbe(connection))):
+                    with socket.create_connection(proxy.address, timeout=2) as client:
+                        self.assertTrue(drain_started.wait(1))
+                        client.sendall(b"GET /must-not-dispatch HTTP/1.1\r\n")
+                        client.sendall(b"Host: local\r\nConnection: close\r\n\r\n")
+                        client.shutdown(socket.SHUT_WR)
+                        response = http.client.HTTPResponse(client)
+                        try:
+                            response.begin()
+                            self.assertEqual(response.status, 503)
+                            self.assertEqual(json.loads(response.read()), {"error": "concurrency_limit"})
+                        finally:
+                            response.close()
+                self.assertEqual(proxy.stats()["active"], 1)
+                self.assertEqual(proxy.stats()["overloaded"], 1)
+                self.assertEqual(len(backend["records"]), 1)
+                refusals = [event for event in events if event["outcome"] == "concurrency_limit"]
+                self.assertEqual(len(refusals), 1)
+                self.assertTrue(verify_event(refusals[0], TRUST)["verified"])
+            finally:
+                backend["release"].set()
+                first.join(timeout=2)
+            self.assertFalse(first.is_alive())
+            self.assertEqual(results[0][0], 200)
+
+    def test_overload_drain_has_shared_deadline_byte_limit_and_stop_check(self):
+        for boundary in ("deadline", "bytes", "stop"):
+            with self.subTest(boundary=boundary):
+                clock = [0.0]
+                proxy = MarkerProxy(["http://127.0.0.1:1"], KEY, lambda e: None)
+
+                class Incoming:
+                    def __init__(self):
+                        self.received = 0
+                        self.reads = 0
+                        self.shutdown_modes = []
+
+                    def settimeout(self, value):
+                        self.timeout = value
+
+                    def sendall(self, packet):
+                        if boundary == "deadline":
+                            clock[0] += 0.20
+
+                    def shutdown(self, how):
+                        self.shutdown_modes.append(how)
+                        if boundary == "stop":
+                            proxy._stopping.set()
+
+                    def recv(self, size):
+                        self.reads += 1
+                        if self.reads > 100:
+                            raise AssertionError("overload drain did not terminate")
+                        if boundary == "deadline":
+                            clock[0] += self.timeout
+                        self.received += size
+                        return b"x" * size
+
+                incoming = Incoming()
+                with patch("ai_observatory.proxy.time.monotonic", side_effect=lambda: clock[0]):
+                    proxy._overload(incoming)
+                self.assertEqual(incoming.shutdown_modes, [socket.SHUT_WR])
+                if boundary == "deadline":
+                    self.assertLessEqual(clock[0], 0.25)
+                    self.assertEqual(incoming.reads, 1)
+                elif boundary == "bytes":
+                    self.assertEqual(incoming.received, 65536)
+                else:
+                    self.assertEqual(incoming.reads, 0)
 
     def test_stop_interrupts_upstream_body_wait_and_is_idempotent(self):
         outcomes = []
