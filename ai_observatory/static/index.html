@@ -2,7 +2,7 @@
 <html lang="pl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Observability Cyclometer</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
 <body>
-<header><div><span class="eyebrow">LOCAL DEFENSIVE OBSERVABILITY</span><h1>AI Observability<br><em>Cyclometer</em></h1><p>Relacje, ślady wykonania i granice wiedzy o aktywności AI.</p></div><span class="version">0.1.1 · LOCAL</span></header>
+<header><div><span class="eyebrow">LOCAL DEFENSIVE OBSERVABILITY</span><h1>AI Observability<br><em>Cyclometer</em></h1><p>Relacje, ślady wykonania i granice wiedzy o aktywności AI.</p></div><span class="version">0.1.2 · LOCAL</span></header>
 <main>
 <section class="access panel"><label for="token">Token operatora <small>z pliku api-token.txt w prywatnym katalogu stanu</small></label><div class="row"><input id="token" type="password" autocomplete="off" placeholder="Token pozostaje w tej karcie przeglądarki"><button id="connect">Połącz</button><button id="disconnect" class="secondary">Wyczyść token</button></div><p id="message" role="status">Podaj token, aby otworzyć własne dane.</p></section>
 <section class="metrics" aria-label="Stan systemu"><article><span>Zdarzenia</span><strong id="event-count">—</strong><small>trwały zapis</small></article><article><span>Sprawy</span><strong id="case-count">—</strong><small>oceny z dowodami</small></article><article><span>Wywołania modelu</span><strong id="call-count">—</strong><small id="call-budget">budżet godzinowy</small></article><article><span>Tokeny</span><strong id="token-count">—</strong><small>wyłącznie raportowane przez model</small></article></section>

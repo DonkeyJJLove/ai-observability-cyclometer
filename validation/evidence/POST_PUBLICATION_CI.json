@@ -3,7 +3,7 @@
   "base_commit": "b16acd67ff8fd13b455e5afb45b28d9acf9f9946",
   "patch_commit": "277ef6391bf482b11005b487dd3bfc1ae7607743",
   "patch_branch": "fix/windows-overload-close",
-  "patch_status": "PATCH_CANDIDATE",
+  "patch_status": "MERGED",
   "new_model_qualification": "NOT_RUN",
   "first_ci_run_id": 49165447092,
   "patch_ci_run_id": 49166101688,
@@ -40,6 +40,10 @@
   "qualification_v2": {
     "status": "PASS",
     "gates_passed": 17,
-    "source_bound_to_commit": "b16acd67ff8fd13b455e5afb45b28d9acf9f9946"
-  }
+    "source_bound_to_commit": "b16acd67ff8fd13b455e5afb45b28d9acf9f9946",
+    "applies_to_version": "0.1.1"
+  },
+  "maintenance_version": "0.1.2",
+  "merge_commit": "de413e16ba6124ec61ba25154894e4d49d1bf970",
+  "pull_request": 1
 }

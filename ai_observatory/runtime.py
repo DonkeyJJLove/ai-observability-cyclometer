@@ -165,7 +165,7 @@ class Runtime:
     def status(self):
         with self.health_lock:
             health = json.loads(json.dumps(self.health))
-        return {"product": "AI Observability Cyclometer", "version": "0.1.1",
+        return {"product": "AI Observability Cyclometer", "version": "0.1.2",
                 "uptime_seconds": round(time.monotonic() - self.started, 3),
                 "store": self.store.stats(), "checkpoint": self.store.checkpoint(),
                 "model": {"enabled": self.client is not None, "endpoint": self.config["model_url"],

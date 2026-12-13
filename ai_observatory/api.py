@@ -115,7 +115,7 @@ class APIServer:
                     return
                 parsed = urlsplit(self.path)
                 if parsed.path == "/health":
-                    return self._reply(200, {"status": "ok", "product": "ai-observability-cyclometer", "version": "0.1.1"})
+                    return self._reply(200, {"status": "ok", "product": "ai-observability-cyclometer", "version": "0.1.2"})
                 assets = {"/": ("index.html", "text/html; charset=utf-8"),
                           "/app.js": ("app.js", "text/javascript; charset=utf-8"),
                           "/style.css": ("style.css", "text/css; charset=utf-8")}
