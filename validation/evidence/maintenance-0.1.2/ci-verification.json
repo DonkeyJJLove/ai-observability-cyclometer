@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "source_commit": "7da26e6748d3ec26373978833d8dd06a0556874f",
+  "version": "0.1.2",
+  "run_id": 49170565173,
+  "run_url": "https://github.com/DonkeyJJLove/ai-observability-cyclometer/actions/runs/49170565173",
+  "status": "PASS",
+  "jobs": [
+    {
+      "job_id": 151260154028,
+      "name": "product (ubuntu-latest, 3.13)",
+      "status": "PASS",
+      "tests_run": 108,
+      "passed": 108,
+      "skipped": 0,
+      "seconds": 7.733,
+      "installed_cli_version": "0.1.2",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "success"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "success"
+        },
+        {
+          "name": "Install package",
+          "status": "success"
+        },
+        {
+          "name": "Verify installed CLI",
+          "status": "success"
+        },
+        {
+          "name": "Product properties and integration",
+          "status": "success"
+        },
+        {
+          "name": "Exhaustive development model",
+          "status": "success"
+        },
+        {
+          "name": "Publication file hygiene",
+          "status": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "job_id": 151260154110,
+      "name": "product (ubuntu-latest, 3.11)",
+      "status": "PASS",
+      "tests_run": 108,
+      "passed": 108,
+      "skipped": 0,
+      "seconds": 5.246,
+      "installed_cli_version": "0.1.2",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "success"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "success"
+        },
+        {
+          "name": "Install package",
+          "status": "success"
+        },
+        {
+          "name": "Verify installed CLI",
+          "status": "success"
+        },
+        {
+          "name": "Product properties and integration",
+          "status": "success"
+        },
+        {
+          "name": "Exhaustive development model",
+          "status": "success"
+        },
+        {
+          "name": "Publication file hygiene",
+          "status": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "job_id": 151260154177,
+      "name": "product (windows-latest, 3.11)",
+      "status": "PASS",
+      "tests_run": 108,
+      "passed": 107,
+      "skipped": 1,
+      "seconds": 14.99,
+      "installed_cli_version": "0.1.2",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "success"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "success"
+        },
+        {
+          "name": "Install package",
+          "status": "success"
+        },
+        {
+          "name": "Verify installed CLI",
+          "status": "success"
+        },
+        {
+          "name": "Product properties and integration",
+          "status": "success"
+        },
+        {
+          "name": "Exhaustive development model",
+          "status": "success"
+        },
+        {
+          "name": "Publication file hygiene",
+          "status": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "job_id": 151260154192,
+      "name": "product (windows-latest, 3.13)",
+      "status": "PASS",
+      "tests_run": 108,
+      "passed": 107,
+      "skipped": 1,
+      "seconds": 18.638,
+      "installed_cli_version": "0.1.2",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "success"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "success"
+        },
+        {
+          "name": "Install package",
+          "status": "success"
+        },
+        {
+          "name": "Verify installed CLI",
+          "status": "success"
+        },
+        {
+          "name": "Product properties and integration",
+          "status": "success"
+        },
+        {
+          "name": "Exhaustive development model",
+          "status": "success"
+        },
+        {
+          "name": "Publication file hygiene",
+          "status": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "success"
+        }
+      ]
+    }
+  ],
+  "qualification_scope": "Functional tests, development structural model, package installation and publication hygiene. No new model qualification."
+}

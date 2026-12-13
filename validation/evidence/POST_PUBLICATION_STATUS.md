@@ -8,7 +8,11 @@ Kwalifikacja v2 wersji 0.1.1 zaliczyła 17/17 bramek, a łączny pomiar par wyka
 
 [Poprawka w PR #1](https://github.com/DonkeyJJLove/ai-observability-cyclometer/pull/1) stosuje ograniczone etapowe zamknięcie połączenia, zachowuje ścisłe wymaganie 503 i limit równoległych żądań. Została scalona do `main` w [commicie de413e1](https://github.com/DonkeyJJLove/ai-observability-cyclometer/commit/de413e16ba6124ec61ba25154894e4d49d1bf970). [CI poprawki](https://github.com/DonkeyJJLove/ai-observability-cyclometer/actions/runs/49166101688) zaliczyło 4/4 warianty: po 108 testów; na Windows w każdym wariancie 107 zaliczonych i jedno zamierzone pominięcie POSIX. Dane podsumowuje [POST_PUBLICATION_CI.json](POST_PUBLICATION_CI.json).
 
-Przygotowywana wersja 0.1.2 jest poprawką utrzymaniową i zawiera zmieniony kod transportu. Nowa kwalifikacja modelowa ma status **NOT_RUN**; wynik 17/17 oraz pomiar tokenów v2 nie zostały przypisane do zmienionego kodu. Historyczna nazwa [PATCH_CANDIDATE.md](../../PATCH_CANDIDATE.md) pozostaje zachowana, lecz opis dotyczy już scalonej poprawki. Wskazany przebieg CI sprawdza poprawkę przed scaleniem; nie jest potwierdzeniem końcowego CI wersji 0.1.2 ani jej wdrożenia na MOON.
+Wersja 0.1.2 jest poprawką utrzymaniową i zawiera zmieniony kod transportu. Nowa kwalifikacja modelowa ma status **NOT_RUN**; wynik 17/17 oraz pomiar tokenów v2 nie zostały przypisane do zmienionego kodu. Historyczna nazwa [PATCH_CANDIDATE.md](../../PATCH_CANDIDATE.md) pozostaje zachowana, lecz opis dotyczy już scalonej poprawki. Wskazany przebieg CI sprawdza poprawkę przed scaleniem. Końcową weryfikację opisuje następna sekcja.
+
+## Weryfikacja 0.1.2 po scaleniu
+
+[Commit 7da26e6](https://github.com/DonkeyJJLove/ai-observability-cyclometer/commit/7da26e6748d3ec26373978833d8dd06a0556874f) przeszedł [końcowe CI](https://github.com/DonkeyJJLove/ai-observability-cyclometer/actions/runs/49170565173): 4/4 warianty, Ubuntu po 108 zaliczonych testów, Windows po 107 zaliczonych i jednym przewidzianym pominięciu, łącznie po 108. Na MOON zbudowano i zainstalowano 0.1.2 w oddzielnym środowisku; pełny zestaw z izolacją interpretera zaimportował zainstalowany pakiet i uzyskał 107 zaliczeń oraz jedno przewidziane pominięcie. Wszystkie 23 pliki kodu i zasobów odpowiadały natywnemu checkoutowi wskazanego commitu. [Pokwitowanie i pełny log](maintenance-0.1.2/README.md) dokumentują instalację i jej zakres. Weryfikacja nie wykonywała nowych wywołań rzeczywistych modeli.
 
 ## Polska dokumentacja
 

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "version": "0.1.2",
+  "source_commit": "7da26e6748d3ec26373978833d8dd06a0556874f",
+  "source_tree": "14085b0453ba5336ee20c73e6d8f5ba3db0f8bbc",
+  "host": "MOON",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.13 (main, May 10 2026, 19:31:06) [MSC v.1944 64 bit (AMD64)]",
+  "cli_version": "0.1.2",
+  "package_metadata_version": "0.1.2",
+  "installed_files_match_source": true,
+  "installed_files": [
+    {
+      "path": "__init__.py",
+      "sha256": "9bf7c35c8f980ab79268e8eff38fb29c4b91c1abbf785958825b0e699e9efe4b"
+    },
+    {
+      "path": "__main__.py",
+      "sha256": "482b8693e2fe6dbd732e3d7961e03827d3efa187bad11d29da188be580ebbeea"
+    },
+    {
+      "path": "adapters.py",
+      "sha256": "d0c793ee664bb7cb57f5d47b15372837e273dbcfdbf011b29afabcafd5c27618"
+    },
+    {
+      "path": "analyst.py",
+      "sha256": "7c880659d5d0c5f112719b0b1e7c440bbb2ecc84566a9e93f8070448b0d3fca3"
+    },
+    {
+      "path": "api.py",
+      "sha256": "ee0021232d573e713fb3522e44c5621229fa26563c5acb3b74525e6e2962ba6b"
+    },
+    {
+      "path": "cli.py",
+      "sha256": "fcd7cb861d38be8467ff701e0311b0e55746c5bdc89dedac8efa911d4288d915"
+    },
+    {
+      "path": "config.py",
+      "sha256": "53bd700a6cad9587c8f6b465bb9f3ac8f63b1b873c7e2775bf39ac220fa6ab27"
+    },
+    {
+      "path": "cyclometer.py",
+      "sha256": "45cb5fb8f967a881564900e53cc7a83169822e6159cf42c525eeebec45395ced"
+    },
+    {
+      "path": "events.py",
+      "sha256": "815a60af0d064ace38f080fd84cb4bfe5952d41a5371377d904db30f6e06c8cf"
+    },
+    {
+      "path": "llm.py",
+      "sha256": "14122126d6fc64c7ffebbd53fa31e74a1cb64568dd0c27edded7ccabf459748f"
+    },
+    {
+      "path": "locking.py",
+      "sha256": "8caa478f73c6f47b5368122e1c2e7b0e22dc4713cb2faeecc2e8b813baae741b"
+    },
+    {
+      "path": "markers.py",
+      "sha256": "2b543424f509d6145d10af06c5ba45d74ea659be8dcf0a53b8bf860943fd8ce9"
+    },
+    {
+      "path": "perception.py",
+      "sha256": "3901fb81efff96d6142233c7c789f6cb2c7840c34948431ad3f0a6758c504797"
+    },
+    {
+      "path": "provenance.py",
+      "sha256": "f0f62ba96899fe55a6a0c7cab758ce62f35a9b668076fab5da43d8c41e38de86"
+    },
+    {
+      "path": "proxy.py",
+      "sha256": "d35e76216e2db6c7ad3b8c07922f11fa83daf1ac6eb77d28612922a651135b9c"
+    },
+    {
+      "path": "response_schema.py",
+      "sha256": "3e020b80f55db49c81a72f95e779d4e906d22a2e79e237e472628f4ab09ad729"
+    },
+    {
+      "path": "runtime.py",
+      "sha256": "d341379b448ff64e19bf86ea1170feeb6cda23531ce330ca34d253a77499c3bf"
+    },
+    {
+      "path": "security.py",
+      "sha256": "2ec1d613b378a9fd4d97c59a0595ec468b16bef33f6e211c587413936d22039a"
+    },
+    {
+      "path": "static/app.js",
+      "sha256": "068f0b458913aa013dd12c8723a18b6ebfaae5b2f29dbb09d7bcb75c7e6e25de"
+    },
+    {
+      "path": "static/index.html",
+      "sha256": "78cf30908825efa73872a2e099840948284776de22770b7fecd372ac64d8faa3"
+    },
+    {
+      "path": "static/style.css",
+      "sha256": "43ec4bd76c682390712209bee47c4e9dedca713e72249953e9a322113912d40d"
+    },
+    {
+      "path": "store.py",
+      "sha256": "503644578919d0bd5354250c5af00c5ea9e9395243fdc3f48ce5cca3f0dffa96"
+    },
+    {
+      "path": "tracking.py",
+      "sha256": "84c12ecba6ec036ed16cd9c02b318381e9cd1d0a10b4112734f9db4fa85bcf85"
+    }
+  ],
+  "tests": {
+    "run": 108,
+    "passed": 107,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 1,
+    "skip_reasons": [
+      "Windows ACL branch must be checked by native acceptance"
+    ],
+    "seconds": 7.134955999994418
+  },
+  "test_import_scope": "installed package in isolated Python; test modules from pinned repository source",
+  "native_log_sha256": "368bc8006453410e9e7c0bf86440beda3f475842f25fcaa95ef4ae6ef436f296",
+  "wheel": {
+    "filename": "ai_observability_cyclometer-0.1.2-py3-none-any.whl",
+    "sha256": "041844736087b440da344a6026a3012281d8165f56c45fcabf6be91a8d29e4af",
+    "bytes": 100741
+  },
+  "new_model_qualification": "NOT_RUN",
+  "new_real_model_calls": 0,
+  "deployment_scope": "installed side by side and verified; no persistent application service started",
+  "baseline_environment": "venv-v2 and source-v2r4 retained"
+}

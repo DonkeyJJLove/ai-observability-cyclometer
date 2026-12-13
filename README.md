@@ -16,7 +16,9 @@ Materiały dopuszczonego wydania znajdują się w [validation/evidence](validati
 
 ## Stan wydania i dokumentacja
 
-Gałąź `main` zawiera [scaloną poprawkę transportu z PR #1](https://github.com/DonkeyJJLove/ai-observability-cyclometer/pull/1), przeznaczoną do wydania utrzymaniowego 0.1.2. [Stan po publikacji](validation/evidence/POST_PUBLICATION_STATUS.md) opisuje błąd ujawniony przez CI Windows, naprawę i jej zaliczone 4/4 warianty CI. Historyczne 17/17 bramek i 21,23% oszczędności tokenów dotyczą zamrożenia wersji 0.1.1 przy commicie `b16acd67ff8fd13b455e5afb45b28d9acf9f9946`; nowa kwalifikacja modelowa ma status **NOT_RUN**. [Pełny opis mechanizmów z diagramami](validation/evidence/Mechanizmy_obserwacji_i_powstawanie_przewagi.md) wyjaśnia powstawanie przewagi.
+**Aktualna wersja kodu: 0.1.2.** [PR #1](https://github.com/DonkeyJJLove/ai-observability-cyclometer/pull/1) został scalony do `main`. [Weryfikacja po scaleniu](validation/evidence/maintenance-0.1.2/README.md) potwierdza 4/4 warianty końcowego CI i sprawdzoną instalację na MOON. [Stan po publikacji](validation/evidence/POST_PUBLICATION_STATUS.md) zachowuje historię wykrycia i naprawienia problemu na Windows.
+
+Historyczne 17/17 bramek i 21,23% redukcji tokenów dotyczą zamrożenia wersji 0.1.1 przy commicie `b16acd67ff8fd13b455e5afb45b28d9acf9f9946`; nowa kwalifikacja modelowa ma status **NOT_RUN**. [Pełny opis mechanizmów z diagramami](validation/evidence/Mechanizmy_obserwacji_i_powstawanie_przewagi.md) wyjaśnia powstawanie przewagi.
 
 ## Praktyczne zastosowania
 

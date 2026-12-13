@@ -24,7 +24,7 @@ Praktyczne zastosowanie to nadzór nad własnymi instrumentowanymi agentami i us
 
 Obecna wersja wspiera obserwację i decyzję operatora. Pomiar opóźnień, niezależne dane terenowe, porównanie z dobrze przygotowaną analizą deterministyczną i prostszą kompresją oraz skuteczność automatycznej prewencji pozostają kolejnymi etapami. Nie przeprowadzono też niezależnego rankingu zdolności dwóch użytych modeli. Udowodniona asymetria informacji nie jest ogólną gwarancją pokonania silniejszego wrogiego AI.
 
-Historia jest jawna także po publikacji. Pierwsze dodatkowe CI na Windows ujawniło problem dostarczania odpowiedzi przy przeciążeniu proxy. Poprawka przeszła wszystkie cztery warianty CI — Windows i Ubuntu, Python 3.11 i 3.13 — obejmujące po 108 testów; na Windows w każdym wariancie 107 zaliczono, a jeden test POSIX celowo pominięto. PR #1 został scalony do głównej gałęzi, a poprawka jest przeznaczona do wydania utrzymaniowego 0.1.2. Wynik 17/17 bramek i 21,23% oszczędności tokenów pozostaje przypisany do zamrożenia wersji 0.1.1. Nowa kwalifikacja modelowa ma status NOT_RUN; wcześniejszego wyniku nie przypisujemy automatycznie zmienionemu kodowi.
+Historia jest jawna także po publikacji. Pierwsze dodatkowe CI na Windows ujawniło problem dostarczania odpowiedzi przy przeciążeniu proxy. Po scaleniu wersja 0.1.2 przeszła wszystkie cztery warianty CI — Windows i Ubuntu, Python 3.11 i 3.13 — obejmujące po 108 testów; na Windows w każdym wariancie 107 zaliczono, a jeden test POSIX celowo pominięto. PR #1 został scalony do głównej gałęzi, a wersję utrzymaniową 0.1.2 zainstalowano i sprawdzono również na MOON. Wynik 17/17 bramek i 21,23% oszczędności tokenów pozostaje przypisany do zamrożenia wersji 0.1.1. Nowa kwalifikacja modelowa ma status NOT_RUN; wcześniejszego wyniku nie przypisujemy automatycznie zmienionemu kodowi.
 
 Najciekawszy rezultat tej pracy to sprawdzalny sposób przygotowania obserwacji dla analityka o ograniczonych zasobach. Dodatkowe pomiary tworzą rozróżnienia, struktura relacji nadaje im kontekst, a kontrolowana redukcja powtórzeń pozwala oszczędniej przekazać je modelowi. Pies tropiący dostaje czytelny ślad. Każdy wskazany trop można odnieść do konkretnego zdarzenia i sprawdzić, co rzeczywiście uprawnia do wniosku.
 
@@ -38,4 +38,4 @@ Raport i wyniki kwalifikacji: https://github.com/DonkeyJJLove/ai-observability-c
 
 Poprawka i jej status: https://github.com/DonkeyJJLove/ai-observability-cyclometer/pull/1
 
-CI poprawki: https://github.com/DonkeyJJLove/ai-observability-cyclometer/actions/runs/49166101688
+CI poprawki: https://github.com/DonkeyJJLove/ai-observability-cyclometer/actions/runs/49170565173

@@ -45,5 +45,18 @@
   },
   "maintenance_version": "0.1.2",
   "merge_commit": "de413e16ba6124ec61ba25154894e4d49d1bf970",
-  "pull_request": 1
+  "pull_request": 1,
+  "maintenance_verification": {
+    "version": "0.1.2",
+    "source_commit": "7da26e6748d3ec26373978833d8dd06a0556874f",
+    "ci_run_id": 49170565173,
+    "ci_status": "PASS",
+    "ci_variants_passed": 4,
+    "native_status": "PASS",
+    "native_tests_run": 108,
+    "native_tests_passed": 107,
+    "native_tests_skipped": 1,
+    "evidence_directory": "maintenance-0.1.2",
+    "deployment_scope": "installed side by side and verified; no persistent application service started"
+  }
 }
