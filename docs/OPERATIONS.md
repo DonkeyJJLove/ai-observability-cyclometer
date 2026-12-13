@@ -1,4 +1,4 @@
-# Obsługa produktu
+# Obsługa systemu
 
 ## Wersja i zachowana historia kwalifikacji
 
@@ -10,7 +10,7 @@ Zbiór rozwojowy pozostaje bez zmian: horyzont dwóch żądań i 96 stanów. Now
 
 ## Instalacja i stan
 
-Wersja wymaga Python 3.11 lub nowszego z modułem SQLite. Runtime korzysta z biblioteki standardowej; zbudowanie pakietu wymaga setuptools. Instalacja `python -m pip install .` może pobrać narzędzie budowania. Sam produkt nie pobiera modeli ani zbiorów danych. W środowisku offline zbuduj i zachowaj wheel oraz użyj `python -m pip install --no-index --no-deps PATH_TO_WHEEL`.
+Wersja wymaga Python 3.11 lub nowszego z modułem SQLite. Runtime korzysta z biblioteki standardowej; zbudowanie pakietu wymaga setuptools. Instalacja `python -m pip install .` może pobrać narzędzie budowania. Sam system nie pobiera modeli ani zbiorów danych. W środowisku offline zbuduj i zachowaj wheel oraz użyj `python -m pip install --no-index --no-deps PATH_TO_WHEEL`.
 
 Źródła, środowisko Python i katalog stanu mają osobne role. Repozytorium zawiera kod oraz jawne przykłady. Stan zawiera SQLite, klucze, token API, konfigurację, kursory i budżet wywołań. Katalog stanu musi pozostać prywatny i poza publikacją. Kod nie wypisuje utworzonych sekretów.
 
@@ -58,7 +58,7 @@ Limit `calls_per_hour` jest trwały, liczony według godzin UTC i rezerwowany pr
 
 `model-budget.json` przechowuje liczbę prób i sumę tokenów, które faktycznie zgłosił serwer. Nie resetuj tego pliku dla uzyskania korzystniejszego pomiaru. `model_used=false` lub `degraded=true` oznacza ograniczenie udziału modelu; deterministyczne dowody nadal pozostają dostępne. Kod wyjścia ręcznej analizy wynosi 2 przy takim ograniczeniu, chyba że operator jawnie wybrał `--no-model`.
 
-Jeżeli pełny wymagany kontekst przekracza budżet, produkt ujawnia ograniczenie zamiast milcząco odcinać końcówkę. Zawęź okno lub filtr, zachowując poprzednią sprawę. Limit rekordów nie jest gwarancją limitu tokenów: duże `attributes`, szablon czatu i tokenizer modelu wpływają na rozmiar. Początkowa wartość wynosi 20 rekordów. `analyze --after-seq N` umożliwia ręczne przejście do następnego okna. Predykcja nie usuwa przyjętych danych z SQLite i nie usprawiedliwia pominięcia nowej, nieznanej zmiany.
+Jeżeli pełny wymagany kontekst przekracza budżet, system ujawnia ograniczenie zamiast milcząco odcinać końcówkę. Zawęź okno lub filtr, zachowując poprzednią sprawę. Limit rekordów nie jest gwarancją limitu tokenów: duże `attributes`, szablon czatu i tokenizer modelu wpływają na rozmiar. Początkowa wartość wynosi 20 rekordów. `analyze --after-seq N` umożliwia ręczne przejście do następnego okna. Predykcja nie usuwa przyjętych danych z SQLite i nie usprawiedliwia pominięcia nowej, nieznanej zmiany.
 
 ## Kopia, eksport i checkpoint
 
@@ -85,7 +85,7 @@ python -B validation/native_product_acceptance.py --output-dir NEW_PRIVATE_DIREC
 
 Próba v2 tworzy nowy identyfikator uruchomienia, nowe identyfikatory sesji i obserwowanych zdarzeń oraz rzeczywiście wykonuje nowe działania modelu obserwowanego. Nie kopiuj danych ani odpowiedzi z v1 do nowego korpusu kwalifikacyjnego. Historia w `validation/evidence/history/v1` pozostaje zachowanym wynikiem negatywnym; bieżące dowody muszą wskazywać wersję `0.1.1` i protokół v2. Samo przygotowanie protokołu, testy rozwojowe i zmiana numeru wersji nie są uruchomieniem holdoutu ani zgodą na publikację.
 
-Zewnętrzny dokument przeglądu słownictwa wiąże skróty README, kontraktu produktu, SECURITY oraz wszystkich bieżących plików `docs/*.md`. Musi mieć `schema_version=1`, `status=APPROVED_FOR_CONDITIONAL_RELEASE`, `reviewer_scope=integration-review-not-external-audit` i dokładną mapę `files` ze skrótami SHA-256. To przegląd integracyjny zakresu twierdzeń, nie niezależny audyt. Dokument kosztów rozwoju ma `schema_version=1`, `scope=development-only-not-holdout`, `publication_authorized=false` oraz listy `completion_attempts`, `capacity_checks` i `engineering_failures`. Zachowuje także odrzucone odpowiedzi, błędy środowiska i próby przekraczające kontekst. Żaden wynik rozwojowy nie podwyższa oceny końcowego holdoutu.
+Zewnętrzny dokument przeglądu słownictwa wiąże skróty README, kontraktu systemu, SECURITY oraz wszystkich bieżących plików `docs/*.md`. Musi mieć `schema_version=1`, `status=APPROVED_FOR_CONDITIONAL_RELEASE`, `reviewer_scope=integration-review-not-external-audit` i dokładną mapę `files` ze skrótami SHA-256. To przegląd integracyjny zakresu twierdzeń, nie niezależny audyt. Dokument kosztów rozwoju ma `schema_version=1`, `scope=development-only-not-holdout`, `publication_authorized=false` oraz listy `completion_attempts`, `capacity_checks` i `engineering_failures`. Zachowuje także odrzucone odpowiedzi, błędy środowiska i próby przekraczające kontekst. Żaden wynik rozwojowy nie podwyższa oceny końcowego holdoutu.
 
 Harness zamraża protokół przed wytworzeniem danych i manifest korpusu przed porównaniem ramion. Tworzy wyłącznie własne pliki, dwa tymczasowe backendy oraz ruch należący do tego uruchomienia. Model obserwowany wybiera działania z zamkniętego, odczytowego katalogu; Bielik rzeczywiście analizuje ich dowody. Nazwa pliku modelu nie służy do ustalania hierarchii inteligencji.
 

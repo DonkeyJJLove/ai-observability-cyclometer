@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "original_qualified_commit": "b16acd67ff8fd13b455e5afb45b28d9acf9f9946",
+  "scope": "Polish documentation and post-publication disclosure only; no new model qualification or changed experiment results.",
+  "non_markdown_frozen_files_verified_unchanged": 38,
+  "documents": [
+    {
+      "path": "docs/ANALYST.md",
+      "original_sha256": "5f749e934f6d638edaed6df7d76a93b0c854320bf4796d24bbffda4552caeda8",
+      "translated_sha256": "ed284b0a8e6783cdde03f67f4fe805b23b35bea2bbb484e193f6d3dcfc16fca1",
+      "code_blocks_unchanged": true
+    },
+    {
+      "path": "docs/MARKERS.md",
+      "original_sha256": "5562f651009cbc34cab70695adc9b585f1522be6bd701f2b001ac171ec1f5d5e",
+      "translated_sha256": "ca4dee52f204c39349957a14ed7db8a3515b0dba8e65de08c5d8e789b9032d0a",
+      "code_blocks_unchanged": true
+    },
+    {
+      "path": "docs/PERCEPTION.md",
+      "original_sha256": "0c445b016aff247d6829f3b61268578af276962226c71ae675f85fba046928ee",
+      "translated_sha256": "51707b07762cbd0108e782fa3e7a471e490b50cb740a92accb282b1658070970",
+      "code_blocks_unchanged": true
+    },
+    {
+      "path": "docs/STRUCTURAL_ADVANTAGE.md",
+      "original_sha256": "05aa6b88a382ea28dc4bfbecc05faa0d6642ea582618d87f3c4832386ee528c6",
+      "translated_sha256": "28882de4c6c3a9798b1da39c5139d2b2f926501e05e31a17699709b803be3d3d",
+      "code_blocks_unchanged": true
+    },
+    {
+      "path": "PRODUCT_CONTRACT.md",
+      "original_sha256": "c9667cb6a1dfdf3d9d065db0b5576d4ac064a1de62eeedf1a2feba077da602ac",
+      "translated_sha256": "c9400d34adb1424ccaca23c15e5b8b2d1b2fbbd7d903c6a7a39fe49ecb6f8e82",
+      "code_blocks_unchanged": true
+    },
+    {
+      "path": "README.md",
+      "original_sha256": "68ac37e28a1a5db5100907a01850f145707ba8a648815f471d52fdb8b7f24cdd",
+      "translated_sha256": "4d8138bdf1a5adff3ca84f83086db17437224af04ed2eb356a6ae2e6f9051f6f",
+      "scope": "Polish wording and post-publication status links."
+    },
+    {
+      "path": "SECURITY.md",
+      "original_sha256": "592659ffafd46fc7a000ff0664b4546afe392f2972a5e2ef37990227fe8f8fff",
+      "translated_sha256": "f316a2957469dea912df4fd9a6e67e3622c3e308c2ed81a003aa959e252ca0e4",
+      "scope": "Polish editorial terminology only."
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "original_sha256": "71f76305218198df36f881d890379932624b13c7c1b4b4dcd5945ec88569a249",
+      "translated_sha256": "789d5b65914313cc6cdfa80cf63d775f19f5f1226a505d4eac22f098c71da454",
+      "scope": "Polish editorial terminology only."
+    },
+    {
+      "path": "docs/OPERATIONS.md",
+      "original_sha256": "35d50c64de2d43dca8d8b7007f8dad9bf1d1dfd0dbfb5670503290912db0ac4e",
+      "translated_sha256": "1f67dbbbac5fbb8027759c9596b7bb34393f44e82193ae9f58e1e848f514a51d",
+      "scope": "Polish editorial terminology only."
+    }
+  ],
+  "original_manifests_apply_to": "Original qualified commit, including its original documentation bytes."
+}

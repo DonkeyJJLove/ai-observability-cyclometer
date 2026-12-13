@@ -1,49 +1,54 @@
-# Instrumented loopback routing and markers
+# Instrumentowane kierowanie ruchu loopback i znaczniki
 
-`MarkerProxy` forwards real HTTP requests to services that the operator explicitly
-configures. It signs observations of route selection, upstream responses, and
-errors. It also supplies a fresh trace ID and an expiring routing marker to both
-the selected backend and the requesting client.
+Dokumentacja wersji **0.1.1**, po polsku. [Wersja archiwalna wykorzystana przy kwalifikacji](https://github.com/DonkeyJJLove/ai-observability-cyclometer/blob/b16acd67ff8fd13b455e5afb45b28d9acf9f9946/docs/MARKERS.md). Tłumaczenie zachowuje zakres i warunki oryginału.
 
-The initial release binds only to loopback and accepts only HTTP loopback
-backends. A routing marker authenticates a routing claim under the configured
-shared key. It is not an authorization credential, a measurement of a running
-binary, or evidence that the client is an AI agent.
+`MarkerProxy` przekazuje rzeczywiste żądania HTTP do usług jawnie skonfigurowanych
+przez operatora. Podpisuje obserwacje wyboru trasy, odpowiedzi backendu oraz błędów.
+Dostarcza również nowy identyfikator śladu i wygasający znacznik routingu zarówno
+wybranemu backendowi, jak i klientowi wysyłającemu żądanie.
 
-## The trust boundary
+Pierwsze wydanie nasłuchuje wyłącznie na interfejsie loopback i przyjmuje wyłącznie
+backendy HTTP na adresach loopback. Znacznik routingu uwierzytelnia deklarację
+dotyczącą routingu przy użyciu skonfigurowanego współdzielonego klucza. Nie jest
+poświadczeniem uprawniającym do dostępu, pomiarem uruchomionego pliku wykonywalnego
+ani dowodem, że klient jest agentem AI.
 
-The boundary owns these response and upstream request headers:
+## Granica zaufania
 
-| Header | Meaning |
+Ta granica kontroluje następujące nagłówki odpowiedzi i żądań kierowanych do backendu:
+
+| Nagłówek | Znaczenie |
 | --- | --- |
-| `X-AIOC-Trace` | A new random trace ID generated for this connection's request. |
-| `X-AIOC-Marker` | The proxy's signed claim linking that trace to its selected backend and configured cohort. |
+| `X-AIOC-Trace` | Nowy losowy identyfikator śladu wygenerowany dla żądania w tym połączeniu. |
+| `X-AIOC-Marker` | Podpisana przez proxy deklaracja wiążąca ten ślad z wybranym backendem i skonfigurowaną kohortą. |
 
-Incoming copies are discarded. The proxy also discards all incoming `X-AIOC-*`
-headers, including actor labels, and propagation headers such as `traceparent`,
-`tracestate`, `baggage`, `X-B3-*`, `X-Request-ID`, and `X-Correlation-ID`. Forwarded
-address claims are removed as well. A backend cannot replace the marker or trace
-in the response: upstream copies are removed and the proxy supplies its own.
+Przychodzące kopie tych nagłówków są usuwane. Proxy usuwa również wszystkie
+przychodzące nagłówki `X-AIOC-*`, w tym etykiety aktora, oraz nagłówki propagacji,
+takie jak `traceparent`, `tracestate`, `baggage`, `X-B3-*`, `X-Request-ID`
+i `X-Correlation-ID`. Usuwane są również deklaracje przekazywanego adresu klienta.
+Backend nie może zastąpić znacznika ani śladu w odpowiedzi: jego kopie są usuwane,
+a proxy dostarcza własne.
 
-Client actor labels do not establish identity. The proxy's actor is
-`unattributed-client`, both in the marker and in its events. It may record the
-boolean `client_actor_claimed` to show that an actor header was present, but it
-does not retain that header's contents.
+Etykiety aktora podane przez klienta nie ustanawiają jego tożsamości. Aktor proxy
+ma wartość `unattributed-client` zarówno w znaczniku, jak i w zdarzeniach. Proxy
+może zapisać wartość logiczną `client_actor_claimed`, wskazującą obecność nagłówka
+aktora, ale nie zachowuje treści tego nagłówka.
 
-For a known AI workflow, instrument the producer separately using its own
-configured producer identity and key. After the request completes, the producer
-can sign its action event with the returned `X-AIOC-Trace`. This makes a shared
-trace available for correlation. The producer's configured attestation supplies
-the AI provenance; a trace match, marker, HTTP header, or model opinion does not
-upgrade an unattributed client into a verified AI actor. Trace correlation also
-does not independently prove every claimed causal relationship.
+W przypadku znanego przepływu pracy AI należy osobno instrumentować producenta,
+używając jego własnej skonfigurowanej tożsamości producenta i klucza. Po zakończeniu
+żądania producent może podpisać zdarzenie swojego działania ze zwróconym
+`X-AIOC-Trace`. Udostępnia to wspólny ślad do korelacji. Skonfigurowane poświadczenie
+producenta dostarcza informacji o pochodzeniu AI; zgodność śladu, znacznik, nagłówek
+HTTP ani opinia modelu nie zmieniają klienta o nieustalonej tożsamości
+w zweryfikowanego aktora AI. Korelacja śladów nie dowodzi też niezależnie każdej
+deklarowanej relacji przyczynowej.
 
-An event's `attributes.marker.verified` field is trustworthy only when the entire
-event has a valid attestation from a configured observer producer. The relational
-analyzer performs that check. Imported JSON claiming `verified: true` cannot
-establish this trust on its own.
+Pole `attributes.marker.verified` zdarzenia jest wiarygodne wyłącznie wtedy, gdy
+całe zdarzenie ma poprawne poświadczenie od skonfigurowanego producenta będącego
+obserwatorem. Analizator relacji wykonuje tę kontrolę. Importowany JSON deklarujący
+`verified: true` nie może sam ustanowić takiego zaufania.
 
-## Python interface
+## Interfejs Pythona
 
 ```python
 from ai_observatory.markers import MarkerCodec
@@ -74,31 +79,35 @@ print(info["url"])
 proxy.stop()
 ```
 
-`observer_key` is a private `bytes` value containing at least 32 cryptographically
-random bytes. `store` is an open `Store` with a separately managed storage key.
-Keep both keys in the operator's private configuration across restarts; sample
-keys in tests are only test fixtures. The deployment and CLI documentation
-describe the product's persistent configuration and service lifetime.
+`observer_key` jest prywatną wartością typu `bytes`, zawierającą co najmniej
+32 kryptograficznie losowe bajty. `store` to otwarty `Store` z osobno zarządzanym
+kluczem magazynu. Oba klucze należy zachowywać w prywatnej konfiguracji operatora
+pomiędzy ponownymi uruchomieniami; przykładowe klucze w testach są wyłącznie danymi
+testowymi. Dokumentacja wdrożenia i CLI opisuje trwałą konfigurację systemu oraz
+cykl życia usługi.
 
-`event_sink` is a bounded, thread-safe callable, such as `Store.append`. The proxy
-calls it synchronously with a signed, normalized event. If the route observation
-cannot be recorded, the proxy returns `503` before forwarding. If recording fails
-after a request has reached the backend, it increments `event_sink_errors`; it
-does not replay the request. A custom sink must return promptly and must not call
-`stop()` from inside a handler. The supplied persistent store is the intended
-production sink.
+`event_sink` jest funkcją wywoływalną o ograniczonym koszcie, bezpieczną w użyciu
+wielowątkowym, taką jak `Store.append`. Proxy wywołuje ją synchronicznie
+z podpisanym, znormalizowanym zdarzeniem. Jeżeli obserwacji wyboru trasy nie można
+zapisać, proxy zwraca `503` przed przekazaniem żądania. Jeżeli zapis zawiedzie po
+dotarciu żądania do backendu, zwiększa `event_sink_errors`; nie ponawia żądania.
+Własna funkcja odbierająca zdarzenia musi szybko kończyć działanie i nie może
+wywoływać `stop()` z wnętrza procedury obsługi żądania. Dostarczony trwały magazyn
+jest przeznaczony do odbierania zdarzeń w rzeczywistym wdrożeniu.
 
-`start()` is idempotent while running. It returns `host`, `port`, `url`, `policy`,
-`cohort`, `producer_id`, `max_inflight`, and a `backends` list containing public
-backend IDs and configured URLs. `address` is a `(host, port)` pair. `stop()` is
-idempotent and closes listeners and active client/upstream sockets, then joins
-worker threads. The class also supports a `with MarkerProxy(...) as proxy:`
-context manager. A stopped instance can be started again; an ephemeral port can
-change on restart.
+`start()` jest idempotentne podczas działania. Zwraca `host`, `port`, `url`,
+`policy`, `cohort`, `producer_id`, `max_inflight` oraz listę `backends`, zawierającą
+publiczne identyfikatory backendów i skonfigurowane adresy URL. `address` jest parą
+`(host, port)`. `stop()` jest idempotentne: zamyka gniazda nasłuchujące oraz aktywne
+gniazda klientów i backendów, a następnie czeka na zakończenie wątków roboczych.
+Klasa obsługuje również menedżer kontekstu `with MarkerProxy(...) as proxy:`.
+Zatrzymaną instancję można ponownie uruchomić; port przydzielany dynamicznie może
+zmienić się po ponownym uruchomieniu.
 
-The `trusted_producers` constructor argument is accepted for the common product
-interface, but does not let the proxy trust inbound claims. Configure trust on
-the event reader/analyzer. For the default proxy identity, the trust entry is:
+Argument konstruktora `trusted_producers` jest przyjmowany dla zachowania wspólnego
+interfejsu systemu, ale nie pozwala proxy ufać przychodzącym deklaracjom. Zaufanie
+należy skonfigurować po stronie czytnika lub analizatora zdarzeń. Dla domyślnej
+tożsamości proxy wpis zaufania ma postać:
 
 ```python
 trusted_producers = {
@@ -110,178 +119,196 @@ trusted_producers = {
 }
 ```
 
-A custom `producer_id` changes the event attestation producer and marker issuer.
-The component remains `load-balancer`. Configure the matching producer entry.
-Keep the observer key distinct from any key used by an AI actor.
+Własna wartość `producer_id` zmienia producenta poświadczenia zdarzenia oraz
+wystawcę znacznika. Komponent pozostaje `load-balancer`. Należy skonfigurować
+odpowiadający mu wpis producenta. Klucz obserwatora musi być odrębny od każdego
+klucza używanego przez aktora AI.
 
-## Marker format and verification
+## Format znacznika i weryfikacja
 
-The token has three dot-separated sections: `v1`, canonical JSON encoded as
-unpadded base64url, and a base64url HMAC-SHA256 digest. The HMAC binds the version
-and encoded payload under a marker-specific domain separator, separate from the
-event-attestation format.
+Token składa się z trzech części rozdzielonych kropkami: `v1`, kanonicznego JSON
+zakodowanego jako base64url bez dopełnienia oraz skrótu HMAC-SHA256 w base64url.
+HMAC wiąże wersję i zakodowaną zawartość przy użyciu separatora domeny właściwego
+dla znaczników, odrębnego od formatu poświadczeń zdarzeń.
 
-| Payload key | Verified result field | Value |
+| Klucz zawartości | Pole wyniku weryfikacji | Wartość |
 | --- | --- | --- |
-| `v` | `version` | Integer `1`. |
-| `iss` | `issuer` | Configured issuer identity. |
-| `tid` | `trace_id` | Proxy-generated trace identity. |
-| `aid` | `actor_id` | The boundary's actor classification, currently `unattributed-client`. |
-| `bid` | `backend_id` | Identity of the backend selected for this request. |
-| `coh` | `cohort` | Configured safe cohort label. |
-| `iat` | `issued_at` | Integer Unix issuance time. |
-| `exp` | `expires_at` | Integer Unix expiry time. |
+| `v` | `version` | Liczba całkowita `1`. |
+| `iss` | `issuer` | Skonfigurowana tożsamość wystawcy. |
+| `tid` | `trace_id` | Identyfikator śladu wygenerowany przez proxy. |
+| `aid` | `actor_id` | Klasyfikacja aktora na tej granicy, obecnie `unattributed-client`. |
+| `bid` | `backend_id` | Identyfikator backendu wybranego dla tego żądania. |
+| `coh` | `cohort` | Skonfigurowana bezpieczna etykieta kohorty. |
+| `iat` | `issued_at` | Czas wystawienia Unix jako liczba całkowita. |
+| `exp` | `expires_at` | Czas wygaśnięcia Unix jako liczba całkowita. |
 
-The token is readable, so identifiers must not contain secrets. Identifiers are
-restricted to 1–128 ASCII characters: an alphanumeric first character followed
-by alphanumerics or `_ . : @ / -`. There is no arbitrary metadata field. Tokens
-are capped at 4096 characters and their decoded JSON payload at 2048 bytes.
+Token jest czytelny, dlatego identyfikatory nie mogą zawierać sekretów. Ograniczono
+je do 1–128 znaków ASCII: pierwszym znakiem musi być litera lub cyfra, a po nim mogą
+występować litery, cyfry albo `_ . : @ / -`. Nie ma pola na dowolne metadane.
+Tokeny mają limit 4096 znaków, a ich zdekodowana zawartość JSON — 2048 bajtów.
 
-Verification authenticates the signature, exact schema, version, canonical
-encoding, configured issuer, safe identifiers, issuance time, and expiry. It
-rejects duplicate claims, noncanonical encodings, unknown fields, future issuance,
-and expired tokens. At the exact expiry second the token is expired. Issued TTLs
-may be 1–86400 seconds; the default is 300. If an expected `trace_id` is supplied,
-it must match exactly. The machine clock is part of this trust assumption.
+Weryfikacja uwierzytelnia podpis oraz sprawdza dokładny schemat, wersję, kanoniczne
+kodowanie, skonfigurowanego wystawcę, bezpieczne identyfikatory, czas wystawienia
+i wygaśnięcie. Odrzuca powtórzone deklaracje, niekanoniczne kodowanie, nieznane pola,
+czas wystawienia w przyszłości oraz tokeny po terminie ważności. Dokładnie
+w sekundzie wygaśnięcia token jest już nieważny. Okres ważności wystawianych
+tokenów może wynosić 1–86400 sekund; domyślnie wynosi 300. Jeżeli podano oczekiwany
+`trace_id`, musi być identyczny. Zegar maszyny jest częścią tego założenia zaufania.
 
-Successful verification returns `verified: true`, `reason: "ok"`, and the fields
-shown above. Failure returns only `verified: false` and a bounded reason such as
-`invalid_signature`, `expired`, `issuer_mismatch`, or `trace_mismatch`. Untrusted
-claims are never copied into a failed verification result. A marker issued with
-one configured key does not verify under another key.
+Pomyślna weryfikacja zwraca `verified: true`, `reason: "ok"` oraz pola pokazane
+powyżej. Niepowodzenie zwraca wyłącznie `verified: false` i ograniczony kod
+przyczyny, taki jak `invalid_signature`, `expired`, `issuer_mismatch` albo
+`trace_mismatch`. Niezaufane deklaracje nigdy nie są kopiowane do wyniku
+nieudanej weryfikacji. Znacznik wystawiony z jednym skonfigurowanym kluczem nie
+przechodzi weryfikacji przy użyciu innego klucza.
 
-The proxy logs the verified claims at observation time, not the marker token.
-Later expiry does not invalidate the historical event's signature. Readers
-must still verify that event under an appropriate observer key. Shared-key HMAC
-cannot supply independent non-repudiation: any party possessing the same key can
-produce a valid marker or attestation in that key's domain.
+Proxy zapisuje zweryfikowane deklaracje w chwili obserwacji, a nie sam token
+znacznika. Późniejsze wygaśnięcie nie unieważnia podpisu historycznego zdarzenia.
+Czytniki nadal muszą weryfikować to zdarzenie za pomocą odpowiedniego klucza
+obserwatora. HMAC ze współdzielonym kluczem nie zapewnia niezależnej
+niezaprzeczalności: każda strona posiadająca ten sam klucz może utworzyć poprawny
+znacznik lub poświadczenie we właściwej domenie tego klucza.
 
-## Backend configuration and routing
+## Konfiguracja backendów i kierowanie ruchu
 
-Configure 1–32 backend URLs. Supported destinations are numeric loopback
-addresses, such as `127.0.0.1` and `[::1]`, or the exact hostname `localhost`,
-which is canonicalized to `127.0.0.1` without DNS resolution. Non-loopback hosts,
-other domain names, credentials, query strings, fragments, and non-HTTP schemes
-are refused. Duplicate canonical URLs are refused. URL paths can provide a fixed
-prefix: `http://127.0.0.1:8001/v1` plus `/chat/completions` forwards to
+Należy skonfigurować od 1 do 32 adresów URL backendów. Obsługiwane cele to numeryczne
+adresy loopback, takie jak `127.0.0.1` i `[::1]`, albo dokładna nazwa hosta
+`localhost`, kanonizowana do `127.0.0.1` bez rozwiązywania nazwy przez DNS. Hosty
+spoza loopback, inne nazwy domenowe, dane uwierzytelniające, ciągi zapytania,
+fragmenty oraz schematy inne niż HTTP są odrzucane. Odrzucane są też powtórzone
+kanoniczne adresy URL. Ścieżka w URL może określać stały prefiks:
+`http://127.0.0.1:8001/v1` połączone z `/chat/completions` kieruje żądanie do
 `/v1/chat/completions`.
 
-A backend ID is a stable truncated SHA-256 digest of its canonical configured
-URL. This identifies a configured destination; it does not prove which program,
-container image, or model is running there. Use the component inventory and
-separate provenance where those distinctions matter.
+Identyfikator backendu jest stabilnym, skróconym skrótem SHA-256 jego kanonicznego
+skonfigurowanego adresu URL. Identyfikuje to skonfigurowany cel; nie dowodzi,
+jaki program, obraz kontenera lub model jest tam uruchomiony. Tam, gdzie te
+rozróżnienia mają znaczenie, należy korzystać z inwentarza komponentów i odrębnego
+poświadczania pochodzenia.
 
-Two routing policies are supported:
+Obsługiwane są dwie polityki routingu:
 
-- `round_robin` selects successive backends in configuration order under a lock.
-- `trace_hash` deterministically maps the newly generated trace and configured
-  cohort to one backend. The client cannot provide the trace used for selection.
+- `round_robin` wybiera kolejne backendy w kolejności konfiguracji, z ochroną blokadą.
+- `trace_hash` deterministycznie przypisuje nowo wygenerowany ślad i skonfigurowaną
+  kohortę do jednego backendu. Klient nie może dostarczyć śladu używanego do wyboru.
 
-The cohort is a configuration label, never an inbound request instruction. Both
-policies choose only among the explicitly configured backends. They send no
-health probes, discover no new targets, inject no delays, modify no application
-bodies, and do not generate additional application traffic. A backend failure is
-recorded against the selected backend; it does not trigger a retry or failover.
+Kohorta jest etykietą konfiguracyjną, nigdy instrukcją z przychodzącego żądania.
+Obie polityki wybierają wyłącznie spośród jawnie skonfigurowanych backendów.
+Nie wysyłają prób sprawdzających stan usług, nie odkrywają nowych celów, nie
+wprowadzają opóźnień, nie modyfikują treści komunikatów aplikacji ani nie generują
+dodatkowego ruchu aplikacyjnego. Awaria backendu jest odnotowywana przy wybranym
+backendzie; nie powoduje ponowienia ani przełączenia na inny backend.
 
-## HTTP behavior and bounds
+## Zachowanie HTTP i ograniczenia
 
-The proxy accepts HTTP/1.0 and HTTP/1.1 origin-form requests. It supports `GET`,
-`HEAD`, `POST`, `PUT`, `PATCH`, `DELETE`, and `OPTIONS`; `CONNECT`, `TRACE`,
-absolute URL targets, and protocol upgrades are unsupported. Each connection
-serves one request and closes. It has no WebSocket, HTTP/2, or transparent SSE
-streaming mode. Responses are buffered within the configured body limit before
-delivery, which is suitable for bounded JSON APIs and non-streaming
-OpenAI-compatible requests.
+Proxy przyjmuje żądania HTTP/1.0 i HTTP/1.1, w których cel ma postać `origin-form`.
+Obsługuje `GET`, `HEAD`, `POST`, `PUT`, `PATCH`, `DELETE` i `OPTIONS`; nie obsługuje
+`CONNECT`, `TRACE`, celów w postaci bezwzględnych adresów URL ani zmiany protokołu
+przez mechanizm upgrade. Każde połączenie obsługuje jedno żądanie i zostaje zamknięte.
+Nie ma trybu WebSocket, HTTP/2 ani przezroczystego strumieniowania SSE. Odpowiedzi
+są buforowane przed dostarczeniem, w ramach skonfigurowanego limitu treści.
+Jest to odpowiednie dla API JSON o ograniczonym rozmiarze i niestrumieniowych
+żądań zgodnych z interfejsem OpenAI.
 
-| Bound | Default and permitted configuration |
+| Ograniczenie | Wartość domyślna i dozwolona konfiguracja |
 | --- | --- |
-| Concurrent admitted connections | 32; configurable from 1 to 128. |
-| Listener backlog | Twice the admitted limit, with a minimum of 8 and maximum of 128. |
-| Body size | 1 MiB for each request and response; configurable from 1 byte to 16 MiB. |
-| Header bytes | 32 KiB total and 8 KiB per header line. |
-| Request target | 8 KiB. |
-| Phase timeout | 10 seconds; configurable from 0.05 to 60 seconds. |
+| Jednoczesne przyjęte połączenia | 32; konfigurowalne od 1 do 128. |
+| Kolejka oczekujących połączeń gniazda nasłuchującego | Dwukrotność limitu przyjętych połączeń, co najmniej 8 i najwyżej 128. |
+| Rozmiar treści | 1 MiB osobno dla każdego żądania i odpowiedzi; konfigurowalne od 1 bajtu do 16 MiB. |
+| Bajty nagłówków | Łącznie 32 KiB i 8 KiB na wiersz nagłówka. |
+| Cel żądania | 8 KiB. |
+| Limit czasu fazy | 10 sekund; konfigurowalne od 0,05 do 60 sekund. |
 
-The timeout bounds header acquisition, request-body acquisition, and the complete
-upstream operation separately. A slow sequence of upstream bytes cannot extend
-the upstream phase indefinitely. These phase bounds are not a single end-to-end
-latency guarantee: a request can consume several phases, plus bounded store
-work. Memory scales with the admitted limit and the body cap, so size them for
-the host and expected workload. Overload receives `503` without creating another
-request worker. Header acquisition that exceeds its deadline closes the
-connection and records a timeout observation.
+Limit czasu osobno ogranicza odczyt nagłówków, odczyt treści żądania oraz całą
+operację komunikacji z backendem. Powolne dostarczanie kolejnych bajtów przez
+backend nie może przedłużać tej fazy w nieskończoność. Te ograniczenia faz nie
+stanowią jednej gwarancji czasu całej obsługi: żądanie może wykorzystać kilka faz
+oraz ograniczoną pracę magazynu. Zużycie pamięci rośnie wraz z limitem przyjętych
+połączeń i limitem treści, dlatego należy dostosować je do hosta i oczekiwanego
+obciążenia. Przy przeciążeniu zwracane jest `503` bez tworzenia kolejnego wątku
+obsługi żądania. Przekroczenie terminu odczytu nagłówków zamyka połączenie
+i zapisuje obserwację przekroczenia czasu.
 
-Request `Transfer-Encoding` and `Expect` are rejected in this release. Duplicate
-or invalid `Content-Length` is rejected. Response chunked encoding is decoded
-within the response cap; ambiguous response framing and incomplete advertised
-bodies are rejected. `HEAD` preserves the upstream resource length without
-sending a body. The proxy rebuilds `Host`, framing, marker, trace, and connection
-headers, and strips hop-by-hop headers plus headers nominated by `Connection`
-on both sides.
+W tym wydaniu nagłówki żądania `Transfer-Encoding` i `Expect` są odrzucane.
+Powtórzony lub niepoprawny `Content-Length` jest odrzucany. Kodowanie odpowiedzi
+`chunked` jest dekodowane w ramach limitu odpowiedzi; niejednoznaczne wyznaczanie
+granic odpowiedzi i niekompletna treść względem zadeklarowanego rozmiaru są
+odrzucane. `HEAD` zachowuje długość zasobu podaną przez backend, nie wysyłając
+treści. Proxy odtwarza nagłówki `Host`, długości i granic komunikatu, znacznika,
+śladu oraz połączenia, a po obu stronach usuwa nagłówki hop-by-hop i nagłówki
+wskazane przez `Connection`.
 
-Ordinary application headers, including backend authentication headers and
-cookies, can be forwarded. Their values are excluded from events. Redirects are
-returned to the caller without being followed. Direct numeric socket connections
-ignore ambient HTTP proxy environment variables. No upstream operation is
-automatically retried, including a POST that disconnects after the backend may
-already have applied its effect. The calling application remains responsible for
-its own idempotency and retry policy.
+Zwykłe nagłówki aplikacyjne, w tym nagłówki uwierzytelniania do backendu
+i ciasteczka, mogą być przekazywane. Ich wartości są wykluczone ze zdarzeń.
+Przekierowania są zwracane wywołującemu bez podążania za nimi. Bezpośrednie
+połączenia gniazdowe do adresów numerycznych ignorują zastane zmienne środowiskowe
+proxy HTTP. Żadna operacja komunikacji z backendem nie jest automatycznie
+ponawiana, również POST, podczas którego połączenie zostanie zerwane po
+potencjalnym wykonaniu skutku przez backend. Aplikacja wywołująca pozostaje
+odpowiedzialna za własną idempotencję i politykę ponawiania.
 
-Common outcomes are `400` for invalid framing or targets, `405` for unsupported
-methods, `408` for a request-body deadline, `413` for an oversized request body,
-`417` for an expectation, and `431` for oversized headers. Backend connection,
-protocol, framing, and response-size failures return `502`; an upstream deadline
-returns `504`. Concurrency refusal, a failed initial observation write, or an
-operator stop returns `503` when a response can still be sent. Error bodies use
-stable categories and never include exception text or backend payloads.
+Typowe wyniki to `400` dla niepoprawnego wyznaczenia granic komunikatu lub celu,
+`405` dla nieobsługiwanej metody, `408` dla przekroczenia czasu odczytu treści
+żądania, `413` dla zbyt dużej treści żądania, `417` dla żądania z nagłówkiem
+oczekiwania oraz `431` dla zbyt dużych nagłówków. Błędy połączenia z backendem,
+protokołu, wyznaczania granic odpowiedzi i jej rozmiaru zwracają `502`;
+przekroczenie czasu komunikacji z backendem zwraca `504`. Odmowa z powodu limitu
+współbieżności, nieudany zapis początkowej obserwacji lub zatrzymanie przez
+operatora zwracają `503`, gdy nadal można wysłać odpowiedź. Treści błędów używają
+stałych kategorii i nigdy nie zawierają tekstu wyjątku ani treści komunikatów
+backendu.
 
-## Observations and operational visibility
+## Obserwacje i widoczność operacyjna
 
-The proxy signs normalized events with `source: "proxy"`,
-`component_id: "load-balancer"`, `actor_id: "unattributed-client"`, a generated
-trace ID, and the configured observer producer:
+Proxy podpisuje znormalizowane zdarzenia z `source: "proxy"`,
+`component_id: "load-balancer"`, `actor_id: "unattributed-client"`, wygenerowanym
+identyfikatorem śladu oraz skonfigurowanym producentem będącym obserwatorem:
 
-| Event | Observation |
+| Zdarzenie | Obserwacja |
 | --- | --- |
-| `http.route` | A selected backend before dispatch, with method, policy, cohort, byte count, and verified marker claims. |
-| `http.response` | An upstream HTTP response received within bounds, with status, body byte count, and elapsed time. |
-| `http.error` | A rejected request, failed forwarding attempt, client delivery failure, or admission/header timeout. |
+| `http.route` | Backend wybrany przed przekazaniem żądania, wraz z metodą, polityką, kohortą, liczbą bajtów i zweryfikowanymi deklaracjami znacznika. |
+| `http.response` | Odpowiedź HTTP backendu odebrana w ramach ograniczeń, wraz ze statusem, liczbą bajtów treści i czasem trwania. |
+| `http.error` | Odrzucone żądanie, nieudana próba przekazania, błąd dostarczenia do klienta albo przekroczenie czasu przyjmowania połączenia lub odczytu nagłówków. |
 
-Response and forwarding-error events link to the route event using `parent_id`.
-An upstream response is recorded as `received`; this does not assert that the
-client consumed the entire response. A detected client-delivery failure produces
-an additional error observation. Rejected requests without a selected route have
-no backend marker. An overload refusal can be observed before any HTTP request
-metadata has been read.
+Zdarzenia odpowiedzi i błędów przekazywania wskazują zdarzenie wyboru trasy przez
+`parent_id`. Odpowiedź backendu jest zapisywana jako `received`; nie jest to
+stwierdzenie, że klient odebrał całą odpowiedź. Wykryty błąd dostarczenia do klienta
+powoduje dodatkową obserwację błędu. Odrzucone żądania bez wybranej trasy nie mają
+znacznika backendu. Odmowa z powodu przeciążenia może zostać zaobserwowana przed
+odczytaniem jakichkolwiek metadanych żądania HTTP.
 
-Events contain no raw body, raw request target, query value, authorization value,
-cookie, marker token, or client actor-label contents. A SHA-256 digest of the
-request target and a query-present boolean permit limited comparisons without
-retaining its plaintext. A digest is not encryption: low-entropy values can
-still be guessed, so treat operational metadata as private data.
+Zdarzenia nie zawierają surowej treści, surowego celu żądania, wartości parametrów
+zapytania, wartości autoryzacji, ciasteczek, tokenu znacznika ani treści etykiety
+aktora klienta. Skrót SHA-256 celu żądania i wartość logiczna wskazująca obecność
+zapytania umożliwiają ograniczone porównania bez zachowywania jawnego tekstu celu.
+Skrót nie jest szyfrowaniem: wartości o małej entropii nadal można odgadnąć,
+dlatego metadane operacyjne należy traktować jako dane prywatne.
 
-`stats()` reports request/response/error/rejection counts, active and overloaded
-connections, body byte counts, per-backend route selections, sink errors, and
-unhandled-handler error counts. Route-selection counts include selection before
-a sink refusal. The counters describe this process lifetime and are not a
-replacement for persistent event evidence. A failed sink may leave an observation
-gap; the counter keeps that limitation visible. Default HTTP access logging is
-disabled to avoid retaining URLs, headers, or unsafe exception details in a
-second log channel.
+`stats()` raportuje liczniki żądań, odpowiedzi, błędów i odrzuceń, połączenia
+aktywne i odrzucone z powodu przeciążenia, liczbę bajtów treści, wybory trasy dla
+poszczególnych backendów, błędy odbiornika zdarzeń oraz nieobsłużone błędy procedur
+obsługi. Liczniki wyboru trasy uwzględniają wybór dokonany przed odmową zapisu
+przez odbiornik zdarzeń. Liczniki opisują czas życia tego procesu i nie zastępują
+trwałych dowodów w postaci zdarzeń. Awaria odbiornika może pozostawić lukę
+w obserwacjach; licznik zachowuje widoczność tego ograniczenia. Domyślne logowanie
+dostępu HTTP jest wyłączone, aby nie zachowywać adresów URL, nagłówków ani
+niebezpiecznych szczegółów wyjątków w drugim kanale logowania.
 
-## Verification
+## Weryfikacja
 
-Run the real local HTTP acceptance tests with:
+Rzeczywiste lokalne testy akceptacyjne HTTP można uruchomić poleceniem:
 
 ```bash
 python -m unittest discover -s tests -p test_proxy.py -v
 ```
 
-The tests create their own ephemeral loopback backends. They exercise marker
-tampering and expiry, claim/schema checks, actual round-robin routing, trace-hash
-consistency, client/backend header spoofing, signed observer events, secret
-exclusion, path prefixes, ignored ambient proxies, no redirect following,
-non-retry of ambiguous POST effects, deadlines, request/response bounds,
-unsupported framing, concurrency admission, sink failures before dispatch, and
-clean shutdown during an unfinished upstream body. They do not contact external
-targets or supply evidence of generic AI-detection accuracy.
+Testy tworzą własne tymczasowe backendy loopback. Sprawdzają modyfikację
+i wygaśnięcie znaczników, kontrolę deklaracji i schematu, rzeczywiste kierowanie
+ruchem round-robin, spójność trace-hash, fałszowanie nagłówków przez klienta
+i backend, podpisane zdarzenia obserwatora, wykluczenie sekretów, prefiksy ścieżek,
+ignorowanie zastanej konfiguracji proxy, brak podążania za przekierowaniami,
+nieponawianie POST o niejednoznacznych skutkach, terminy, limity żądań i odpowiedzi,
+nieobsługiwane sposoby wyznaczania granic komunikatów, ograniczenie przyjmowania
+połączeń, błędy odbiornika zdarzeń przed przekazaniem żądania oraz uporządkowane
+zatrzymanie podczas nieukończonego odczytu treści odpowiedzi backendu. Nie łączą się
+z celami zewnętrznymi ani nie dostarczają dowodu ogólnej skuteczności wykrywania AI.

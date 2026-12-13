@@ -2,17 +2,21 @@
 
 **Lokalny system obronnej obserwowalności procesów z AI.** Przyjmuje logi, wiąże zdarzenia z komponentami i śladami wykonania, analizuje powtarzalne relacje, a lokalnemu analitykowi AI pozwala dobrać brakujące obserwacje. Każda sprawa zachowuje dowody, granice rozstrzygnięcia i koszt rzeczywistych wywołań modelu.
 
-Autor: **Sebastian Wieremiejczyk / DonkeyJJLove**. Python 3.11+, Windows i Linux, bez zewnętrznych zależności wykonawczych. Bielik działa przez lokalny interfejs zgodny z `/v1/chat/completions`. Produkt obejmuje CLI, uwierzytelnione API, panel operatora, odczyt dopisywanych plików i lokalny load balancer z markerami.
+Autor: **Sebastian Wieremiejczyk / DonkeyJJLove**. Python 3.11+, Windows i Linux, bez zewnętrznych zależności wykonawczych. Bielik działa przez lokalny interfejs zgodny z `/v1/chat/completions`. System obejmuje CLI, uwierzytelnione API, panel operatora, odczyt dopisywanych plików i lokalny load balancer z markerami.
 
-## Cel produktu
+## Cel obserwacji
 
 Słabszy obliczeniowo analityk może dostać lepsze warunki obserwacji: identyfikatory rzeczywistych przejść, poświadczone pochodzenie zdarzeń, kontekst komponentów oraz możliwość odczytania brakującego fragmentu śladu. Jeżeli dwa wykonania pozostawiają identyczny zwykły log, nawet idealny analityk tego logu nie rozstrzygnie ich różnicy z pewnością. Dodatkowy kanał obserwacji może tę różnicę ujawnić.
 
 Projekt realizuje ten mechanizm w działającej aplikacji. Jego przewaga jest **warunkowa i informacyjna**. Porównanie ze zwykłym logiem o zdefiniowanych polach, porównanie z kompletnym konwencjonalnym tracingiem oraz koszt pełnego i skróconego kontekstu są osobnymi ocenami. Pełny tracing z równoważnymi dowodami może dostarczyć tych samych odpowiedzi.
 
-**Warunek wydania:** publikację dopuszcza dopiero komplet bramek z [PRODUCT_RELEASE_GATES.json](PRODUCT_RELEASE_GATES.json). Samo uruchomienie aplikacji, liczba testów ani dowód na skończonym modelu nie stanowią sukcesu całego produktu. Wyniki należy czytać wraz z zamrożonym protokołem, zakresem danych i rejestrem niepowodzeń. [Opis dowodu](docs/STRUCTURAL_ADVANTAGE.md) wyjaśnia dokładnie, co można rozstrzygnąć.
+**Warunek wydania:** publikację dopuszcza dopiero komplet bramek z [PRODUCT_RELEASE_GATES.json](PRODUCT_RELEASE_GATES.json). Samo uruchomienie aplikacji, liczba testów ani dowód na skończonym modelu nie stanowią spełnienia wszystkich warunków wydania. Wyniki należy czytać wraz z zamrożonym protokołem, zakresem danych i rejestrem niepowodzeń. [Opis dowodu](docs/STRUCTURAL_ADVANTAGE.md) wyjaśnia dokładnie, co można rozstrzygnąć.
 
 Materiały dopuszczonego wydania znajdują się w [validation/evidence](validation/evidence/): wynik natywny, zamrożenie źródeł, certyfikat strukturalny i jawne ograniczenia. Brak takiego materiału lub bramka inna niż PASS oznacza, że danej wersji nie wolno przedstawiać jako dopuszczonego wydania.
+
+## Stan wydania i dokumentacja
+
+[Stan po publikacji](validation/evidence/POST_PUBLICATION_STATUS.md) opisuje późniejszy wynik CI Windows i osobną, przetestowaną poprawkę. [Pełny opis mechanizmów z diagramami](validation/evidence/Mechanizmy_obserwacji_i_powstawanie_przewagi.md) wyjaśnia powstawanie przewagi.
 
 ## Praktyczne zastosowania
 

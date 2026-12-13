@@ -1,12 +1,10 @@
-# Local analyst and observation loop
+# Lokalny analityk i pętla obserwacji
 
-The analyst combines deterministic relation analysis with optional interpretation
-by an operator-controlled local language model. Its purpose is to explain evidence
-and identify useful additional observations inside the existing log store. It is
-not a universal AI detector, an autonomous investigator of external systems, or a
-source of verified actor identity.
+Dokumentacja wersji **0.1.1**, po polsku. [Wersja archiwalna wykorzystana przy kwalifikacji](https://github.com/DonkeyJJLove/ai-observability-cyclometer/blob/b16acd67ff8fd13b455e5afb45b28d9acf9f9946/docs/ANALYST.md). Tłumaczenie zachowuje zakres i warunki oryginału.
 
-## Runtime interfaces
+Analityk łączy deterministyczną analizę relacji z opcjonalną interpretacją przez lokalny model językowy kontrolowany przez operatora. Jego zadaniem jest wyjaśnianie dowodów i wskazywanie przydatnych dodatkowych obserwacji wewnątrz istniejącego magazynu logów. Nie jest uniwersalnym detektorem AI, autonomicznym narzędziem badania zewnętrznych systemów ani źródłem zweryfikowanej tożsamości aktora.
+
+## Interfejsy wykonawcze
 
 ```python
 from ai_observatory.llm import LocalModelClient
@@ -32,73 +30,36 @@ case = run_analysis(
 )
 ```
 
-The `store` is an already configured `Store`. Trust configuration stays inside the
-application and is never placed in the model prompt. Passing `client=None` produces
-and persists a deterministic case with `model_used=false` and
-`degraded_reasons=["model_not_configured"]`.
+`store` jest już skonfigurowanym obiektem `Store`. Konfiguracja zaufania pozostaje wewnątrz aplikacji i nigdy nie trafia do promptu modelu. Przekazanie `client=None` tworzy i utrwala deterministyczny przypadek analityczny z `model_used=false` oraz `degraded_reasons=["model_not_configured"]`.
 
-`LocalModelClient.complete(messages, purpose=..., temperature=0)` returns a `text`
-and `receipt` dictionary. Transport/server failures return an empty text and a
-failure receipt; invalid constructor/request arguments raise `ValueError` before a
-request is attempted. The analyst catches client exceptions and saves a degraded
-case. The runtime's exact `local_model_hourly_budget_exhausted` exception is retained
-as a specific budget failure, without copying arbitrary exception text.
+`LocalModelClient.complete(messages, purpose=..., temperature=0)` zwraca słownik z polami `text` i `receipt`. Błędy transportu lub serwera zwracają pusty tekst i pokwitowanie błędu; nieprawidłowe argumenty konstruktora lub żądania powodują `ValueError`, zanim nastąpi próba wysłania żądania. Analityk przechwytuje wyjątki klienta i zapisuje przypadek w trybie ograniczonym. Dokładny wyjątek środowiska wykonawczego `local_model_hourly_budget_exhausted` zostaje zachowany jako odrębny błąd budżetu, bez kopiowania dowolnej treści wyjątków.
 
-## What actually happens
+## Rzeczywisty przebieg
 
-1. Capture `Store.checkpoint()["last_seq"]`. Every acquired event must be at or below
-   this immutable sequence boundary. Events appended while the model is working
-   cannot silently enter the case.
-2. Read the initial bounded rows under the operator's filters, preserving ascending
-   store sequence order. Run deterministic relation analysis and independently
-   verify configured producer attestations.
-3. Give the local model a bounded representation of the evidence, relation
-   findings, verified AI evidence IDs, remaining budget, and observation catalog.
-4. Validate each model-proposed observation. Execute accepted selections only by
-   calling the fixed, parameterized `Store.query` interface. Return new observations
-   and refusal reasons to the model. At most two observation rounds are possible.
-5. Request a final cited interpretation, validate its JSON, citations and
-   attribution, and persist the entire case with `Store.save_case`.
+1. Pobranie `Store.checkpoint()["last_seq"]`. Każde pozyskane zdarzenie musi mieścić się w tej niezmiennej górnej granicy sekwencji. Zdarzenia dopisane podczas pracy modelu nie mogą po cichu wejść do przypadku.
+2. Odczyt ograniczonej początkowej liczby wierszy z zastosowaniem filtrów operatora i zachowaniem rosnącej kolejności sekwencji magazynu. Wykonanie deterministycznej analizy relacji oraz niezależnej weryfikacji poświadczeń skonfigurowanych producentów.
+3. Przekazanie lokalnemu modelowi ograniczonej reprezentacji dowodów, ustaleń dotyczących relacji, identyfikatorów zweryfikowanych dowodów AI, pozostałego budżetu i katalogu obserwacji.
+4. Walidacja każdej obserwacji proponowanej przez model. Wykonanie przyjętych wyborów wyłącznie przez stały, parametryzowany interfejs `Store.query`. Przekazanie modelowi nowych obserwacji i przyczyn odmowy. Możliwe są najwyżej dwie rundy obserwacji.
+5. Zażądanie końcowej interpretacji z cytowaniami, walidacja jej JSON, cytowań i atrybucji, a następnie utrwalenie całego przypadku przez `Store.save_case`.
 
-`initial_after_seq` selects the starting cursor of the initial page. It does not
-forbid historical observations: allowed catalog queries may still obtain earlier
-events under the original filters and frozen ceiling. Database-owned internal
-case/SBOM bookkeeping receipts are excluded from workflow evidence and explicitly
-counted against row budgets. Incoming source labels cannot mark an external event
-as internal; that origin is assigned by the store.
+`initial_after_seq` wybiera początkowy kursor pierwszej strony. Nie zabrania obserwacji historycznych: dozwolone zapytania katalogowe nadal mogą pozyskać wcześniejsze zdarzenia z zastosowaniem pierwotnych filtrów i zamrożonej górnej granicy. Wewnętrzne pokwitowania ewidencyjne przypadków i SBOM, tworzone przez bazę danych, są wyłączone z dowodów przebiegu działania, lecz jawnie wliczają się do budżetów wierszy. Wejściowe etykiety źródła nie mogą oznaczyć zewnętrznego zdarzenia jako wewnętrznego; pochodzenie nadaje magazyn.
 
-The final model prompt preserves newly acquired events and all deterministic
-finding citations, with security-relevant detail retained in full. The
-[predictive context selector](PERCEPTION.md) may replace certified
-repetitive detail with an exact occurrence ledger, while every raw acquired row
-continues to receive deterministic/provenance checks. Model context is bounded to
-48,000 characters; required novel content is not silently clipped. A context that
-cannot fit produces explicit deterministic fallback. Receipts record the exact
-event IDs supplied in each call. A final citation must name a full row or a valid
-represented occurrence in the final model context.
+Końcowy prompt modelu zachowuje nowo pozyskane zdarzenia i wszystkie cytowania ustaleń deterministycznych, z pełnymi szczegółami istotnymi dla bezpieczeństwa. [Selektor kontekstu predykcyjnego](PERCEPTION.md) może zastąpić certyfikowane powtarzalne szczegóły dokładnym rejestrem wystąpień, podczas gdy każdy surowy pozyskany wiersz nadal przechodzi kontrole deterministyczne i kontrole pochodzenia. Kontekst modelu jest ograniczony do 48 000 znaków; wymagana nowa treść nie jest po cichu przycinana. Kontekst, który nie mieści się w limicie, powoduje jawne przejście na wynik deterministyczny. Pokwitowania rejestrują dokładne identyfikatory zdarzeń przekazane w każdym wywołaniu. Końcowe cytowanie musi wskazywać pełny wiersz albo poprawnie reprezentowane wystąpienie w końcowym kontekście modelu.
 
-Both modes use the same exact column table and provenance-profile dictionary to
-avoid repeating field names. Every substantive model-facing event value is kept;
-the selector verifies that decoding either representation restores that same
-projection. Standard trust caveats appear once in the shared system message, while
-the full deterministic authority remains in the case. A character bound does not
-guarantee that a server's token context will fit. Deployment acceptance checks the
-rendered chat template with the actual tokenizer; a server capacity rejection is
-recorded as a degraded failure, without truncating the evidence or resizing the model.
+Oba tryby używają tej samej dokładnej tabeli kolumn i słownika profili pochodzenia, aby unikać powtarzania nazw pól. Każda merytoryczna wartość zdarzenia prezentowana modelowi jest zachowana; selektor sprawdza, czy dekodowanie każdej z reprezentacji odtwarza tę samą projekcję. Standardowe zastrzeżenia dotyczące zaufania pojawiają się raz we wspólnym komunikacie systemowym, a pełny autorytatywny wynik deterministyczny pozostaje w przypadku. Limit znaków nie gwarantuje zmieszczenia się w tokenowym oknie kontekstu serwera. Kwalifikacja wdrożenia sprawdza wyrenderowany szablon rozmowy przy użyciu rzeczywistego tokenizera; odmowa serwera wynikająca z pojemności jest rejestrowana jako błąd prowadzący do trybu ograniczonego, bez przycinania dowodów ani zmiany rozmiaru modelu.
 
-## Read-only observation catalog
+## Katalog obserwacji tylko do odczytu
 
-Every request must name an event already acquired. The selected catalog entry takes
-its required exact filter from that anchor event.
+Każde żądanie musi wskazywać już pozyskane zdarzenie. Wybrana pozycja katalogu pobiera wymagany dokładny filtr z tego zdarzenia kotwiczącego.
 
-| Catalog entry | Required filter obtained from the anchor | Intended observation |
+| Pozycja katalogu | Wymagany filtr pobierany ze zdarzenia kotwiczącego | Zamierzona obserwacja |
 | --- | --- | --- |
-| `trace_context` | `trace_id` | Continue or inspect an observed trace. |
-| `session_context` | `session_id` | Inspect an observed session. |
-| `actor_history` | `actor_id` | Inspect further activity by an observed actor. |
-| `component_activity` | `component_id` | Inspect further activity involving an observed component. |
+| `trace_context` | `trace_id` | Kontynuowanie lub przegląd obserwowanego śladu. |
+| `session_context` | `session_id` | Przegląd obserwowanej sesji. |
+| `actor_history` | `actor_id` | Przegląd dalszej aktywności obserwowanego aktora. |
+| `component_activity` | `component_id` | Przegląd dalszej aktywności związanej z obserwowanym komponentem. |
 
-Example model proposal:
+Przykładowa propozycja modelu:
 
 ```json
 {
@@ -115,55 +76,35 @@ Example model proposal:
 }
 ```
 
-Only `catalog` and `anchor_event_id` are required. The default direction is `after`
-and the default limit is 25. `after` starts beyond the latest currently observed
-matching event, which allows a proposal to obtain genuinely new rows instead of
-repeating the initial query. `before` reads a bounded ascending set of earlier
-matching rows; it does not promise the nearest preceding rows when the bounded
-query cannot reach them. A selection with no new evidence records that limitation.
+Wymagane są wyłącznie `catalog` i `anchor_event_id`. Domyślny kierunek to `after`, a domyślny limit wynosi 25. `after` zaczyna za najpóźniejszym aktualnie obserwowanym pasującym zdarzeniem, co pozwala propozycji pozyskać rzeczywiście nowe wiersze zamiast powtarzać początkowe zapytanie. `before` odczytuje ograniczony zbiór wcześniejszych pasujących wierszy w kolejności rosnącej; nie gwarantuje najbliższych poprzedzających wierszy, jeżeli ograniczone zapytanie nie może do nich dotrzeć. Wybór, który nie dostarcza nowych dowodów, odnotowuje to ograniczenie.
 
-Optional filters are limited to `actor_id`, `session_id`, `trace_id`, `event_type`,
-`component_id`, `since`, and `until`. Operator filters always remain in effect.
-Exact filter values must already occur in acquired evidence, and time filters
-require a timezone and may only narrow the operator's time window. Unknown fields,
-unknown anchors, unobserved values, broader scope, and unlisted catalog entries are
-refused. These are local store selectors; they never initiate contact with an actor
-or component.
+Opcjonalne filtry są ograniczone do `actor_id`, `session_id`, `trace_id`, `event_type`, `component_id`, `since` i `until`. Filtry operatora zawsze pozostają w mocy. Dokładne wartości filtrów muszą już występować w pozyskanych dowodach, a filtry czasu wymagają strefy czasowej i mogą wyłącznie zawężać okno czasowe operatora. Nieznane pola, nieznane zdarzenia kotwiczące, nieobserwowane wartości, szerszy zakres oraz pozycje nieobecne w katalogu są odrzucane. Są to selektory lokalnego magazynu; nigdy nie inicjują kontaktu z aktorem ani komponentem.
 
-The model has no shell, SQL, file, URL, network, configuration, or arbitrary function
-tool. Those fields and tool requests are rejected. Observation selection does not
-authorize any change to an observed system.
+Model nie ma narzędzia powłoki, SQL, dostępu do plików, adresów URL, sieci, konfiguracji ani dowolnych funkcji. Takie pola i żądania użycia narzędzi są odrzucane. Wybór obserwacji nie upoważnia do żadnej zmiany obserwowanego systemu.
 
-## Budgets and strict input handling
+## Budżety i ścisła obsługa wejścia
 
-| Boundary | Maximum or behavior |
+| Granica | Maksimum lub zachowanie |
 | --- | --- |
-| Observation rounds | 2; callers may select 0, 1, or 2. |
-| Selections per round | 3. An oversized proposal is rejected. |
-| Rows per selection | 100. The effective limit is reduced to the remaining row budget. |
-| Total acquisition budget | 500 returned rows, including initial rows, duplicates, and rows excluded by the snapshot boundary. |
-| Initial rows | `min(limit, observation_budget)`; `limit` is validated between 1 and 5,000. |
-| Model calls | At most two observation calls and one assessment call, subject to runtime call budgets. |
-| HTTP request body | 512 KiB. |
-| HTTP response body | 1 MiB plus one byte used to detect overflow. |
-| Model text | 32,768 characters. |
-| Call deadline | Configured positive timeout, at most 120 seconds; the deadline also interrupts a slow header/body stream. |
-| Output JSON | Bounded depth, node count, integer magnitude and text; duplicate keys, non-finite numbers and invalid Unicode are rejected. |
+| Rundy obserwacji | 2; wywołujący może wybrać 0, 1 lub 2. |
+| Wybory w rundzie | 3. Propozycja przekraczająca limit jest odrzucana. |
+| Wiersze na wybór | 100. Efektywny limit jest zmniejszany do pozostałego budżetu wierszy. |
+| Łączny budżet pozyskania | 500 zwróconych wierszy, w tym wiersze początkowe, duplikaty oraz wiersze wyłączone przez granicę snapshotu. |
+| Wiersze początkowe | `min(limit, observation_budget)`; `limit` jest sprawdzany w zakresie od 1 do 5000. |
+| Wywołania modelu | Najwyżej dwa wywołania obserwacyjne i jedno wywołanie oceny, z uwzględnieniem budżetów wywołań środowiska wykonawczego. |
+| Ciało żądania HTTP | 512 KiB. |
+| Ciało odpowiedzi HTTP | 1 MiB plus jeden bajt służący do wykrycia przekroczenia limitu. |
+| Tekst modelu | 32 768 znaków. |
+| Termin zakończenia wywołania | Skonfigurowany dodatni limit czasu, najwyżej 120 sekund; termin przerywa również powolny strumień nagłówków lub ciała. |
+| Wyjściowy JSON | Ograniczone głębokość, liczba węzłów, wielkość liczb całkowitych i tekst; powtórzone klucze, liczby niebędące wartościami skończonymi oraz nieprawidłowy Unicode są odrzucane. |
 
-A single complete Markdown JSON fence is accepted, including ` ```json ` output
-from a local Bielik-compatible service. Trailing instructions, prose surrounding
-the object, incomplete fences, additional top-level objects, and extra schema
-fields are refused. A server response with `finish_reason="length"` is treated as
-truncated and cannot become an accepted assessment.
+Akceptowany jest pojedynczy kompletny blok JSON w ogrodzeniu Markdown, w tym odpowiedź ` ```json ` z lokalnej usługi zgodnej z Bielikiem. Instrukcje dopisane na końcu, proza otaczająca obiekt, niekompletne ogrodzenia, dodatkowe obiekty najwyższego poziomu i dodatkowe pola schematu są odrzucane. Odpowiedź serwera z `finish_reason="length"` jest traktowana jako ucięta i nie może stać się zaakceptowaną oceną.
 
-The client accepts HTTP(S) literal loopback addresses and the `localhost` spelling,
-which it maps directly to `127.0.0.1`. It does not follow redirects, resolve arbitrary
-hostnames, read proxy environment variables, or send an API credential. URL
-credentials, query strings and fragments are rejected.
+Klient akceptuje HTTP(S) z literalnymi adresami loopback i zapis `localhost`, który mapuje bezpośrednio na `127.0.0.1`. Nie podąża za przekierowaniami, nie rozwiązuje dowolnych nazw hostów, nie odczytuje zmiennych środowiskowych proxy ani nie wysyła poświadczenia API. Dane uwierzytelniające w URL, ciągi zapytania i fragmenty są odrzucane.
 
-## Assessment and provenance authority
+## Ocena i wiążące ustalenia o pochodzeniu
 
-An accepted interpretation has the following shape:
+Zaakceptowana interpretacja ma następującą postać:
 
 ```json
 {
@@ -191,90 +132,36 @@ An accepted interpretation has the following shape:
 }
 ```
 
-The model must copy the deterministic attribution exactly. Every finding must cite
-1–20 distinct model-visible event IDs. Unknown or omitted IDs, invented finding
-codes, invalid severities and attempted attribution changes invalidate the entire
-model assessment. A conservative English/Polish prose check also rejects explicit
-unattested assertions of verified AI activity. This text check is an additional
-guard, not a complete semantic verifier for arbitrary language.
+Model musi dokładnie skopiować deterministyczną atrybucję. Każde ustalenie musi cytować 1–20 różnych identyfikatorów zdarzeń widocznych dla modelu. Nieznane lub pominięte identyfikatory, wymyślone kody ustaleń, nieprawidłowe poziomy istotności i próby zmiany atrybucji unieważniają całą ocenę modelu. Zachowawcza kontrola prozy angielskiej i polskiej odrzuca również jawne stwierdzenia zweryfikowanej aktywności AI bez poświadczenia. Ta kontrola tekstu jest dodatkowym zabezpieczeniem, a nie kompletnym weryfikatorem semantycznym dowolnego języka.
 
-`tracking_decisions` is validated independently by `tracking.validate_tracking`.
-Each tuple must have exactly the six displayed fields, match its cited acquired
-raw event, and match a fresh configured producer verification. A wrong field,
-non-Boolean verification value, unknown/uncited event, extra field, repeated event
-or contradictory tuple rejects the entire model assessment. No prose is parsed as
-a scored tracking decision. Legacy responses without this field can retain a
-bounded cited interpretation, but are explicitly `tracking_scored=false` with
-`tracking_status="unscored_missing"` and cannot satisfy native decision-quality gates.
+`tracking_decisions` jest niezależnie walidowane przez `tracking.validate_tracking`. Każda krotka musi zawierać dokładnie sześć pokazanych pól, odpowiadać cytowanemu, pozyskanemu surowemu zdarzeniu oraz wynikowi ponownej weryfikacji skonfigurowanego producenta. Błędne pole, wartość weryfikacji inna niż logiczna, nieznane lub niecytowane zdarzenie, dodatkowe pole, powtórzone zdarzenie albo sprzeczna krotka powodują odrzucenie całej oceny modelu. Żadna proza nie jest parsowana jako punktowana decyzja śledzenia. Starsze odpowiedzi bez tego pola mogą zachować ograniczoną interpretację z cytowaniami, ale są jawnie oznaczane jako `tracking_scored=false` z `tracking_status="unscored_missing"` i nie mogą spełnić natywnych bramek jakości decyzji.
 
-The authoritative case `attribution`, `summary` and `findings` always come from
-deterministic analysis. `summary` follows the deterministic analyzer's structured
-summary shape. Accepted model text is separate in `model_assessment` and is marked
-`interpretation_only=true`; `assessment` points to that interpretation when valid,
-or to an explicit deterministic fallback when invalid/unavailable. No untrusted
-model prose changes `verified_ai_evidence_ids` or the provenance trust configuration.
+Autorytatywne pola przypadku `attribution`, `summary` i `findings` zawsze pochodzą z analizy deterministycznej. `summary` ma strukturę podsumowania analizatora deterministycznego. Zaakceptowany tekst modelu znajduje się osobno w `model_assessment` i jest oznaczony jako `interpretation_only=true`; `assessment` wskazuje tę interpretację, gdy jest poprawna, albo jawny zastępczy wynik deterministyczny, gdy interpretacja jest nieprawidłowa lub niedostępna. Żadna niezaufana proza modelu nie zmienia `verified_ai_evidence_ids` ani konfiguracji zaufania do pochodzenia.
 
-`verified_ai_evidence_ids` is computed by `verify_event`: the event must have a valid
-attestation from a configured producer whose `actor_kind` is `ai`, and its component
-must match the configured component. A valid service/observer signature is not an
-AI attestation. Claimed labels, a model name in a message, behavioral similarity,
-routing markers, declared SBOM components and the analyst's opinion cannot replace
-this requirement. The HMAC mechanism depends on shared-key custody and the
-truthfulness of the instrumented producer; it does not independently measure the
-running model or establish non-repudiation.
+`verified_ai_evidence_ids` jest wyliczane przez `verify_event`: zdarzenie musi mieć poprawne poświadczenie od skonfigurowanego producenta, którego `actor_kind` wynosi `ai`, a jego komponent musi odpowiadać skonfigurowanemu komponentowi. Poprawny podpis usługi lub obserwatora nie jest poświadczeniem AI. Deklarowane etykiety, nazwa modelu w wiadomości, podobieństwo zachowania, znaczniki routingu, zadeklarowane komponenty SBOM i opinia analityka nie mogą zastąpić tego wymogu. Mechanizm HMAC zależy od ochrony współdzielonego klucza i prawdomówności instrumentowanego producenta; nie mierzy niezależnie uruchomionego modelu ani nie zapewnia niezaprzeczalności.
 
-The system prompt treats every log string, component description and earlier model
-output as untrusted evidence. Prompt instructions are not the enforcement boundary:
-the fixed catalog, scope validation, row limits, citation checks and immutable
-provenance fields remain enforced in application code.
+Prompt systemowy traktuje każdy ciąg tekstowy logu, opis komponentu i wcześniejszą odpowiedź modelu jako niezaufany dowód. Instrukcje promptu nie stanowią granicy egzekwowania reguł: stały katalog, walidacja zakresu, limity wierszy, kontrole cytowań i niezmienne pola pochodzenia pozostają egzekwowane w kodzie aplikacji.
 
-## Case and receipt audit fields
+## Pola audytowe przypadku i pokwitowań
 
-`observation_rounds` retains each proposal, every accepted/refused selection, the
-effective query, returned observation IDs, newly acquired evidence IDs, and
-`before_evidence_ids`/`after_evidence_ids`. Invalid proposals retain bounded raw
-output as untrusted data and a refusal reason. `model_rejections` does the same for
-invalid final assessments. Such rejected text must never be treated as an accepted
-finding by a consuming UI or API client.
+`observation_rounds` zachowuje każdą propozycję, każdy przyjęty lub odrzucony wybór, efektywne zapytanie, identyfikatory zwróconych obserwacji, identyfikatory nowo pozyskanych dowodów oraz `before_evidence_ids`/`after_evidence_ids`. Nieprawidłowe propozycje zachowują ograniczoną surową odpowiedź jako niezaufane dane oraz przyczynę odmowy. `model_rejections` robi to samo dla nieprawidłowych ocen końcowych. Interfejs użytkownika lub klient API korzystający z danych nigdy nie może traktować takiego odrzuconego tekstu jako zaakceptowanego ustalenia.
 
-`model_receipts` records actual request/response SHA-256 hashes, byte counts, status,
-HTTP status, start/end timestamps, wall time, configured and server-reported model
-name, and token usage when the server reports it. The receipt contains no prompt,
-response body, trust key or API secret. Its `context_evidence_ids` are application
-metadata showing what evidence the call received.
+`model_receipts` zapisuje rzeczywiste skróty SHA-256 żądania i odpowiedzi, liczby bajtów, status, status HTTP, znaczniki czasu rozpoczęcia i zakończenia, czas rzeczywisty trwania, skonfigurowaną i zgłoszoną przez serwer nazwę modelu oraz użycie tokenów, jeżeli serwer je raportuje. Pokwitowanie nie zawiera promptu, ciała odpowiedzi, klucza zaufania ani sekretu API. Jego `context_evidence_ids` to metadane aplikacji pokazujące, jakie dowody otrzymało wywołanie.
 
-A complete response hash covers the received HTTP response body. An oversized or
-interrupted response is explicitly marked `response_hash_scope="received_prefix"`;
-its hash must not be interpreted as a complete server response hash. A connection
-failure has no fabricated response hash or token usage. A client-side diagnostic
-receipt is marked as such and does not invent network activity.
+Skrót kompletnej odpowiedzi obejmuje odebrane ciało odpowiedzi HTTP. Odpowiedź zbyt duża lub przerwana jest jawnie oznaczana jako `response_hash_scope="received_prefix"`; jej skrótu nie wolno interpretować jako skrótu kompletnej odpowiedzi serwera. Błąd połączenia nie otrzymuje zmyślonego skrótu odpowiedzi ani użycia tokenów. Pokwitowanie diagnostyczne po stronie klienta jest odpowiednio oznaczane i nie wymyśla aktywności sieciowej.
 
-Model names and token counts are server-reported metadata. Hashes demonstrate which
-bytes were sent/received by this client; they do not prove model weights, hardware,
-honest inference, energy consumption, or a third party's identity.
+Nazwy modeli i liczby tokenów są metadanymi zgłaszanymi przez serwer. Skróty wykazują, jakie bajty ten klient wysłał i odebrał; nie dowodzą wag modelu, sprzętu, uczciwego wykonania inferencji, zużycia energii ani tożsamości osoby trzeciej.
 
-`model_used=true` means a validated final model interpretation was accepted. A model
-may have proposed useful observations before its final answer failed validation;
-that case still uses deterministic fallback and sets `model_used=false`, while
-retaining the actual proposals, receipts and newly acquired evidence. `degraded`,
-`degraded_reasons` and `model_participation` make that distinction visible.
+`model_used=true` oznacza, że zaakceptowano zwalidowaną końcową interpretację modelu. Model mógł zaproponować przydatne obserwacje, zanim jego końcowa odpowiedź nie przeszła walidacji; taki przypadek nadal korzysta z zastępczego wyniku deterministycznego i ustawia `model_used=false`, zachowując rzeczywiste propozycje, pokwitowania i nowo pozyskane dowody. `degraded`, `degraded_reasons` i `model_participation` ujawniają to rozróżnienie.
 
-## Verification
+## Weryfikacja
 
-Run the local fake-server tests without any external service:
+Lokalne testy z symulowanym serwerem można uruchomić bez żadnej usługi zewnętrznej:
 
 ```sh
 python -m unittest discover -s tests -p test_analyst.py -v
 ```
 
-The tests exercise the real HTTP client, SQLite store, event normalization,
-attestation verifier and analyst loop. They cover actual new rows across two
-rounds, consumption of those rows by the final prompt, persisted cases, exact byte
-hash receipts, immutable sequence boundaries, duplicate-row accounting, row and
-call bounds, rejected executable-looking requests, scope expansion attempts,
-hostile log content, forged/incorrect provenance, unknown citations, strict JSON,
-unavailable models, local endpoint restrictions and slow-response deadlines.
+Testy wykorzystują rzeczywistego klienta HTTP, magazyn SQLite, normalizację zdarzeń, weryfikator poświadczeń i pętlę analityka. Obejmują rzeczywiście nowe wiersze pozyskiwane w dwóch rundach, wykorzystanie tych wierszy przez końcowy prompt, utrwalone przypadki, pokwitowania z dokładnymi skrótami bajtów, niezmienne granice sekwencji, rozliczanie zduplikowanych wierszy, limity wierszy i wywołań, odrzucanie żądań przypominających kod wykonywalny, próby rozszerzenia zakresu, wrogą treść logów, sfałszowane lub nieprawidłowe pochodzenie, nieznane cytowania, ścisły JSON, niedostępne modele, ograniczenia lokalnych endpointów i terminy przerywające powolne odpowiedzi.
 
-These tests establish behavior against controlled fake completions. A release must
-separately report its real local-model acceptance run; fake-server tests do not
-claim that a real model participated.
+Te testy potwierdzają zachowanie wobec kontrolowanych, symulowanych odpowiedzi. Wydanie musi osobno przedstawić przebieg kwalifikacji z rzeczywistym lokalnym modelem; testy z symulowanym serwerem nie stanowią twierdzenia, że uczestniczył w nich rzeczywisty model.

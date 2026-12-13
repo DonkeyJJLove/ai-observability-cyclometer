@@ -1,27 +1,16 @@
-# Predictive context with exact evidence preservation
+# Kontekst predykcyjny z dokładnym zachowaniem dowodów
 
-## The implemented advantage and its boundary
+Dokumentacja wersji **0.1.1**, po polsku. [Wersja archiwalna wykorzystana przy kwalifikacji](https://github.com/DonkeyJJLove/ai-observability-cyclometer/blob/b16acd67ff8fd13b455e5afb45b28d9acf9f9946/docs/PERCEPTION.md). Tłumaczenie zachowuje zakres i warunki oryginału.
 
-The product can reduce the repetitive event detail sent to a costly local model
-while continuing to ingest, store, verify and analyze every acquired raw event.
-It also exposes a chronological forecast: what semantic and relational frame was
-expected next, whether that expectation matched the actual observation, and which
-events required retention because they were new or unexpected.
+## Zaimplementowana korzyść i jej granice
 
-That forecast is a cheap deterministic predictor. It does not claim that a weaker
-language model has inferred the hidden reasoning of a stronger one. The separate
-[structural observability argument](STRUCTURAL_ADVANTAGE.md) explains how an
-authenticated observation channel can expose a distinction absent from ordinary
-logs, under explicit coverage and trust assumptions. Equally complete conventional
-tracing has the same relevant information. Context compression is an implementation
-cost comparison, separate from that information-channel claim.
+System może ograniczyć powtarzalne szczegóły zdarzeń przesyłane do kosztownego lokalnego modelu, nadal przyjmując, przechowując, weryfikując i analizując każde pozyskane surowe zdarzenie. Udostępnia również chronologiczną prognozę: jakiej ramy semantycznej i relacyjnej oczekiwano jako następnej, czy oczekiwanie zgadzało się z rzeczywistą obserwacją oraz które zdarzenia wymagały zachowania, ponieważ były nowe lub nieoczekiwane.
 
-There is no global false-negative bound, universal AI-detection guarantee, or
-guarantee about activity outside the instrumentation boundary. Publication requires
-the complete preregistered structural and real-model release gates. Software tests,
-byte savings and a valid reconstruction certificate alone do not satisfy them.
+Za tę prognozę odpowiada niedrogi predyktor deterministyczny. Nie stanowi ona twierdzenia, że słabszy model językowy odtworzył ukryte rozumowanie silniejszego. Osobne [uzasadnienie strukturalnej obserwowalności](STRUCTURAL_ADVANTAGE.md) wyjaśnia, jak uwierzytelniony kanał obserwacji może ujawnić rozróżnienie nieobecne w zwykłych logach, przy jawnych założeniach dotyczących pokrycia obserwacyjnego i zaufania. Równie kompletny konwencjonalny tracing zawiera te same istotne informacje. Kompresja kontekstu jest porównaniem kosztów implementacji, odrębnym od twierdzenia dotyczącego kanału informacyjnego.
 
-## Public interfaces
+Nie ustanowiono globalnego ograniczenia błędów fałszywie ujemnych, gwarancji uniwersalnego wykrywania AI ani gwarancji dotyczącej aktywności poza granicami instrumentacji. Publikacja wymaga spełnienia całego wcześniej zarejestrowanego zestawu bramek strukturalnych i bramek z rzeczywistymi modelami. Same testy oprogramowania, oszczędność bajtów i poprawny certyfikat rekonstrukcji nie spełniają tych warunków.
+
+## Interfejsy publiczne
 
 ```python
 case = run_analysis(
@@ -38,33 +27,15 @@ case = run_analysis(
 )
 ```
 
-The default mode is `predictive_context`. The baseline is
-`full_model_context`. Both use the same source rows, provenance verifier,
-deterministic analyzer, model-facing fields, base prompts, catalog and context
-budget. The baseline sends every row's detail. The predictive mode may replace a
-certified repeated row's detail with a compact occurrence entry referencing a
-retained representative. It receives no additional scoring truth or privileged
-answer.
+Domyślny tryb to `predictive_context`. Wariantem odniesienia jest `full_model_context`. Oba korzystają z tych samych wierszy źródłowych, weryfikatora pochodzenia, analizatora deterministycznego, pól przeznaczonych dla modelu, bazowych promptów, katalogu i budżetu kontekstu. Wariant odniesienia przesyła szczegóły każdego wiersza. Tryb predykcyjny może zastąpić szczegóły certyfikowanego powtórzonego wiersza zwięzłym wpisem wystąpienia, wskazującym zachowanego reprezentanta. Nie otrzymuje dodatkowych danych prawdy odniesienia używanych do punktowania ani uprzywilejowanej odpowiedzi.
 
-`snapshot_last_seq` is optional for ordinary use. When supplied, it must be between
-zero and the current checkpoint's `last_seq`. It fixes the source ceiling for
-sequential comparisons even when saving the first case appends an internal
-publication receipt. Paired cost runs use `max_rounds=0` to prevent different model
-observation selections from changing the source data. Real additional-observation
-acceptance is exercised separately.
+W zwykłym użyciu `snapshot_last_seq` jest opcjonalny. Jeżeli zostanie podany, musi mieścić się między zerem a `last_seq` bieżącego checkpointu. Ustala górną granicę danych źródłowych dla porównań wykonywanych kolejno, nawet gdy zapis pierwszej sprawy dopisuje wewnętrzne pokwitowanie jej publikacji. Sparowane pomiary kosztu używają `max_rounds=0`, aby różne wybory dodatkowych obserwacji przez model nie zmieniały danych źródłowych. Przyjęcie rzeczywistych dodatkowych obserwacji sprawdza się osobno.
 
-Component inventory is selected at the same sequence ceiling. The case scope binds
-the selected import ID, inventory hash and authenticated internal receipt; a later
-import cannot silently enter an earlier analysis or the second arm of a frozen
-comparison. Producer configuration is copied at analysis entry and must also remain
-identical across a paired run.
+Inwentarz komponentów jest wybierany z uwzględnieniem tej samej górnej granicy sekwencji. Zakres sprawy wiąże identyfikator wybranego importu, skrót inwentarza i uwierzytelnione wewnętrzne pokwitowanie; późniejszy import nie może niejawnie wejść do wcześniejszej analizy ani do drugiego ramienia zamrożonego porównania. Konfiguracja producentów jest kopiowana na początku analizy i również musi pozostać identyczna w obu ramionach porównania.
 
-The initial cursor is separate from historical observation scope. Earlier matching
-rows can still be acquired by the read-only catalog. Internal bookkeeping receipts
-remain in the authenticated store but are excluded from workflow/model evidence and
-reported in row-budget accounting.
+Kursor początkowy jest oddzielony od zakresu obserwacji historycznych. Wcześniejsze pasujące wiersze nadal można pozyskać przez katalog służący wyłącznie do odczytu. Wewnętrzne pokwitowania ewidencyjne pozostają w uwierzytelnionym magazynie, ale są wyłączone z dowodów przebiegu działania i dowodów przekazywanych modelowi oraz uwzględniane w rozliczeniu budżetu wierszy.
 
-The selector API is:
+API selektora ma postać:
 
 ```python
 result = select_perception(
@@ -79,81 +50,43 @@ result = select_perception(
 # result: {"context": dict or None, "receipt": dict, "eligible": bool}
 ```
 
-`encode_frames(events, trusted_producers)` returns an internal archive, prediction
-records and rows sorted by ingestion sequence. `decode_frames(archive)` reconstructs
-those rows exactly. The archive contains raw data and remains in memory; the saved
-case holds store-backed references and commitments instead of duplicating all raw
-logs and attestation bytes.
+`encode_frames(events, trusted_producers)` zwraca wewnętrzne archiwum, zapisy predykcji i wiersze uporządkowane według sekwencji przyjęcia do magazynu. `decode_frames(archive)` dokładnie odtwarza te wiersze. Archiwum zawiera surowe dane i pozostaje w pamięci; zapisana sprawa przechowuje odwołania do danych w magazynie i skróty wiążące ich treść zamiast powielać wszystkie surowe logi i bajty poświadczeń.
 
-## A forecast made before seeing the current frame
+## Prognoza powstająca przed poznaniem bieżącej ramy
 
-Events are processed in ascending authenticated store sequence. This is ingestion
-order; event timestamps remain logged observations and may disagree with that order.
-Each actor/session/trace tuple has its own forecast history. Missing correlation
-context forces full retention.
+Zdarzenia są przetwarzane według rosnącej, uwierzytelnionej sekwencji magazynu. Jest to kolejność przyjęcia danych; znaczniki czasu zdarzeń pozostają zapisanymi obserwacjami i mogą być z nią niezgodne. Każda krotka aktora, sesji i śladu ma własną historię prognoz. Brak kontekstu korelacji wymusza zachowanie pełnych szczegółów.
 
-The predictor uses the previous two frame indices. It predicts the unique most
-frequent successor only after at least two matching successor observations in the
-past. A tied or insufficiently supported history causes an abstention. The current
-event is then parsed and checked, its outcome is recorded, and only afterwards is
-the successor table updated.
+Predyktor korzysta z indeksów dwóch poprzednich ram. Przewiduje jednoznacznie najczęściej występującą następną ramę dopiero po co najmniej dwóch zgodnych obserwacjach takiego następstwa w przeszłości. Remis lub niewystarczające wsparcie historyczne powodują powstrzymanie się od prognozy. Następnie bieżące zdarzenie jest parsowane i sprawdzane, wynik zostaje zapisany i dopiero potem aktualizowana jest tabela następstw.
 
-A future event cannot change a previous prediction. Full-snapshot findings and
-frame boundaries may add retention requirements afterwards; they cannot change
-the recorded past-only forecast or authorize an otherwise uncertified omission.
-The property tests compare complete prediction prefixes with independently encoded
-prefixes and with sequences whose future was replaced by hostile content.
+Przyszłe zdarzenie nie może zmienić wcześniejszej prognozy. Ustalenia dotyczące całej migawki i granice ram mogą później dodać wymagania zachowania szczegółów; nie mogą zmienić zapisanej prognozy opartej wyłącznie na przeszłości ani dopuścić pominięcia, które w przeciwnym razie nie byłoby certyfikowane. Testy własności porównują pełne prefiksy predykcji z prefiksami zakodowanymi niezależnie oraz z sekwencjami, których przyszłą część zastąpiono wrogą treścią.
 
-## What makes a frame equal
+## Co oznacza równość ram
 
-The exact guard compares canonical frame **bytes**, not a model's similarity score
-or a hash match alone. A frame includes all substantive event fields, complete
-attributes, source and origin information, a provenance profile, and a relational
-descriptor. Different event content cannot be hidden behind a similar short preview.
+Kontrola dokładności porównuje kanoniczne **bajty** ramy, a nie ocenę podobieństwa wygenerowaną przez model ani samą zgodność skrótów. Rama obejmuje wszystkie merytoryczne pola zdarzenia, kompletne atrybuty, informacje o źródle i pochodzeniu zapisu, profil proweniencji oraz opis relacji. Odmiennej treści zdarzenia nie można ukryć za podobnym krótkim podglądem.
 
-| Field class | Treatment |
+| Klasa pól | Sposób postępowania |
 | --- | --- |
-| Actor, session, trace, component, parent, event type, action, outcome, duration and source | Exact frame equality is required. |
-| Attributes, including nested messages, markers, component versions and target-component fields | Compared in full; a changed suffix or nested value creates a different frame. |
-| Event ID, ingestion sequence and observed timestamp | Preserved for every occurrence in the visible event ledger. |
-| Timing relations | Exact integer microsecond gaps to the previous same-lane event and to a known parent are included in the frame. Negative/ambiguous ordering forces retention. |
-| Relational context | Previous semantic-frame commitment, parent visibility in the past, parent semantic commitment and recent component-role shape are included. |
-| Valid producer attestation | Every raw row is independently verified. The frame binds verification outcome, producer, actor kind, configured component and an internal trust-configuration identity. |
-| Per-event HMAC bytes | Kept in the raw store-backed residual; they can vary when ID/time vary even when the verified substantive frame repeats. |
-| Invalid/unknown attestation | Full retention is mandatory. A repeated invalid signature does not become trusted through repetition. |
-| Chain hash, received timestamp and other per-occurrence storage residuals | Preserved by exact reconstruction and bound by raw-record hashes; they are not discarded from the store. |
+| Aktor, sesja, ślad, komponent, rodzic, typ zdarzenia, działanie, wynik, czas trwania i źródło | Wymagana jest dokładna równość ram. |
+| Atrybuty, w tym zagnieżdżone komunikaty, markery, wersje komponentów i pola komponentu docelowego | Są porównywane w całości; zmiana końcówki lub wartości zagnieżdżonej tworzy inną ramę. |
+| Identyfikator zdarzenia, sekwencja przyjęcia i zaobserwowany znacznik czasu | Są zachowane dla każdego wystąpienia w widocznym rejestrze zdarzeń. |
+| Relacje czasowe | Rama zawiera dokładne całkowitoliczbowe odstępy w mikrosekundach względem poprzedniego zdarzenia w tej samej historii i względem znanego rodzica. Ujemna różnica czasu lub niejednoznaczna kolejność wymuszają zachowanie szczegółów. |
+| Kontekst relacyjny | Obejmuje skrót wiążący poprzednią ramę semantyczną, widoczność rodzica w przeszłości, skrót wiążący treść semantyczną rodzica i układ ostatnich ról komponentów. |
+| Poprawne poświadczenie producenta | Każdy surowy wiersz jest weryfikowany niezależnie. Rama wiąże wynik weryfikacji, producenta, rodzaj aktora, skonfigurowany komponent i wewnętrzną tożsamość konfiguracji zaufania. |
+| Bajty HMAC poszczególnych zdarzeń | Pozostają w surowych danych właściwych danemu wystąpieniu, przechowywanych w magazynie; mogą się różnić przy zmianach identyfikatora lub czasu, nawet gdy zweryfikowana merytoryczna rama się powtarza. |
+| Niepoprawne lub nieznane poświadczenie | Obowiązkowo zachowuje się pełne szczegóły. Powtarzający się niepoprawny podpis nie staje się zaufany wskutek powtarzania. |
+| Skrót łańcucha, znacznik czasu przyjęcia i inne dane magazynowe właściwe poszczególnym wystąpieniom | Są zachowywane przez dokładną rekonstrukcję i wiązane skrótami surowych rekordów; nie są usuwane z magazynu. |
 
-Marker/identity disagreements, changed relationships, changed substantive
-attributes, new components and changed authority profiles therefore require full
-retention or a context-budget fallback. An existing frame arriving in an unexpected
-forecast context also remains full, even if ordinary deduplication could represent
-it by reference.
+Niezgodności markerów lub tożsamości, zmienione relacje, zmienione merytoryczne atrybuty, nowe komponenty i zmienione profile określające podstawę rozstrzygnięcia wymagają zatem zachowania pełnych szczegółów albo przejścia do trybu zastępczego z powodu budżetu kontekstu. Istniejąca rama pojawiająca się w nieoczekiwanym kontekście prognozy również pozostaje pełna, nawet jeżeli zwykła deduplikacja mogłaby przedstawić ją przez odwołanie.
 
-Predictability does not make an observation true. A poisoned log remains untrusted
-data. Model-suggested tool execution and attribution changes remain subject to the
-same analyst validation as in full-context mode.
+Przewidywalność nie czyni obserwacji prawdziwą. Zatruty log pozostaje niezaufanymi danymi. Wykonanie narzędzi proponowane przez model i zmiany atrybucji nadal podlegają tej samej walidacji analityka co w trybie pełnego kontekstu.
 
-## Retention and the repeated-event ledger
+## Zachowanie szczegółów i rejestr powtarzających się zdarzeń
 
-Every deterministic finding citation remains represented in the model-visible
-event set. All security-relevant contributors and nonroutine citations retain full
-detail, independently of shortened display citation lists. Routine verified-producer
-and repeated-motif citations may use the exact occurrence ledger, with the first
-and last cited occurrences and each frame's representatives kept in full. This
-rule does not depend on whether a display citation list happens to contain 24, 40
-or more event IDs. Newly acquired observations, referenced parents,
-the first/last occurrence of a frame, novel or unexpected frames, invalid provenance,
-missing correlation context and temporal discrepancies are also retained.
+Każde cytowanie dowodu w deterministycznym ustaleniu pozostaje reprezentowane w zbiorze zdarzeń widocznym dla modelu. Wszystkie zdarzenia istotne dla ustaleń dotyczących bezpieczeństwa oraz cytowania spoza kategorii rutynowych zachowują pełne szczegóły, niezależnie od skróconych list cytowań prezentowanych w widoku. Rutynowe cytowania dotyczące zweryfikowanego producenta i powtarzalnych motywów mogą korzystać z dokładnego rejestru wystąpień, przy zachowaniu pełnych szczegółów pierwszego i ostatniego cytowanego wystąpienia oraz reprezentantów każdej ramy. Reguła nie zależy od tego, czy wyświetlana lista cytowań zawiera akurat 24, 40 czy więcej identyfikatorów zdarzeń. Zachowywane są także nowo pozyskane obserwacje, wskazani rodzice, pierwsze i ostatnie wystąpienie ramy, ramy nowe lub nieoczekiwane, niepoprawna proweniencja, brak kontekstu korelacji i rozbieżności czasowe.
 
-Both modes use `event_table_v1`: `event_columns` names each position in `event_rows`,
-and `provenance_columns` names each position in `provenance_profiles`. Each row has
-a profile index instead of repeating the same profile keys. Attributes remain
-complete objects. Finding `evidence_seq` lists refer to the unique `_seq` column;
-the answer must still cite actual `event_id` values. This common exact encoding
-reduces JSON/schema overhead equally for both arms.
+Oba tryby używają `event_table_v1`: `event_columns` określa nazwy poszczególnych pozycji w `event_rows`, a `provenance_columns` określa nazwy poszczególnych pozycji w `provenance_profiles`. Każdy wiersz zawiera indeks profilu zamiast powtarzać te same klucze profilu. Atrybuty pozostają kompletnymi obiektami. Listy `evidence_seq` w ustaleniach odwołują się do unikalnej kolumny `_seq`; odpowiedź nadal musi cytować rzeczywiste wartości `event_id`. To wspólne dokładne kodowanie zmniejsza narzut JSON i schematu w jednakowy sposób dla obu ramion.
 
-`occurrence_columns` is `["event_id", "_seq", "occurred_at"]`. For a certified repeat,
-the context contains a group such as:
+`occurrence_columns` ma wartość `["event_id", "_seq", "occurred_at"]`. Dla certyfikowanego powtórzenia kontekst zawiera grupę taką jak:
 
 ```json
 {
@@ -166,134 +99,72 @@ the context contains a group such as:
 }
 ```
 
-The occurrence inherits the representative's repeated fields and verified
-provenance profile, while retaining its own identity, time and sequence.
-Each occurrence still names an actual acquired event. The model may cite a valid
-ledger occurrence, because its represented fields and identity are visible; it may
-not invent a new ID or cite a record outside the acquired context.
+Wystąpienie dziedziczy powtarzające się pola reprezentanta i jego zweryfikowany profil proweniencji, zachowując własną tożsamość, czas i sekwencję. Każde wystąpienie nadal wskazuje rzeczywiste pozyskane zdarzenie. Model może zacytować poprawne wystąpienie z rejestru, ponieważ reprezentowane przez nie pola i tożsamość są widoczne; nie może wymyślać nowego identyfikatora ani cytować rekordu spoza pozyskanego kontekstu.
 
-No novel attribute is silently shortened to fit. If required model context cannot
-fit the same fixed character budget used by the full baseline, the model call is
-not made and the final case records deterministic fallback. Every acquired raw row
-still participates in deterministic checks.
+Żaden nowy atrybut nie jest niejawnie skracany, aby zmieścić dane. Jeżeli wymagany kontekst modelu nie mieści się w tym samym stałym budżecie znaków, którego używa pełny wariant odniesienia, wywołanie modelu nie następuje, a końcowa sprawa odnotowuje przejście do analizy deterministycznej. Każdy pozyskany surowy wiersz nadal uczestniczy w kontrolach deterministycznych.
 
-`model_context_events(context)` decodes the complete model-facing projection, and
-`context_evidence_ids(context)` returns its actual event IDs. The selector checks
-`model_projection_reconstruction_equal` before allowing a call. This is separate
-from raw-event restoration: individual signatures and storage residuals remain in
-the authenticated store. The common prompt omits duplicate standard caveat
-paragraphs and repeated random IDs in findings; the underlying facts and their
-sequence-to-event mapping remain available in both modes.
+`model_context_events(context)` dekoduje kompletną projekcję przeznaczoną dla modelu, a `context_evidence_ids(context)` zwraca jej rzeczywiste identyfikatory zdarzeń. Selektor sprawdza `model_projection_reconstruction_equal`, zanim dopuści wywołanie. Jest to kontrola odrębna od odtworzenia surowych zdarzeń: indywidualne podpisy i dane magazynowe właściwe wystąpieniom pozostają w uwierzytelnionym magazynie. Wspólny prompt pomija powielone akapity standardowych zastrzeżeń i powtarzające się losowe identyfikatory w ustaleniach; stanowiące ich podstawę fakty oraz mapowanie sekwencji na zdarzenia pozostają dostępne w obu trybach.
 
-## Exact certification scope
+## Dokładny zakres certyfikacji
 
-Let `E` be the complete acquired, sequence-ordered rows. The internal encoder creates
-frames and per-occurrence residuals, and the implementation checks exact byte
-equality after decoding:
+Niech `E` oznacza wszystkie pozyskane wiersze uporządkowane według sekwencji. Wewnętrzny koder tworzy ramy i dane właściwe poszczególnym wystąpieniom, a implementacja sprawdza dokładną równość bajtów po dekodowaniu:
 
 \[
 D(C(E), R) = E.
 \]
 
-Here `R` includes immutable store-backed residuals such as individual attestation
-bytes and storage metadata. The transmitted model prompt alone is **not standalone
-lossless storage**. The receipt explicitly sets
-`decoder_requires_store_backed_residuals=true` and
-`standalone_model_context_lossless=false`.
+`R` obejmuje tu niezmienne dane przechowywane w magazynie i właściwe poszczególnym wystąpieniom, takie jak indywidualne bajty poświadczeń i metadane magazynowe. Sam prompt przesyłany do modelu **nie jest samodzielnym bezstratnym zapisem danych**. Pokwitowanie jawnie ustawia `decoder_requires_store_backed_residuals=true` i `standalone_model_context_lossless=false`.
 
-Under source integrity, configuration and decoder assumptions, exact restoration
-preserves the declared deterministic query family: identity/time/sequence filters,
-configured producer verification for every event, and the complete deterministic
-findings/features/attribution/evidence result. The case uses the analyzer's result
-over the full raw source, and a separate authority commitment binds that result.
+Przy założeniach dotyczących integralności źródła, konfiguracji i dekodera dokładne odtworzenie zachowuje zadeklarowaną rodzinę zapytań deterministycznych: filtry tożsamości, czasu i sekwencji, weryfikację skonfigurowanego producenta dla każdego zdarzenia oraz kompletny wynik obejmujący deterministyczne ustalenia, cechy, atrybucję i dowody. Sprawa korzysta z wyniku analizatora dla pełnego surowego źródła, a osobny skrót wiąże wynik stanowiący podstawę rozstrzygnięcia.
 
-Hashes identify and bind bytes; hashes alone do not authenticate a dishonest source
-or replace protected checkpoints and chain verification. The residuals' trust is
-conditional on the store/chain/attestation assumptions documented by the product.
-Valid HMACs likewise depend on key custody and truthful producer instrumentation.
+Skróty identyfikują i wiążą bajty; same skróty nie uwierzytelniają nieuczciwego źródła ani nie zastępują chronionych checkpointów i weryfikacji łańcucha. Zaufanie do danych właściwych wystąpieniom zależy od założeń dotyczących magazynu, łańcucha i poświadczeń opisanych w dokumentacji systemu. Poprawne HMAC również zależą od ochrony kluczy i zgodnej z prawdą instrumentacji producenta.
 
-The certificate does not establish that arbitrary model text, reasoning or decisions
-are identical after the representation changes. It always sets
-`model_text_equivalence_certified=false`. Accepted model output still needs valid
-citations and immutable provenance checks, and comparative decision quality remains
-an empirical release gate.
+Certyfikat nie dowodzi, że dowolny tekst, rozumowanie lub decyzje modelu pozostają identyczne po zmianie reprezentacji. Zawsze ustawia `model_text_equivalence_certified=false`. Przyjęta odpowiedź modelu nadal wymaga poprawnych cytowań i niezmiennych kontroli proweniencji, a porównawcza jakość decyzji pozostaje empiryczną bramką dopuszczenia wydania.
 
-## Honest conventional baselines and failure cases
+## Rzetelne konwencjonalne warianty odniesienia i przypadki niepowodzenia
 
-The receipt also serializes two counterfactual representations over the same source,
-frames, protection rules and provenance guard:
+Pokwitowanie zawiera również serializację dwóch alternatywnych reprezentacji tego samego źródła, ram, reguł ochrony i kontroli proweniencji:
 
-- **Exact-frame deduplication** uses a representative whenever the exact frame has
-  already occurred and no mandatory retention rule applies.
-- **Run-length coding** replaces only eligible consecutive repeats of the same frame.
+- **Deduplikacja dokładnych ram** używa reprezentanta zawsze, gdy dokładnie taka rama już wystąpiła i nie obowiązuje żadna reguła nakazująca zachowanie szczegółów.
+- **Kodowanie długości serii** zastępuje wyłącznie kwalifikujące się kolejne powtórzenia tej samej ramy.
 
-These are context-byte comparisons. They do not call a model or claim measured
-answer quality. Exact-frame deduplication can match or outperform the stricter
-predictor-gated selector. When it does, the product reports that result; it cannot
-claim prediction creates more information or better compression than an equivalent
-lossless baseline.
+Są to porównania liczby bajtów kontekstu. Nie wywołują modelu ani nie stanowią twierdzenia o zmierzonej jakości odpowiedzi. Deduplikacja dokładnych ram może dorównać bardziej restrykcyjnemu selektorowi wymagającemu zgodności z predykcją lub go przewyższyć. Jeżeli tak się dzieje, system raportuje taki wynik; nie może twierdzić, że predykcja tworzy więcej informacji albo daje lepszą kompresję niż równoważny bezstratny wariant odniesienia.
 
-Sources with unique attributes, changing counters, fresh unknown provenance,
-unpredictable timing, or many protected anomalies may provide little or no omission
-benefit. Microsecond timing variation is preserved rather than rounded away for a
-better result. A no-redundancy control returns the full context with
-`fallback_reasons=["no_certified_repetition"]`. If the repetitive representation is
-not smaller, it returns the full context with `compression_not_smaller`. These are
-explicit representation fallbacks; a valid full-context model assessment can still
-be accepted.
+Źródła o unikalnych atrybutach, zmieniających się licznikach, nowej nieznanej proweniencji, nieprzewidywalnych odstępach czasu lub licznych chronionych anomaliach mogą dawać niewielką korzyść z pomijania szczegółów albo nie dawać jej wcale. Zmienność czasowa w mikrosekundach jest zachowywana, a nie zaokrąglana w celu uzyskania lepszego wyniku. Kontrola bez redundancji zwraca pełny kontekst z `fallback_reasons=["no_certified_repetition"]`. Jeżeli reprezentacja powtórzeń nie jest mniejsza, zwracany jest pełny kontekst z `compression_not_smaller`. Są to jawne powroty do reprezentacji zastępczej; poprawna ocena modelu korzystającego z pełnego kontekstu nadal może zostać przyjęta.
 
-## Receipts and paired measurements
+## Pokwitowania i sparowane pomiary
 
-Each case stores `perception.receipts`. The final entry is selected by
-`perception.final_receipt_index`. Each actual model receipt links back through
-`perception_receipt_index`; a selector preview without an actual call has
-`model_call_attempted=false`.
+Każda sprawa zapisuje `perception.receipts`. Końcowy wpis jest wskazywany przez `perception.final_receipt_index`. Każde pokwitowanie rzeczywistego wywołania modelu odsyła do odpowiedniego wpisu przez `perception_receipt_index`; podgląd selektora bez rzeczywistego wywołania ma `model_call_attempted=false`.
 
-| Receipt field | Meaning |
+| Pole pokwitowania | Znaczenie |
 | --- | --- |
-| `original_event_count`, `shown_event_count`, `omitted_event_count` | Original acquired rows, full-detail rows shown, and rows represented by the ledger; original equals shown plus omitted. |
-| `source_events_sha256`, `source_membership_sha256` | Commitments to exact source rows and ordered identity/sequence membership. |
-| `shown_membership_sha256`, `omitted_membership_sha256` | Commitments to the two disjoint representation memberships. |
-| `reconstruction_sha256`, `input_reconstruction_equal` | Exact raw-event restoration check. |
-| `model_projection_reconstruction_equal` | Exact restoration of all model-facing fields from the actual column/ledger representation. |
-| `model_context_format`, `context_sha256` | Wire-format version and commitment to the actual serialized evidence context. |
-| `authority_sha256` | Commitment to the deterministic result used by the case. |
-| `protected_evidence_ids`, `all_protected_retained` | Mandatory protected rows and the retention check. |
-| `full_detail_citation_evidence_ids`, `security_protected_evidence_ids` | Citation landmarks and all nonroutine contributors requiring full detail. |
-| `finding_citation_evidence_ids`, `all_finding_citations_represented` | All finding citations, each represented by full detail or an exact routine occurrence ledger. |
-| `novel_evidence_ids`, `unexpected_evidence_ids`, `new_evidence_ids` | New frames, forecast misses, and newly acquired observations. |
-| `decisions`, `retention_reason_counts` | Per-event reasons and aggregate retention counts. |
-| `omission_references` | Event ID, sequence, representative ID and raw-record hash for every omitted detail row. |
-| `context_bytes`, `full_context_bytes` | Actual canonical serialized context sizes, excluding shared system prompts. |
-| `exact_frame_baseline_context_bytes`, `run_length_baseline_context_bytes` | Counterfactual conventional context sizes. |
-| `predictor`, `guard_wall_ms` | Past-only prediction counts/support rules and actual selector elapsed time. |
-| `fallback`, `fallback_reasons`, `status` | Explicit no-benefit, invalid-metadata or context-budget outcomes. |
+| `original_event_count`, `shown_event_count`, `omitted_event_count` | Pierwotne pozyskane wiersze, pokazane wiersze z pełnymi szczegółami oraz wiersze reprezentowane przez rejestr; liczba pierwotnych wierszy jest równa sumie pokazanych i pominiętych. |
+| `source_events_sha256`, `source_membership_sha256` | Skróty wiążące dokładne wiersze źródłowe i uporządkowany zbiór par tożsamości oraz sekwencji. |
+| `shown_membership_sha256`, `omitted_membership_sha256` | Skróty wiążące dwa rozłączne zbiory przynależności do sposobów reprezentacji. |
+| `reconstruction_sha256`, `input_reconstruction_equal` | Kontrola dokładnego odtworzenia surowych zdarzeń. |
+| `model_projection_reconstruction_equal` | Dokładne odtworzenie wszystkich pól przeznaczonych dla modelu z rzeczywistej reprezentacji kolumnowej i rejestru wystąpień. |
+| `model_context_format`, `context_sha256` | Wersja formatu transmisji i skrót wiążący rzeczywisty zserializowany kontekst dowodowy. |
+| `authority_sha256` | Skrót wiążący wynik deterministyczny używany przez sprawę. |
+| `protected_evidence_ids`, `all_protected_retained` | Wiersze objęte obowiązkową ochroną i kontrola ich zachowania. |
+| `full_detail_citation_evidence_ids`, `security_protected_evidence_ids` | Wyznaczone wystąpienia cytowań i wszystkie zdarzenia współtworzące ustalenia spoza kategorii rutynowych, wymagające pełnych szczegółów. |
+| `finding_citation_evidence_ids`, `all_finding_citations_represented` | Wszystkie cytowania w ustaleniach, każde reprezentowane przez pełne szczegóły albo dokładny rejestr rutynowych wystąpień. |
+| `novel_evidence_ids`, `unexpected_evidence_ids`, `new_evidence_ids` | Nowe ramy, nietrafione prognozy i nowo pozyskane obserwacje. |
+| `decisions`, `retention_reason_counts` | Powody zachowania szczegółów dla poszczególnych zdarzeń i zbiorcze liczniki ich zachowania. |
+| `omission_references` | Identyfikator zdarzenia, sekwencja, identyfikator reprezentanta i skrót surowego rekordu dla każdego wiersza, którego szczegóły pominięto. |
+| `context_bytes`, `full_context_bytes` | Rzeczywiste rozmiary kanonicznie zserializowanego kontekstu, z wyłączeniem wspólnych promptów systemowych. |
+| `exact_frame_baseline_context_bytes`, `run_length_baseline_context_bytes` | Rozmiary alternatywnych konwencjonalnych reprezentacji kontekstu. |
+| `predictor`, `guard_wall_ms` | Liczniki predykcji opartych wyłącznie na przeszłości, reguły wymaganego wsparcia i rzeczywisty czas działania selektora. |
+| `fallback`, `fallback_reasons`, `status` | Jawne wyniki oznaczające brak korzyści, niepoprawne metadane lub ograniczenie budżetu kontekstu. |
 
-For a real cost comparison, freeze source rows, snapshot, component inventory, trust
-configuration, model settings and the release protocol before holdout calls. Both
-arms must produce accepted, non-degraded cited cases over the same source and
-authority commitments. Compare actual server-reported `prompt_tokens` across all
-attempted calls. Context bytes, guessed token counts and fake completions cannot
-replace real usage receipts. Score the predeclared decisions independently of the
-representation, and retain failures and counterexamples.
+W rzeczywistym porównaniu kosztu należy przed wywołaniami na zbiorze odłożonym zamrozić wiersze źródłowe, migawkę, inwentarz komponentów, konfigurację zaufania, ustawienia modelu i protokół wydania. Oba ramiona muszą dostarczyć przyjęte, niezdegradowane sprawy z cytowaniami, oparte na tych samych zobowiązaniach skrótowych dotyczących źródła i podstawy rozstrzygnięcia. Należy porównać rzeczywiste `prompt_tokens` zgłoszone przez serwer we wszystkich próbach wywołań. Liczba bajtów kontekstu, odgadywana liczba tokenów i pozorowane odpowiedzi modelu nie mogą zastąpić rzeczywistych pokwitowań użycia. Wcześniej zadeklarowane decyzje należy punktować niezależnie od reprezentacji oraz zachować niepowodzenia i kontrprzykłady.
 
-Decision quality uses strict `tracking_decisions` tuples whose values and cited
-membership are independently revalidated against raw evidence. Every submitted
-tuple must be correct; an extra wrong or contradictory tuple invalidates the set.
-Free-text explanations remain unscored for this gate, and a response without
-structured decisions cannot pass it. Correct tuples on unrelated filler events do
-not satisfy a preregistered requirement to track the observed producer's actions.
+Jakość decyzji jest oceniana za pomocą ścisłych krotek `tracking_decisions`, których wartości i przynależność do cytowanych dowodów są niezależnie sprawdzane ponownie względem surowych danych. Każda przekazana krotka musi być poprawna; dodatkowa błędna lub sprzeczna krotka unieważnia cały zestaw. Wyjaśnienia w swobodnym tekście pozostają poza punktowaniem tej bramki, a odpowiedź bez decyzji strukturalnych nie może jej zaliczyć. Poprawne krotki dotyczące niepowiązanych zdarzeń tła nie spełniają wcześniej zarejestrowanego wymagania śledzenia działań obserwowanego producenta.
 
-## Focused verification
+## Ukierunkowana weryfikacja
 
 ```sh
 python -m unittest discover -s tests -p test_perception.py -v
 python -m unittest discover -s tests -p test_analyst.py -v
 ```
 
-The tests cover lossless reconstruction and declared-filter equivalence across
-varied sequences; prefix invariance of predictions; exact attribute, relation,
-marker and timing novelty; poisoned messages; fresh valid HMACs versus tampering
-and unknown producers; unchanged authority across frozen input modes; mandatory
-retention; explicit no-redundancy fallback; and equality of baseline/fallback model
-inputs. These are implementation checks, separate from real-model holdout results.
+Testy obejmują bezstratną rekonstrukcję i równoważność zadeklarowanych filtrów dla zróżnicowanych sekwencji; niezmienniczość prefiksów predykcji; dokładne wykrywanie nowości atrybutów, relacji, markerów i czasu; zatrute komunikaty; nowe poprawne HMAC w porównaniu z manipulacją i nieznanymi producentami; niezmienioną podstawę rozstrzygnięcia między trybami dla zamrożonego wejścia; obowiązkowe zachowanie szczegółów; jawny powrót do pełnego kontekstu przy braku redundancji; oraz równość wejść modelu w wariancie odniesienia i trybie zastępczym. Są to kontrole implementacji, odrębne od wyników rzeczywistych modeli na zbiorze odłożonym.

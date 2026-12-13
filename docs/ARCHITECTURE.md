@@ -1,6 +1,6 @@
 # Architektura i znaczenie obserwacji
 
-Produkt łączy dwie pętle. Pętla deterministyczna przetwarza każdy przyjęty rekord w zakresie sprawy, sprawdza jego pochodzenie i bada relacje. Pętla modelu otrzymuje ograniczony kontekst, wskazuje potrzebny odczyt i proponuje ocenę z cytowaniami. Wynik modelu nie daje sam sobie uprawnienia do działania ani do nadania pochodzenia AI.
+System łączy dwie pętle. Pętla deterministyczna przetwarza każdy przyjęty rekord w zakresie sprawy, sprawdza jego pochodzenie i bada relacje. Pętla modelu otrzymuje ograniczony kontekst, wskazuje potrzebny odczyt i proponuje ocenę z cytowaniami. Wynik modelu nie daje sam sobie uprawnienia do działania ani do nadania pochodzenia AI.
 
 ```mermaid
 flowchart TD
@@ -43,7 +43,7 @@ Certyfikat wiąże uporządkowany zbiór źródłowy, pozostałości niezbędne 
 
 Dobór obserwacji przez model jest odczytem zamrożonego magazynu. Nie steruje backendami i nie otwiera dodatkowych plików. Propozycja musi wskazywać znany dowód, dozwolony katalog, kierunek oraz limit. Zaakceptowany odczyt nadal mieści się w filtrze i budżecie pierwotnej sprawy. Wszystkie próby trafiają do pokwitowania, w tym odrzucone propozycje.
 
-## Elementy produktu
+## Elementy systemu
 
 | Element | Pliki | Odpowiedzialność |
 | --- | --- | --- |
@@ -54,4 +54,4 @@ Dobór obserwacji przez model jest odczytem zamrożonego magazynu. Nie steruje b
 | Obserwator routingu | `markers.py`, `proxy.py` | Poświadczone metadane rzeczywistego przejścia przez proxy. |
 | Eksploatacja | `runtime.py`, `api.py`, `cli.py`, `static/` | Budżet, blokady, API, panel i polecenia operatora. |
 
-Repozytorium zawiera oddzielny walidator skończonego modelu obserwowalności i harness natywnego produktu. Oba są jawne i powtarzalne, lecz tylko uruchomienie natywne z pokwitowaniami potwierdza rzeczywisty udział lokalnych modeli.
+Repozytorium zawiera oddzielny walidator skończonego modelu obserwowalności i harness natywnego systemu. Oba są jawne i powtarzalne, lecz tylko uruchomienie natywne z pokwitowaniami potwierdza rzeczywisty udział lokalnych modeli.

@@ -1,6 +1,6 @@
 # Granica bezpieczeństwa
 
-Produkt służy obronnej obserwacji źródeł i procesów należących do operatora. Pozyskiwanie dodatkowego dowodu jest ograniczonym odczytem istniejącego stanu. Model nie otrzymuje powłoki, nie wybiera dowolnych adresów, nie uruchamia skanera i nie blokuje systemów.
+System służy obronnej obserwacji źródeł i procesów należących do operatora. Pozyskiwanie dodatkowego dowodu jest ograniczonym odczytem istniejącego stanu. Model nie otrzymuje powłoki, nie wybiera dowolnych adresów, nie uruchamia skanera i nie blokuje systemów.
 
 ## Co chroni ten projekt
 

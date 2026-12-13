@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "base_commit": "b16acd67ff8fd13b455e5afb45b28d9acf9f9946",
+  "patch_commit": "277ef6391bf482b11005b487dd3bfc1ae7607743",
+  "patch_branch": "fix/windows-overload-close",
+  "patch_status": "PATCH_CANDIDATE",
+  "new_model_qualification": "NOT_RUN",
+  "first_ci_run_id": 49165447092,
+  "patch_ci_run_id": 49166101688,
+  "patch_ci_jobs": [
+    {
+      "job_id": 151245887204,
+      "tests_run": 108,
+      "skipped": 1,
+      "seconds": 14.431,
+      "status": "PASS"
+    },
+    {
+      "job_id": 151245887487,
+      "tests_run": 108,
+      "skipped": 1,
+      "seconds": 15.092,
+      "status": "PASS"
+    },
+    {
+      "job_id": 151245887525,
+      "tests_run": 108,
+      "skipped": 0,
+      "seconds": 6.332,
+      "status": "PASS"
+    },
+    {
+      "job_id": 151245887576,
+      "tests_run": 108,
+      "skipped": 0,
+      "seconds": 6.011,
+      "status": "PASS"
+    }
+  ],
+  "qualification_v2": {
+    "status": "PASS",
+    "gates_passed": 17,
+    "source_bound_to_commit": "b16acd67ff8fd13b455e5afb45b28d9acf9f9946"
+  }
+}
