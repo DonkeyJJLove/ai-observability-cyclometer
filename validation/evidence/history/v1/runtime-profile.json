@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "build_info": "b10809-5266f24da",
+  "analyst_alias": "bielik-research-q8",
+  "context_limit": 8192,
+  "chat_template": "{%- for message in messages -%}\n  {{- '<|im_start|>' + message.role + '\n' + message.content + '<|im_end|>\n' -}}\n{%- endfor -%}\n{%- if add_generation_prompt -%}\n  {{- '<|im_start|>assistant\n' -}}\n{%- endif -%}",
+  "chat_template_sha256": "cc145ac597328b60dbce2631dce17c0c84bb6a87b2380cc0473e2e1291965db7",
+  "profile": "--no-jinja --chat-template chatml --reasoning-format none",
+  "sampling_temperature_request": 0,
+  "completion_tokens_request": 512,
+  "scope": "Server reported identity and explicit launch profile; not a measurement of relative model capability."
+}

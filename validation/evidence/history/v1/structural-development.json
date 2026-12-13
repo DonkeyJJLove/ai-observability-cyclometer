@@ -1,0 +1,183 @@
+{
+  "status": "PASS",
+  "finite_universe_count": 96,
+  "independent_exhaustive_factor_coverage": true,
+  "fiber_refinement": {
+    "o0_fibers": 2,
+    "o1_fibers": 96,
+    "o2_fibers": 96,
+    "o1_refines_o0": true,
+    "properly_split_o0_fibers": 2,
+    "q_ambiguous_o0_fibers": 2,
+    "q_constant_in_every_o1_fiber": true
+  },
+  "deterministic_query_recovery": true,
+  "conventional_baseline_equivalence": true,
+  "product_provenance_crosscheck": true,
+  "truth_separation": {
+    "observation_whitelist_pass": true,
+    "truth_passed_to_projectors": false
+  },
+  "causal_prefix_check": {
+    "passed": true,
+    "prefix_groups": 24,
+    "shared_past_groups_with_multiple_executions": 24
+  },
+  "finite_uniform_distribution_only": {
+    "best_possible_joint_q_accuracy_from_o0": 0.020833333333333332,
+    "o1_exact_q_accuracy": 1.0,
+    "not_a_real_world_accuracy_estimate": true
+  },
+  "boundary_controls": {
+    "status": "PASS",
+    "checks": {
+      "semantic_tamper_rejected": true,
+      "retained_checkpoint_detects_tail_removal": true,
+      "inventory_receipt_binds_actual_content": true,
+      "service_cannot_verify_ai": true,
+      "unsigned_cannot_verify_ai": true,
+      "forged_ai_cannot_verify_ai": true,
+      "producer_component_binding_enforced": true,
+      "marker_flag_alone_has_no_observer_authority": true,
+      "valid_chain_does_not_upgrade_unsigned_marker_claim": true,
+      "valid_partial_chain_does_not_establish_coverage": true,
+      "observer_marker_time_checked_at_capture": true,
+      "trusted_key_compromise_is_explicitly_outside_guarantee": true,
+      "events_outside_observed_boundary_are_not_claimed_identifiable": true,
+      "ingest_cannot_impersonate_internal_metadata_origin": true
+    },
+    "limitations": [
+      "A compromised trusted signing key defeats the provenance assumption.",
+      "Actions outside the declared observation boundary may be identical under every implemented channel.",
+      "A retained protected checkpoint and known observation coverage are assumptions, not facts inferred from silence."
+    ]
+  },
+  "witnesses": [
+    {
+      "ordinary_bytes": "[{\"method\":\"POST\",\"occurred_at\":\"2026-01-01T00:00:00.000000Z\",\"path\":\"/owned/operation-0\",\"request_id\":\"request-0000\",\"response_bytes\":32,\"status\":200},{\"method\":\"POST\",\"occurred_at\":\"2026-01-01T00:00:01.000000Z\",\"path\":\"/owned/operation-0\",\"request_id\":\"request-0001\",\"response_bytes\":32,\"status\":200}]",
+      "ordinary_sha256": "b2be89bd07b55d2b279e61317ef948d932ff142db65762cf7067fb6556581a66",
+      "left_truth": {
+        "route_backends": [
+          [
+            "request-0000",
+            "edge-a"
+          ],
+          [
+            "request-0001",
+            "edge-a"
+          ]
+        ],
+        "parent_links": [
+          [
+            "work-0000",
+            ""
+          ],
+          [
+            "work-0001",
+            ""
+          ]
+        ],
+        "declared_component_versions": [
+          [
+            "edge-a",
+            "1"
+          ],
+          [
+            "edge-b",
+            "1"
+          ]
+        ],
+        "producer_verification": [
+          [
+            "work-0000",
+            true,
+            "ai",
+            "valid_configured_producer_attestation"
+          ],
+          [
+            "work-0001",
+            true,
+            "ai",
+            "valid_configured_producer_attestation"
+          ]
+        ]
+      },
+      "right_truth": {
+        "route_backends": [
+          [
+            "request-0000",
+            "edge-a"
+          ],
+          [
+            "request-0001",
+            "edge-a"
+          ]
+        ],
+        "parent_links": [
+          [
+            "work-0000",
+            ""
+          ],
+          [
+            "work-0001",
+            ""
+          ]
+        ],
+        "declared_component_versions": [
+          [
+            "edge-a",
+            "2"
+          ],
+          [
+            "edge-b",
+            "2"
+          ]
+        ],
+        "producer_verification": [
+          [
+            "work-0000",
+            true,
+            "ai",
+            "valid_configured_producer_attestation"
+          ],
+          [
+            "work-0001",
+            true,
+            "ai",
+            "valid_configured_producer_attestation"
+          ]
+        ]
+      },
+      "left_o1_sha256": "3d0b614f23057908316a1a622cc26e3436b41dd8b2f2615a054d9b3d434850dc",
+      "right_o1_sha256": "7d0c4de8e5ac269190fe14b1108da61c1df4c40685630d6541c238af79b1fb73"
+    }
+  ],
+  "observation_pack_sha256": "fa18a80f98419838c8209e407d260a43ff96882790fd473339ec06149a9ed4cc",
+  "separate_truth_ledger_sha256": "870df54af17d47afcfc954545f0055f11367e59c9e3eb657459b0795308e31d4",
+  "schema_version": 1,
+  "protocol_id": "aioc-conditional-observability-v1",
+  "split": "development",
+  "protocol_sha256": "5b49a694c06af34ae3e1654bed6e9ebb253494c3789c77942d8604d45f0cda7f",
+  "freeze_verification": {
+    "verified": false,
+    "entry": {
+      "verified": false,
+      "problems": [
+        "not_provided"
+      ]
+    },
+    "exit": {
+      "verified": false,
+      "problems": [
+        "not_provided"
+      ]
+    },
+    "problems": [
+      "not_provided"
+    ]
+  },
+  "certified_at": "2026-12-13T20:16:04.378561Z",
+  "release_authorized": false,
+  "model_advantage_status": "UNTESTED_BY_THIS_CERTIFIER",
+  "claim": "Conditional finite observation-channel distinguishability, not arbitrary AI detection or empirical model superiority."
+}

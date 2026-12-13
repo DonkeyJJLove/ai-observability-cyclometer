@@ -1,0 +1,32 @@
+name: Product verification
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  product:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.13']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7, resolved 2026-12-13
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7, resolved 2026-12-13
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install package
+        run: python -m pip install .
+      - name: Verify installed CLI
+        run: python -I -m ai_observatory --version
+      - name: Product properties and integration
+        run: python -B -m unittest discover -s tests -v
+      - name: Exhaustive development model
+        run: python -B -m validation.structural_proof --split development
+      - name: Publication file hygiene
+        run: python -B scripts/check_publication.py

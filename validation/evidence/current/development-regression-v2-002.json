@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "scope": "development-only-not-holdout",
+  "publication_authorized": false,
+  "contributes_to_superiority_gate": false,
+  "origin": "retired-acceptance-v1-known-development-data",
+  "status": "FAIL",
+  "no_retries": true,
+  "structural_holdout_executed": false,
+  "historical_sidecar_policy": "Retain the two empty WAL sidecars created by development regression 001; read original DB/WAL files only as bytes and open only private snapshots with SQLite.",
+  "completion_attempts": [],
+  "capacity_checks": [],
+  "engineering_failures": [
+    "development_regression_run_PermissionError"
+  ],
+  "checks": {
+    "historical_files_unchanged": true,
+    "source_v2_unchanged": true,
+    "hard_call_limit_respected": true,
+    "global_ledger_reconciled": false,
+    "all_seven_analyses_passed": false,
+    "paired_development_cost_target_met": false
+  },
+  "analyses": [
+    {
+      "analysis_id": "paired-case-1:full_model_context",
+      "case_id": "paired-case-1",
+      "mode": "full_model_context",
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "analysis_id": "paired-case-1:predictive_context",
+      "case_id": "paired-case-1",
+      "mode": "predictive_context",
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "analysis_id": "paired-case-2:predictive_context",
+      "case_id": "paired-case-2",
+      "mode": "predictive_context",
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "analysis_id": "paired-case-2:full_model_context",
+      "case_id": "paired-case-2",
+      "mode": "full_model_context",
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "analysis_id": "paired-case-3:full_model_context",
+      "case_id": "paired-case-3",
+      "mode": "full_model_context",
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "analysis_id": "paired-case-3:predictive_context",
+      "case_id": "paired-case-3",
+      "mode": "predictive_context",
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "analysis_id": "active-analysis:predictive_context",
+      "case_id": "active-analysis",
+      "mode": "predictive_context",
+      "status": "NOT_RUN",
+      "passed": false
+    }
+  ],
+  "limitations": [
+    "Known retired v1 cases are development regressions, not new holdout evidence.",
+    "No observed producer is rerun; its previously recorded actions are replayed as evidence.",
+    "Reported token savings apply only to these six development assessments.",
+    "Missing token usage remains unknown; server-reported identity is not weight verification."
+  ],
+  "artifact_permissions": {
+    "platform": "windows",
+    "verified": true,
+    "protected_dacl": true,
+    "principal_policy": "current-user-system-administrators"
+  },
+  "private_evidence_permissions": {
+    "platform": "windows",
+    "verified": true,
+    "protected_dacl": true,
+    "principal_policy": "current-user-system-administrators"
+  },
+  "started_at": "2026-12-13T20:45:35.171201Z",
+  "model_costs": {
+    "attempts": 0,
+    "hard_completion_limit": 9,
+    "reported_tokens": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "responses_reporting_each_measure": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "receipts": [],
+    "analyst_ledger_reconciliation": {
+      "passed": false,
+      "case_receipt_count": 0,
+      "external_attempt_count": 0,
+      "all_attempts_accounted_for": true,
+      "actual_request_payload_hashes_match": false,
+      "response_format_receipts_match": false,
+      "all_prompt_usage_reported": false,
+      "reported_prompt_tokens": 0,
+      "unknown_usage_attempts": 0,
+      "failed_attempts": 0,
+      "scope": "All actual analyst observation/assessment attempts in this scope, including failures; missing usage fails completeness."
+    },
+    "phase_attempt_counts": {},
+    "scope": "Actual requests by this run; unknown usage stays unknown. No GPU-energy, hardware-cost, or total-residency estimate."
+  },
+  "comparison": {
+    "scope": "retired-v1-development-only",
+    "all_prompt_usage_reported": false,
+    "reported_aggregate_prompt_tokens": {
+      "full_model_context": 0,
+      "predictive_context": 0
+    },
+    "prompt_token_reduction_fraction": null,
+    "meets_twenty_percent": false,
+    "all_six_assessments_passed": false,
+    "active_calls_excluded_from_pair_denominator": true
+  },
+  "actual_requests_confirmed": 0,
+  "attempts_without_confirmed_request_receipt": 0,
+  "finished_at": "2026-12-13T20:45:35.195675Z"
+}

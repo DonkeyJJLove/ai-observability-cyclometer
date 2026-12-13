@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "scope": "Publication-only filter of the preserved historical v1 export.",
+  "original_export_manifest": "EXPORT_MANIFEST.json",
+  "original_export_manifest_file_sha256": "400963134b00847476045c5c652411a5746ddbd5e8c29c7eee5990c88bf26b36",
+  "original_export_manifest_unchanged": true,
+  "qualification_result_unchanged": true,
+  "filtered_entries": [
+    {
+      "omitted_original_file": "diagnosis.json",
+      "omitted_original_file_sha256": "64c5bf63c846619b281ed1061458660627a275ddd60e2aa2dd9757a5065c3559",
+      "omitted_original_file_bytes": 19103,
+      "original_preserved_privately": true,
+      "public_replacement_file": "diagnosis-public.json",
+      "public_replacement_file_sha256": "4286a686f41529b3f27c4f399ee2f464bb6df6e9934f9a559e4de9c8b1bffc92",
+      "public_replacement_file_bytes": 9447,
+      "transformation": "allowlisted_public_diagnostic_projection",
+      "reason_codes": [
+        "raw_model_responses_excluded_from_publication",
+        "parsed_model_output_details_excluded_from_publication"
+      ]
+    }
+  ],
+  "unchanged_evidence_policy": "Original public-summary, receipts, source-freeze files and source archive retain their bytes. The final release manifest inventories the actual filtered publication set."
+}

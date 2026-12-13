@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-13T21:11:11Z",
+  "status": "APPROVED_FOR_CONDITIONAL_RELEASE",
+  "reviewer_scope": "integration-review-not-external-audit",
+  "reviewer": "novelty_assessment",
+  "review_method": "Read-only review of the two generated reports, preserved qualification artifacts, source hashes and disclosure history. Token arithmetic was independently recomputed from recorded receipts. No model calls, holdout generation or rescoring of private raw records was performed.",
+  "approval_applies_only_to_exact_reviewed_bytes": true,
+  "reviewed_files": {
+    "validation/evidence/README.md": {
+      "file_sha256": "544df826cf8888e5d747c0b57850a549780ed67ae864510b4f2316912ff99661",
+      "bytes": 11900
+    },
+    "validation/evidence/Proces_tropiacy_proces.md": {
+      "file_sha256": "63f579eff7704cee46d954b88531310a58a27167e24c8339c597ab1fc4a0608f",
+      "bytes": 8000
+    }
+  },
+  "fact_checks": {
+    "qualification_result": {
+      "status": "PASS",
+      "observed": "The preserved v2 summary reports 17 of 17 required gates and all 11 functional checks passed for run 6f6c91fb3d0c496095bfaa22de933ddc.",
+      "evidence": [
+        "validation/evidence/current/public-summary.json",
+        "PRODUCT_RELEASE_GATES.json"
+      ]
+    },
+    "paired_token_arithmetic": {
+      "status": "PASS",
+      "full_prompt_tokens": [
+        6871,
+        6078,
+        5661
+      ],
+      "predictive_prompt_tokens": [
+        5549,
+        4758,
+        4352
+      ],
+      "full_total": 18610,
+      "predictive_total": 14659,
+      "reduction_tokens": 3951,
+      "reduction_fraction": 0.2123052122514777,
+      "aggregate_threshold_scope_explicit": true,
+      "first_pair_below_twenty_percent_disclosed": true,
+      "evidence": [
+        "validation/evidence/current/public-summary.json"
+      ]
+    },
+    "paired_quality": {
+      "status": "PASS",
+      "paired_cases": 3,
+      "accepted_arms": 6,
+      "correct_scored_tracking_decisions_per_arm": 1,
+      "observed": "The reports describe exact structured tracking and explicitly exclude arbitrary prose equivalence, identical event choice and population noninferiority.",
+      "evidence": [
+        "validation/evidence/current/public-summary.json",
+        "PRODUCT_RELEASE_GATES.json"
+      ]
+    },
+    "active_observation": {
+      "status": "PASS",
+      "newly_acquired_events": 3,
+      "correctly_tracked_new_events": 1,
+      "evidence": [
+        "validation/evidence/current/public-summary.json"
+      ]
+    },
+    "complete_formal_cost_scope": {
+      "status": "PASS",
+      "actual_requests": 13,
+      "observed_model_requests": 4,
+      "active_analysis_requests": 3,
+      "paired_assessment_requests": 6,
+      "prompt_tokens": 45091,
+      "completion_tokens": 2961,
+      "total_tokens": 48052,
+      "failed_requests": 0,
+      "missing_usage_requests": 0,
+      "retries": 0,
+      "pair_only_reduction_distinguished_from_total_run": true,
+      "evidence": [
+        "validation/evidence/current/public-summary.json",
+        "validation/evidence/current/protocol-manifest.json"
+      ]
+    },
+    "structural_scope": {
+      "status": "PASS",
+      "development_states": 96,
+      "holdout_states": 1728,
+      "holdout_horizon": 4,
+      "observed": "The reports distinguish O0 ambiguity, conditional O1 recovery and equivalent complete conventional O2 tracing. Shared generator semantics and prefixes are disclosed.",
+      "evidence": [
+        "validation/evidence/current/structural-proof.json",
+        "validation/evidence/current/structural-development.json",
+        "PRODUCT_RELEASE_GATES.json"
+      ]
+    },
+    "novelty_and_variation_controls": {
+      "status": "PASS",
+      "synthetic_novelty_events_retained": 16,
+      "naturally_varied_events_retained": 12,
+      "reduction_in_each_control": 0,
+      "evidence": [
+        "validation/evidence/current/public-summary.json"
+      ]
+    },
+    "source_and_test_reporting": {
+      "status": "PASS",
+      "frozen_files_checked": 40,
+      "frozen_file_mismatches": 0,
+      "linux_tests_passed": 106,
+      "windows_tests_run": 106,
+      "windows_tests_passed": 105,
+      "windows_expected_skips": 1,
+      "evidence": [
+        "validation/evidence/current/source-freeze.json",
+        "validation/evidence/current/linux-unit-tests.txt",
+        "validation/evidence/current/native-unit-tests.txt"
+      ]
+    },
+    "history_and_development_disclosure": {
+      "status": "PASS",
+      "v1_status": "FAIL",
+      "v1_passed_gates": 11,
+      "development_analysis_pass_counts": [
+        "3/7",
+        "0/7; no model calls",
+        "5/7",
+        "5/7",
+        "7/7"
+      ],
+      "earlier_completion_attempts": 56,
+      "earlier_known_prompt_tokens": 239700,
+      "earlier_known_completion_tokens": 13469,
+      "earlier_unknown_prompt_usage_attempts": 2,
+      "observed": "Failed v1 qualification and development regressions remain disclosed. Development on retired v1 data is excluded from formal v2 evidence and its paired cost denominator.",
+      "evidence": [
+        "validation/evidence/history/v1/public-summary.json",
+        "validation/evidence/current/external-development-disclosure.json",
+        "validation/evidence/current/public-development-summary.json"
+      ]
+    },
+    "historical_publication_filter": {
+      "status": "PASS",
+      "observed": "The history README and PUBLICATION_FILTER explicitly identify diagnosis-public.json as a public projection, preserve the original diagnostic hash, and explain why the unchanged original EXPORT_MANIFEST still names the privately retained diagnosis.json. The replacement and original-manifest hashes match the filter.",
+      "qualification_result_unchanged": true,
+      "evidence": [
+        "validation/evidence/history/v1/README.md",
+        "validation/evidence/history/v1/PUBLICATION_FILTER.json",
+        "validation/evidence/history/v1/diagnosis-public.json",
+        "validation/evidence/history/v1/EXPORT_MANIFEST.json"
+      ]
+    },
+    "mechanism_and_llm_attribution_scope": {
+      "status": "PASS",
+      "observed": "The descriptions separate additional information from organization of the same information; preserve HMAC/key-custody, instrumentation and declared-SBOM limits; explain that the provenance map supplies existing system verification results; and do not claim independent LLM authorship inference, causal proof, future-attack prediction or a timing advantage."
+    },
+    "user_intent_and_links": {
+      "status": "PASS",
+      "observed": "The article uses the process-tracking-process and tracking-dog explanation without sales language or the Polish word produkt. Its source links are collected at the end. All relative file-link targets in both reviewed descriptions exist."
+    }
+  },
+  "limitations": [
+    "This is an integration review by an additional agent, not an external audit, independent replication or new experiment.",
+    "Approval is limited to the exact two reviewed file hashes and the conditional claims supported by the frozen v2 artifacts. Changed text requires another review.",
+    "The finite structural universe and three controlled paired cases do not establish universal defensive effectiveness, a global model ranking or statistical noninferiority on an external population.",
+    "The measured reduction is aggregate paired prompt-token usage on the disclosed repetitive corpus; it is not a reduction in total development cost, total-run cost, latency, energy or GPU residency.",
+    "No superiority over equally informed conventional tracing or ordinary safe deduplication is established.",
+    "Model identity is described through the local runtime record and server-reported identity; this review does not independently attest model weights or relative capability.",
+    "Structured tracking uses system-supplied verification results. Correct model use of those results is not independent model provenance inference.",
+    "Raw model payloads and private original evidence are not included in this public review. The disclosed historical publication filter is not a replacement for final publication-hygiene checks.",
+    "The review does not modify frozen source files or perform the GitHub publication."
+  ],
+  "material_issues": []
+}

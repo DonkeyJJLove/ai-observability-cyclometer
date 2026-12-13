@@ -1,0 +1,11 @@
+{
+  "occurred_at": "timestamp",
+  "event_id": "event.id",
+  "actor_id": "actor.id",
+  "session_id": "session.id",
+  "trace_id": "trace.id",
+  "parent_id": "trace.parent_event_id",
+  "component_id": "service.name",
+  "event_type": "event.type",
+  "outcome": "event.outcome"
+}

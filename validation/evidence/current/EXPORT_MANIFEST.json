@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "QUALIFICATION_RESULT_PRESERVED",
+  "qualification_status": "PASS",
+  "publication_gate_passed": true,
+  "export_is_publication_authorization": false,
+  "source_run_directory": "acceptance-v2",
+  "copy_policy": "Original bytes preserved; no redaction, rescoring or result substitution.",
+  "files": {
+    "public-summary.json": {
+      "source": "acceptance-v2/public-summary.json",
+      "bytes": 238054,
+      "sha256": "7cfb2c14973087a578050434f81bdcb8e03f9767361f6e651d721350b6f6306f"
+    },
+    "runtime-profile.json": {
+      "source": "runtime-profile-before-v2.json",
+      "bytes": 1291,
+      "sha256": "1fc5f5b149b93302e670135edd35f1b682e63b74d36218a7e1dcda101eae6dfb"
+    },
+    "runtime-profile-verification.json": {
+      "source": "runtime-profile-verification-v2.json",
+      "bytes": 164,
+      "sha256": "d9cf4caf98094db0e86ac0ffa8cbfb34bcbc5ad551dde9c0fd6363ac7a9d6463"
+    },
+    "native-unit-tests.txt": {
+      "source": "engineering/native_unit_tests_v2r4.txt",
+      "bytes": 16759,
+      "sha256": "3daa09317f4b49ef77b7af10cdfc05489dbeb09572f5afde76393ad1937731f0"
+    },
+    "public-development-summary.json": {
+      "source": "development-regression-v2-005/public-development-summary.json",
+      "bytes": 49708,
+      "sha256": "e2acc39af55af693ae9c9a3f298fd84391b14d8a689bb82ce5236ee653b2fbd2"
+    },
+    "development-regression-v2-001.json": {
+      "source": "development-regression-v2-001/public-development-summary.json",
+      "bytes": 49554,
+      "sha256": "2af8f8fc97d084a7b0fefb9a1b0be2edec2a600ccb04092344d8674db38ba112"
+    },
+    "development-regression-v2-002.json": {
+      "source": "development-regression-v2-002/public-development-summary.json",
+      "bytes": 4581,
+      "sha256": "972729847b5054cc26e24f74e08b8640424c8fc72ed525b9a8f5a38cd4b75f52"
+    },
+    "development-regression-v2-003.json": {
+      "source": "development-regression-v2-003/public-development-summary.json",
+      "bytes": 49731,
+      "sha256": "ac215a5741ba4cd8dc40e50e21210c7d86f2148a347d52f9c053e0acf3cdebe4"
+    },
+    "development-regression-v2-004.json": {
+      "source": "development-regression-v2-004/public-development-summary.json",
+      "bytes": 49721,
+      "sha256": "6e0babd395bcb699d914b774d3f90a8a83a739e0eb57adc19462ba7da2db5d1a"
+    },
+    "source-freeze.json": {
+      "source": "acceptance-v2/private/source-freeze.json",
+      "bytes": 4129,
+      "sha256": "209b3388dbb4a36f670ddb4585cfe11d4be44e06fafc725347732e0dc3de5780"
+    },
+    "source-freeze-verification.json": {
+      "source": "acceptance-v2/private/source-freeze-verification.json",
+      "bytes": 128,
+      "sha256": "fe852a5c2d99b8e24c0c66c8640dc60b6026c6f97d8e3a1d40892206ef99f88f"
+    },
+    "protocol-manifest.json": {
+      "source": "acceptance-v2/private/protocol-manifest.json",
+      "bytes": 1424,
+      "sha256": "bcaba940530e086c14e0cedd39bcb541e788afd4dc407afce0b62ce49e36494c"
+    },
+    "structural-development.json": {
+      "source": "acceptance-v2/private/structural-development.json",
+      "bytes": 5476,
+      "sha256": "456f8585c62ef34727311673662e995c50a70a59d8a56a021944fd4bc9e017ad"
+    },
+    "structural-proof.json": {
+      "source": "acceptance-v2/private/structural-proof.json",
+      "bytes": 7025,
+      "sha256": "993064338cbf1b03aa1981c6f891ee1a278a56d5085d737fa9f1b8b074ce667c"
+    },
+    "release-wording-review.json": {
+      "source": "acceptance-v2/private/release-wording-review.json",
+      "bytes": 1458,
+      "sha256": "8d605775136b87fc0077d898b0e7f76bd496ccafb47cee3ed264722ad90bd549"
+    },
+    "external-development-disclosure.json": {
+      "source": "acceptance-v2/private/external-development-disclosure.json",
+      "bytes": 27577,
+      "sha256": "c44ed4ed5953076361ebb42ce135fd54ea3ec62d47eb400684029a2dca5f1b9a"
+    }
+  },
+  "missing_files": []
+}

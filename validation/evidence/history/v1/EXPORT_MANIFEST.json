@@ -1,0 +1,54 @@
+{
+  "status": "FAILED_QUALIFICATION_PRESERVED",
+  "publication_gate_passed": false,
+  "files": {
+    "public-summary.json": {
+      "bytes": 217069,
+      "sha256": "5e831a1abc2d4a118ef85c18c815a9fc818a0dc4ded9f71a6dada5050c0ba617"
+    },
+    "diagnosis.json": {
+      "bytes": 19103,
+      "sha256": "64c5bf63c846619b281ed1061458660627a275ddd60e2aa2dd9757a5065c3559"
+    },
+    "runtime-profile.json": {
+      "bytes": 736,
+      "sha256": "ef9223e21f845c00e82aa88f9dc890817d0a8522a3f5713192d5cd815ffebe5a"
+    },
+    "runtime-profile-verification.json": {
+      "bytes": 164,
+      "sha256": "cc66359135656ae4bc2389dfb69221c13cc96f477bdda62f649435a62373af47"
+    },
+    "native-unit-tests.txt": {
+      "bytes": 15673,
+      "sha256": "6c33b8405ef7b4939a43414e13cf51d8456c694bc8c7416690c1affb05657a99"
+    },
+    "source-freeze.json": {
+      "bytes": 4129,
+      "sha256": "915b29fa1579e1e28ef38eb53afb5b925f65194bce5586a33d78a8f21fe7d7db"
+    },
+    "source-freeze-verification.json": {
+      "bytes": 128,
+      "sha256": "3a11f849e5ff992473c0d13efb66000e6bf9cfaf83271531cd7ac10999bfa187"
+    },
+    "protocol-manifest.json": {
+      "bytes": 1424,
+      "sha256": "8475b91f3b94b62bad98c60e9cf50842caa5803f5867e9e4dafa4d17dc784d39"
+    },
+    "structural-development.json": {
+      "bytes": 5476,
+      "sha256": "613a28fd11af99f9cb61bd0747b321b972e78d3601beefc4a2ab3852e3a2e8eb"
+    },
+    "structural-proof.json": {
+      "bytes": 6295,
+      "sha256": "5ce6f851df30e9843080fef8820d98652ee027ba207e14c70006f14b7cd35abf"
+    },
+    "release-wording-review.json": {
+      "bytes": 1170,
+      "sha256": "b240a884a1194cfa4dfd1203b78bb23a039fc828d1d8da3db47ecf33bbbf5db7"
+    },
+    "external-development-disclosure.json": {
+      "bytes": 4611,
+      "sha256": "8e67d62165e085dba123ded0451b016d4ab15aa771f85f31d2756d3805bd610c"
+    }
+  }
+}

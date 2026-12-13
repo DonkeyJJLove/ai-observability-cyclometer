@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-13T21:19:39Z",
+  "status": "APPROVED_FOR_CONDITIONAL_RELEASE",
+  "reviewer_scope": "integration-review-not-external-audit",
+  "reviewer": "novelty_assessment",
+  "contribution_disclosure": "The reviewer authored the initial draft of sections 9–12 and read the complete final integrated document and index, including sections prepared by other agents and the five final audit corrections. This is not an independent external review.",
+  "review_method": "Complete read of both final documents; comparison with previously examined source and preserved v2 evidence; static Mermaid and link review; SHA256 verification. No tests, model calls, holdout generation or private-record rescoring was performed.",
+  "approval_applies_only_to_exact_reviewed_bytes": true,
+  "reviewed_files": {
+    "validation/evidence/Mechanizmy_obserwacji_i_powstawanie_przewagi.md": {
+      "file_sha256": "465a8c2ee41038fedc3562f7996a127f8b493f61d72da65d30ddfb70d13f2044",
+      "bytes": 39906,
+      "words_whitespace_count": 4580
+    },
+    "validation/evidence/DOCUMENTATION_INDEX.md": {
+      "file_sha256": "d55edadb7f512980486231ed7046baa1c6cceffb695de8fe217f9140b440f89d",
+      "bytes": 1503
+    }
+  },
+  "fact_checks": {
+    "architecture_and_trust_boundaries": {
+      "status": "PASS",
+      "observed": "The document separates normalization, recorded-content integrity, configured producer verification, internal metadata, snapshot scope and retained checkpoints. It does not equate stored integrity with truth, correlation with causality, or SBOM declarations with measured running binaries."
+    },
+    "final_provenance_correction": {
+      "status": "PASS",
+      "observed": "The final text states that attestation covers producer identity and semantic event content, component binding is checked, and actor_kind comes from the trust configuration."
+    },
+    "proxy_semantics": {
+      "status": "PASS",
+      "observed": "The document distinguishes ingress processing from emitted http.route/http.response/http.error events, selected routing from client identity, and received upstream responses from proof of complete client consumption. It describes refusal before forwarding when the route record cannot be stored."
+    },
+    "perception_and_prediction": {
+      "status": "PASS",
+      "observed": "Past-only order-two prediction, exact canonical-frame comparison, protected evidence, full-record checks, store-backed residuals and separate model-projection decoding are represented consistently. Examples are labelled synthetic; no future-attack or intention prediction is claimed."
+    },
+    "observation_budgets": {
+      "status": "PASS",
+      "maximum_additional_rounds": 2,
+      "proposals_per_round": 3,
+      "rows_per_additional_request": 100,
+      "maximum_initial_and_total_rows": 500,
+      "observed": "The corrected wording separates the initial page from additional reads and includes all returned rows in budget accounting."
+    },
+    "response_schema_and_validation": {
+      "status": "PASS",
+      "observed": "The document distinguishes the generation schema's exact counts from local validator bounds, and explicitly states that requesting strict=true does not prove arbitrary backend enforcement. It describes the prose guard as a limited heuristic and structured tracking as separately validated."
+    },
+    "provenance_map_scope": {
+      "status": "PASS",
+      "observed": "The r4 map is described as a decoding of two existing context fields for the observable focus set, with refusal on missing focused evidence. It is not presented as independent LLM provenance inference or hidden evaluator truth."
+    },
+    "observation_channel_argument": {
+      "status": "PASS",
+      "observed": "The synthetic A/B example demonstrates identical O0 and different queried routes, with an explicit additional measurement. The text retains O2 equivalence and distinguishes additional information from organization of the same observations."
+    },
+    "measured_v2_results": {
+      "status": "PASS",
+      "required_gates_passed": 17,
+      "functional_checks_passed": 11,
+      "paired_cases": 3,
+      "paired_full_prompt_tokens": [
+        6871,
+        6078,
+        5661
+      ],
+      "paired_predictive_prompt_tokens": [
+        5549,
+        4758,
+        4352
+      ],
+      "full_total": 18610,
+      "predictive_total": 14659,
+      "reduction_fraction": 0.2123052122514777,
+      "first_pair_below_aggregate_threshold_disclosed": true,
+      "active_new_events": 3,
+      "active_correct_new_event_decisions": 1,
+      "formal_calls": 13,
+      "formal_prompt_tokens": 45091,
+      "formal_completion_tokens": 2961,
+      "formal_total_tokens": 48052,
+      "evidence": [
+        "validation/evidence/current/public-summary.json"
+      ]
+    },
+    "baselines_and_negative_controls": {
+      "status": "PASS",
+      "observed": "The document discloses complete conventional tracing, exact-frame and run-length baselines without superiority claims. The corrected 0% reductions for 16-event and 12-event controls explicitly concern serialized context bytes and are not represented as separate measured model-token results."
+    },
+    "finite_scope_tests_and_history": {
+      "status": "PASS",
+      "finite_holdout_states": 1728,
+      "holdout_horizon": 4,
+      "controlled_paired_rows": [
+        24,
+        24,
+        22
+      ],
+      "linux_tests_passed": 106,
+      "windows_tests_passed": 105,
+      "windows_expected_skips": 1,
+      "observed": "Finite executions are distinguished from 70 controlled records and independent field incidents. Shared generator semantics, prior v1 failure and development on retired data remain disclosed."
+    },
+    "links_diagrams_and_index": {
+      "status": "PASS",
+      "mechanism_document_relative_links_checked": 48,
+      "index_relative_links_checked": 11,
+      "missing_link_targets": [],
+      "mermaid_diagrams": 4,
+      "mermaid_types": [
+        "flowchart TD",
+        "sequenceDiagram",
+        "flowchart TD",
+        "flowchart TD"
+      ],
+      "mermaid_review_method": "Static syntax and semantic inspection; diagram fences balanced and no material notation issue found. Rendering was not executed.",
+      "observed": "The index correctly points to the expanded document, short introduction, evidence and source-available license. Both documents avoid the Polish word produkt."
+    },
+    "frozen_source_unchanged": {
+      "status": "PASS",
+      "source_files_checked": 40,
+      "source_hash_mismatches": 0,
+      "evidence": [
+        "validation/evidence/current/source-freeze.json"
+      ]
+    }
+  },
+  "limitations": [
+    "Approval is limited to these exact two documentation hashes. Subsequent content changes require a new review.",
+    "This integration review is not an external audit, independent replication or new validation experiment.",
+    "The finite observation-channel proof and three controlled paired cases do not establish universal defense, a relative model-capability ranking, a timing advantage or automatic-prevention effectiveness.",
+    "The 21.230521% figure is rounded aggregate paired prompt-token reduction; it is not total-run cost reduction or a guarantee on arbitrary logs.",
+    "The two no-repetition controls measure representation bytes, not additional actual token-usage experiments.",
+    "The public artifacts contain selected measurements and hashes; full independent audit of raw model exchanges requires the private originals.",
+    "Mermaid was reviewed statically, without executing a renderer.",
+    "Repeated explanations of trust and LLM scope serve distinct architectural, interface and result-interpretation sections; no conflicting claims were found.",
+    "The only file created by this review is MECHANISMS_DOCUMENT_REVIEW.json. Earlier reviews, documentation and frozen source files were not edited."
+  ],
+  "material_issues": []
+}

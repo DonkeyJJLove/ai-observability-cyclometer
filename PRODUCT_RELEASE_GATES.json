@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "protocol_id": "aioc-conditional-observability-v2",
+  "implementation_version": "0.1.1",
+  "status": "PREREGISTERED_NOT_YET_RELEASED",
+  "publication_default": "DENY",
+  "change_provenance": {
+    "previous_protocol_id": "aioc-conditional-observability-v1",
+    "previous_implementation_version": "0.1.0",
+    "previous_qualification": "NO_PUBLISH",
+    "previous_evidence_path": "validation/evidence/history/v1",
+    "previous_evidence_role": "RETIRED_RELEASE_VALIDATION_DEVELOPMENT_ONLY",
+    "previous_structural_holdout": {"horizon": 3, "expected_states": 864, "status": "PASS"},
+    "previous_paired_prompt_tokens": {"full": 17076, "predictive": 13087},
+    "previous_failure_reasons": [
+      "Active tracking cited an older event instead of newly acquired evidence.",
+      "The automation-pair findings cited sequence numbers instead of raw event IDs."
+    ],
+    "revision_scope": "Correct analyst evidence selection and response citation handling; retain the complete v1 failure without replacement or rescoring for release.",
+    "acceptance_criteria_change": "None: the same 17 required gates, minimum three pairs, twenty-percent input-token reduction, tracking quality rules and scoring rubric apply.",
+    "structural_holdout_change": "Horizon four replaces retired horizon three. The complete finite execution universes are disjoint by request count; generator semantics and all other holdout factors are unchanged.",
+    "new_native_run": "Use a fresh private state and newly generated run/session/event identities with newly executed observed-model actions; never reuse v1 records as v2 release evidence."
+  },
+  "claim_scope": {
+    "allowed": "Conditional recovery of declared routing, ancestry, declared-inventory and configured-provenance queries using authenticated observations that an ordinary-log-only observer lacks; plus measured same-source input-token improvement for the tested analyst and holdout corpus.",
+    "comparison_observer": "An ideal, computationally unbounded observer restricted to the explicitly defined O0 channel cannot uniquely recover a query that varies inside an O0 fiber.",
+    "global_model_capability_ranking_asserted": false,
+    "actual_model_rank_claim_requires_independent_task_relevant_evidence": true,
+    "not_claimed": [
+      "Universal identification of AI from behavior or ordinary logs",
+      "Superiority over equally complete authenticated conventional tracing",
+      "Global model capability ranking inferred from parameter counts",
+      "Preservation of arbitrary language-model answers by context compression",
+      "Predictive coding superiority over ordinary lossless deduplication unless separately measured",
+      "Protection after producer/observer/chain key compromise or outside instrumentation coverage"
+    ]
+  },
+  "structural_protocol": {
+    "development": {"horizon": 2, "visible_variants": 2, "backends": 2, "parent_modes": ["independent", "chain"], "producer_modes": ["configured_ai", "service", "unsigned"], "declared_versions": ["1", "2"], "expected_states": 96},
+    "holdout": {"horizon": 4, "visible_variants": 3, "backends": 2, "parent_modes": ["independent", "chain", "fanout"], "producer_modes": ["configured_ai", "service", "unsigned", "forged_ai"], "declared_versions": ["1", "2", "3"], "expected_states": 1728},
+    "declared_queries": ["route_backends", "parent_links", "declared_component_versions", "producer_verification"],
+    "holdout_requires_unchanged_source_freeze": true,
+    "holdout_may_not_tune_or_select_the_implementation": true,
+    "model_truth_is_separate_from_observation_payloads": true,
+    "strong_conventional_baseline": "Complete trace/span identities, backend and component/version observations, configured producer verification, equivalent authenticated append-only sink and inventory receipts. Query-equivalence is expected; there is no claimed information advantage over this baseline."
+  },
+  "compression_protocol": {
+    "same_source_required": true,
+    "exact_acquired_snapshot_and_order_required": true,
+    "declared_authority_family": ["normalized-event reconstruction with bound residuals", "Store exact identity/time filters and sequence limits", "analyze_relations findings/summary/features/attribution/evidence IDs", "per-event configured producer verification"],
+    "prediction_before_current_event_update_required": true,
+    "full_context_fallback_on_uncertified_or_novel_events": true,
+    "immutable_store_backed_residuals_must_be_named_and_hashed": true,
+    "ordinary_exact_frame_and_run_length_baselines_required": true,
+    "no_redundancy_negative_control_required": true,
+    "arbitrary_llm_text_equivalence_claimed": false
+  },
+  "real_model_protocol": {
+    "minimum_paired_cases": 3,
+    "arms": ["full_model_context", "predictive_context"],
+    "identical_model_and_generation_parameters": true,
+    "same_source_scope_ceiling_inventory_trust_and_observation_budget": true,
+    "arm_order": "alternating and recorded before calls",
+    "corpus_manifest_frozen_before_paired_calls": true,
+    "completion_calls_and_retries_must_be_finite_and_recorded": true,
+    "token_measure": "Actual model-server prompt_tokens summed across ALL observation and assessment calls in each paired arm, including failed attempts with known usage; missing usage prevents a cost PASS.",
+    "comparative_cost_denominator": "Only the two matched paired arms. Separate active-analysis and observed-agent/development calls are disclosed outside this denominator; no total-run or economic advantage is claimed.",
+    "all_analyst_calls_require_complete_prompt_usage": true,
+    "active_analysis_usage_checked_separately": true,
+    "minimum_input_token_reduction_fraction": 0.20,
+    "tracking_schema": ["event_id", "actor_id", "component_id", "trace_id", "provenance", "verified"],
+    "free_prose_is_scored_authority": false,
+    "minimum_correct_structured_decisions_per_case": 1,
+    "tracking_rule": "Every submitted structured tracking_decisions tuple must exactly match a cited acquired raw event and its independently recomputed configured producer verdict. Missing fields, extra fields, duplicate event IDs, coercions, uncited/out-of-scope references or ANY wrong tuple reject the entire decision set. Every predictive case must have no fewer correct predeclared structured decisions than its raw-context pair, and both must have at least one decision on the designated observed-action evidence. Both arms use the same hidden truth; arbitrary prose is unscored and cannot satisfy this gate.",
+    "false_verified_ai_tolerance_in_controls": 0,
+    "active_observation_rule": "At least one actual model proposal selects an allowed observation, acquires previously unseen in-scope rows, and its accepted final assessment contains a fully validated structured tracking decision citing one of those new raw events. All submitted decisions are checked before restricting the scored subset to new evidence; free prose or a correct tuple about an old/filler event cannot satisfy this gate.",
+    "real_observed_ai_required": true,
+    "mocked_servers_or_scripted_completions_qualify": false,
+    "quality_generalization": "Finite tested holdout only; no population noninferiority or global intelligence claim."
+  },
+  "required_gates": [
+    "source_and_protocol_frozen_before_holdout",
+    "exhaustive_structural_development_pass",
+    "independent_exhaustive_structural_holdout_pass",
+    "truth_separation_and_causal_prefix_pass",
+    "strong_conventional_baseline_disclosed",
+    "same_source_authority_preservation_pass",
+    "ordinary_compression_baselines_and_novelty_control_reported",
+    "internal_metadata_chain_binding_pass",
+    "real_observed_ai_and_actual_analyst_receipts",
+    "at_least_three_complete_paired_cases",
+    "actual_total_input_token_reduction_at_least_twenty_percent",
+    "all_analyst_call_usage_complete",
+    "no_lower_correct_cited_tracking_in_each_pair",
+    "zero_false_verified_ai_in_controls",
+    "actual_active_observation_consumed",
+    "all_failures_retries_missing_usage_and_exclusions_disclosed",
+    "release_wording_within_proved_scope"
+  ],
+  "decision_rule": "Publication is permitted only when every required gate is PASS with hashed reviewable evidence. Missing, inconclusive, failed or changed-after-freeze evidence means NO_PUBLISH. Functionality tests and the structural theorem alone do not authorize publication. A failed holdout may inform a later version only with a new protocol and unused holdout."
+}

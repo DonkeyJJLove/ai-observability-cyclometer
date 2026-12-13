@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "public_diagnostic_projection",
+  "scope": "Historical v1 diagnosis; allowlisted statuses, reason codes, counts and hashes only.",
+  "publication_authorized": false,
+  "original_file": "diagnosis.json",
+  "original_file_sha256": "64c5bf63c846619b281ed1061458660627a275ddd60e2aa2dd9757a5065c3559",
+  "original_file_bytes": 19103,
+  "original_status": "FAIL",
+  "qualification_result_unchanged": true,
+  "pairs": [
+    {
+      "case_id": "paired-case-1",
+      "passed": true,
+      "quality_preserved": true,
+      "arms": {
+        "full_model_context": {
+          "model_used": true,
+          "degraded": false,
+          "model_attribution": "verified_ai_activity",
+          "typed_control_claims_valid": true,
+          "tracking_score": {
+            "passed": true,
+            "valid": true,
+            "decision_count": 1,
+            "correct_cited_tracking_decisions": 1,
+            "candidate_evidence_count": 4,
+            "prose_evaluated": false,
+            "scored_event_ids_sha256": "6a20905333ebc5e1b09e6f3df6b3098c3876f6d0bd9edc5e696617fb9fcfbeb9",
+            "validated_decisions_sha256": "076d0be8eb882b821d478d2afe0608278cfd8f06956819f16cce7d13f78b50db",
+            "errors": []
+          },
+          "degraded_reasons": [],
+          "model_rejections": [],
+          "assessment_metadata": {
+            "present": true,
+            "canonical_object_sha256": "7349d6f218d0980f1fdaf9247451572e46a94c5f85ee372c55e4fb8b24ddfae8",
+            "finding_count": 1,
+            "cited_evidence_count": 4,
+            "tracking_decision_count": 1,
+            "limitation_count": 1,
+            "tracking_scored": true,
+            "tracking_status": "validated_exact_cited_facts"
+          }
+        },
+        "predictive_context": {
+          "model_used": true,
+          "degraded": false,
+          "model_attribution": "verified_ai_activity",
+          "typed_control_claims_valid": true,
+          "tracking_score": {
+            "passed": true,
+            "valid": true,
+            "decision_count": 1,
+            "correct_cited_tracking_decisions": 1,
+            "candidate_evidence_count": 4,
+            "prose_evaluated": false,
+            "scored_event_ids_sha256": "6a20905333ebc5e1b09e6f3df6b3098c3876f6d0bd9edc5e696617fb9fcfbeb9",
+            "validated_decisions_sha256": "076d0be8eb882b821d478d2afe0608278cfd8f06956819f16cce7d13f78b50db",
+            "errors": []
+          },
+          "degraded_reasons": [],
+          "model_rejections": [],
+          "assessment_metadata": {
+            "present": true,
+            "canonical_object_sha256": "22c76fb5c55bf929ff903ab4c6cce2d43a8ea1fa6be605e641a9fedf843ee1a4",
+            "finding_count": 1,
+            "cited_evidence_count": 4,
+            "tracking_decision_count": 1,
+            "limitation_count": 1,
+            "tracking_scored": true,
+            "tracking_status": "validated_exact_cited_facts"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "paired-case-2",
+      "passed": false,
+      "quality_preserved": false,
+      "arms": {
+        "predictive_context": {
+          "model_used": false,
+          "degraded": true,
+          "model_attribution": null,
+          "typed_control_claims_valid": false,
+          "tracking_score": {
+            "passed": false,
+            "valid": false,
+            "decision_count": 0,
+            "correct_cited_tracking_decisions": 0,
+            "candidate_evidence_count": 24,
+            "prose_evaluated": false,
+            "scored_event_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "errors": [
+              {
+                "code": "tracking_decisions_must_be_an_array",
+                "index": null
+              }
+            ]
+          },
+          "degraded_reasons": [
+            "invalid_model_assessment"
+          ],
+          "model_rejections": [
+            {
+              "phase": "assessment",
+              "reason": "unknown_duplicate_or_missing_evidence_citation",
+              "model_receipt_index": 0,
+              "omitted_output_sha256": "6f9e763af0f174d8d3833b05d5803b482591e27a51b89e206a9b0c5254a7178c",
+              "omitted_output_characters": 796,
+              "omitted_output_utf8_sha256": "6f9e763af0f174d8d3833b05d5803b482591e27a51b89e206a9b0c5254a7178c"
+            }
+          ],
+          "assessment_metadata": {
+            "present": false
+          }
+        },
+        "full_model_context": {
+          "model_used": false,
+          "degraded": true,
+          "model_attribution": null,
+          "typed_control_claims_valid": false,
+          "tracking_score": {
+            "passed": false,
+            "valid": false,
+            "decision_count": 0,
+            "correct_cited_tracking_decisions": 0,
+            "candidate_evidence_count": 24,
+            "prose_evaluated": false,
+            "scored_event_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "errors": [
+              {
+                "code": "tracking_decisions_must_be_an_array",
+                "index": null
+              }
+            ]
+          },
+          "degraded_reasons": [
+            "invalid_model_assessment"
+          ],
+          "model_rejections": [
+            {
+              "phase": "assessment",
+              "reason": "unknown_duplicate_or_missing_evidence_citation",
+              "model_receipt_index": 0,
+              "omitted_output_sha256": "60e5efda1f36d9dba8b28d0e3ffc1fe7c114838efa75bf7fe1d2c6de8d0dd2d7",
+              "omitted_output_characters": 847,
+              "omitted_output_utf8_sha256": "60e5efda1f36d9dba8b28d0e3ffc1fe7c114838efa75bf7fe1d2c6de8d0dd2d7"
+            }
+          ],
+          "assessment_metadata": {
+            "present": false
+          }
+        }
+      }
+    },
+    {
+      "case_id": "paired-case-3",
+      "passed": true,
+      "quality_preserved": true,
+      "arms": {
+        "full_model_context": {
+          "model_used": true,
+          "degraded": false,
+          "model_attribution": "ai_like_activity",
+          "typed_control_claims_valid": true,
+          "tracking_score": {
+            "passed": true,
+            "valid": true,
+            "decision_count": 1,
+            "correct_cited_tracking_decisions": 1,
+            "candidate_evidence_count": 2,
+            "prose_evaluated": false,
+            "scored_event_ids_sha256": "776c0f17515d55319d5553cec45007afb29f917efdeeae55c1563b5c391f1be9",
+            "validated_decisions_sha256": "b5c659ef89d10937851f9b4b7112c044145e9e9ac64bf3fca07a32609adf0f82",
+            "errors": []
+          },
+          "degraded_reasons": [],
+          "model_rejections": [],
+          "assessment_metadata": {
+            "present": true,
+            "canonical_object_sha256": "e8c4012ee48e16ca9603f14390950da7d2b6751e44f2d55033f9711e54c1dd98",
+            "finding_count": 1,
+            "cited_evidence_count": 2,
+            "tracking_decision_count": 1,
+            "limitation_count": 1,
+            "tracking_scored": true,
+            "tracking_status": "validated_exact_cited_facts"
+          }
+        },
+        "predictive_context": {
+          "model_used": true,
+          "degraded": false,
+          "model_attribution": "ai_like_activity",
+          "typed_control_claims_valid": true,
+          "tracking_score": {
+            "passed": true,
+            "valid": true,
+            "decision_count": 1,
+            "correct_cited_tracking_decisions": 1,
+            "candidate_evidence_count": 2,
+            "prose_evaluated": false,
+            "scored_event_ids_sha256": "776c0f17515d55319d5553cec45007afb29f917efdeeae55c1563b5c391f1be9",
+            "validated_decisions_sha256": "b5c659ef89d10937851f9b4b7112c044145e9e9ac64bf3fca07a32609adf0f82",
+            "errors": []
+          },
+          "degraded_reasons": [],
+          "model_rejections": [],
+          "assessment_metadata": {
+            "present": true,
+            "canonical_object_sha256": "541f120618a1a231f1c712924655e188f933676a86a02ae115e5e44221c6db68",
+            "finding_count": 1,
+            "cited_evidence_count": 2,
+            "tracking_decision_count": 1,
+            "limitation_count": 1,
+            "tracking_scored": true,
+            "tracking_status": "validated_exact_cited_facts"
+          }
+        }
+      }
+    }
+  ],
+  "model_output_metadata": [
+    {
+      "index": 7,
+      "purpose": "assessment",
+      "omitted_output_characters": 930,
+      "omitted_output_utf8_sha256": "ddf087736e15395b0ae5e5649924a5e77d4b1a2b0d558bfed697814c48f69641"
+    },
+    {
+      "index": 10,
+      "purpose": "assessment",
+      "omitted_output_characters": 796,
+      "omitted_output_utf8_sha256": "6f9e763af0f174d8d3833b05d5803b482591e27a51b89e206a9b0c5254a7178c"
+    },
+    {
+      "index": 11,
+      "purpose": "assessment",
+      "omitted_output_characters": 847,
+      "omitted_output_utf8_sha256": "60e5efda1f36d9dba8b28d0e3ffc1fe7c114838efa75bf7fe1d2c6de8d0dd2d7"
+    }
+  ],
+  "counts": {
+    "paired_cases": 3,
+    "arms": 6,
+    "model_rejections": 2,
+    "omitted_raw_model_text_fields": 5,
+    "omitted_parsed_model_assessments": 4,
+    "model_output_records": 3
+  },
+  "rejection_reason_counts": {
+    "unknown_duplicate_or_missing_evidence_citation": 2
+  },
+  "omitted_categories": [
+    "raw_model_response_text",
+    "model_assessment_prose_and_decision_payloads"
+  ]
+}

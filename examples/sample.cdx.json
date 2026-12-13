@@ -1,0 +1,31 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "ai-observability-cyclometer",
+      "name": "AI Observability Cyclometer",
+      "version": "0.1.0",
+      "description": "Operator-declared demonstration inventory; not a measurement of running binaries."
+    }
+  },
+  "components": [
+    {"type": "application", "bom-ref": "load-balancer", "name": "Instrumented loopback proxy", "version": "0.1.0"},
+    {"type": "application", "bom-ref": "client-p17", "name": "Owned client P17", "version": "0.1.0"},
+    {"type": "application", "bom-ref": "client-q42", "name": "Owned client Q42", "version": "0.1.0"},
+    {"type": "application", "bom-ref": "work-backend-a", "name": "Owned finite-work fixture A", "version": "0.1.0"},
+    {"type": "application", "bom-ref": "work-backend-b", "name": "Owned finite-work fixture B", "version": "0.1.0"},
+    {"type": "library", "bom-ref": "file-adapter", "name": "Restart-safe JSONL and text ingestion", "version": "0.1.0"}
+  ],
+  "dependencies": [
+    {"ref": "ai-observability-cyclometer", "dependsOn": ["load-balancer", "file-adapter"]},
+    {"ref": "client-p17", "dependsOn": ["load-balancer"]},
+    {"ref": "client-q42", "dependsOn": ["load-balancer"]},
+    {"ref": "load-balancer", "dependsOn": ["work-backend-a", "work-backend-b"]},
+    {"ref": "work-backend-a", "dependsOn": []},
+    {"ref": "work-backend-b", "dependsOn": []},
+    {"ref": "file-adapter", "dependsOn": []}
+  ]
+}
