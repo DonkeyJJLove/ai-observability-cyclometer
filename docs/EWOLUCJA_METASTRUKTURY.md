@@ -74,6 +74,28 @@ Po wykryciu różnicy obserwator może podzielić klasę, unieważnić przewidyw
 
 Wstrzymanie operacji ma ograniczony zakres i termin. Liczymy koszt pełnego odczytu, odbudowy, eskalacji oraz opóźnienia poprawnych działań. Dryf może czasowo zmniejszyć przewagę. Automatyczna adaptacja nie ma uprawnień do poluzowania polityki, zmiany kryterium sukcesu ani zwiększenia budżetu.
 
+## Konkretny model metawarstw i wyboru obserwacji
+
+Rozdzielamy pięć warstw. L0 to niezmienny dziennik pozyskanych zdarzeń i pochodzenia. L1 zawiera typowane encje, ich wersje i rzeczywiste zmiany. L2 opisuje relacje kolejności, zależności i przekazania danych. L3 grupuje powtarzalne motywy oraz ich odrębne wystąpienia. L4 utrzymuje zbiór nadal zgodnych z obserwacjami interpretacji operacyjnych, potrzebne fakty i koszt ich uzyskania. Statystyki skuteczności wyboru odczytu oraz stan przejść należą do wersjonowanej pamięci obserwatora. Numer warstwy nie jest miarą inteligencji ani samodzielną gwarancją lepszego wyniku.
+
+Cyklometr porównuje układy relacji i ich zmiany. Wspólny motyw można rozpoznać po rolach i typach przejść, lecz instancja zachowuje mapowanie do konkretnych encji, czasów i wersji. Przykładowo „odczyt → praca → zapis” może mieć wspólny szkielet, a różnica pomiędzy wersją odczytaną i wersją wymaganą w punkcie zapisu nadal rozstrzygać o dopuszczalności. Szkielet oszczędza powtarzany opis; reszta zawiera różnicę, której nie wolno zgubić. Właśnie na takim rozdzieleniu należy mierzyć korzyść przy danych, których wszystkie bajty nie są identyczne.
+
+Dla skończonego, jawnie opisanego modelu można utrzymywać zbiór hipotez zgodnych z dostępnymi pomiarami. Nowy pomiar usuwa hipotezy sprzeczne z tym pomiarem. Jeśli wszystkie pozostałe hipotezy dają tę samą decyzję według zadeklarowanej polityki, decyzja jest ustalona względem tego modelu. Jeśli zawierają różne decyzje, obserwator ma wskazać brakujący fakt albo brak rozstrzygnięcia. Nie wolno zakładać, że prawdziwy świat znajduje się w katalogu hipotez bez sprawdzania modelu i obsługi nowości.
+
+Wybór odczytu może używać rozwojowego oszacowania: oczekiwana redukcja niezgodności decyzji podzielona przez koszt odczytu, z uwzględnieniem pozostałego czasu. Dwie obserwacje o tej samej entropii mogą mieć inną wartość dla konkretnego niezmiennika, dlatego optymalizujemy rozstrzygnięcie zadania, nie samo zmniejszenie liczby hipotez. Estymator musi mieć jawny zakres danych i niepewność. Niewidziana sytuacja nie dziedziczy wysokiej pewności tylko z podobieństwa motywu.
+
+Wykonawcza pętla ma następującą kolejność:
+
+1. Zamknij prefiks źródłowy, sprawdź tożsamość, wersje i pochodzenie; zachowaj dane w L0.
+2. Wylicz zmiany encji i zależności. Zastosuj wyłącznie transformacje objęte kontraktem rekonstrukcji lub wystarczalności decyzji.
+3. Przed następną obserwacją zapisz prognozę i bieżący stan pamięci. Osobno zaznacz przewidywany fakt i fakt już zmierzony.
+4. Sprawdź, czy dostępne dane rozstrzygają wymaganą decyzję. W przeciwnym razie wybierz dozwolony odczyt o najwyższej oszacowanej wartości, który mieści się w budżecie i terminie.
+5. Po otrzymaniu odczytu sprawdź nowość. Niezgodność uruchamia uszczegółowienie lub pełne przetwarzanie, a nie automatyczną zgodę na podstawie prognozy.
+6. Wydaj ograniczoną kandydaturę reakcji wraz z konkretnymi dowodami. Odrębny walidator wiąże ją z aktualną wersją i zakresem.
+7. Po zamknięciu wyniku zaktualizuj pamięć wyłącznie dopuszczoną informacją zwrotną. Zapisz koszt każdego kroku i ewentualnego wycofania.
+
+Kandydatami na następną wersję są konkretne zmiany: przeniesienie powtarzalnego szkieletu do słownika, rozdzielenie zbyt szerokiej klasy, dodanie indeksu zależności, przebudowa agregatu przyrostowego, zmiana rankingu odczytów lub polityki wygaszania pamięci. Każdy kandydat wskazuje, który koszt ma zmniejszyć i który kontrakt zachowuje. Generowanie kandydatów odbywa się na danych rozwojowych; ich przyjmowanie podlega poniższemu niezależnemu sprawdzeniu.
+
 ## Co już istnieje, a co dopiero trzeba zbudować
 
 W [obecnej percepcji](../ai_observatory/perception.py) pełne powtórzenia mogą zostać zastąpione zwartą reprezentacją w kontekście modelu. Kod przegląda jednak wszystkie przekazane zdarzenia, porównuje rzeczywistą ramkę z prognozą i buduje historię przejść od początku wywołania. Nie jest to jeszcze trwała pamięć między analizami ani dowód pominięcia odczytu źródła. Rekonstrukcja wewnętrzna, rekonstruowalność jawnej projekcji i równoważność odpowiedzi LLM są odrębnymi własnościami, co opisuje [kontrakt percepcji](PERCEPTION.md).

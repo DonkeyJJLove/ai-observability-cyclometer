@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "source_commit": "714aa163a635454c1a1762a7c441ea326d3b04dc",
+  "docker_run_id": 49176246871,
+  "docker_job_id": 151278332487,
+  "docker_status": "PASS",
+  "unit_run_id": 49176246915,
+  "unit_status": "PASS",
+  "unit_jobs": [
+    {
+      "job_id": 151278332511,
+      "name": "product (windows-latest, 3.13)",
+      "status": "success",
+      "tests_run": 130,
+      "seconds": 14.193,
+      "skipped": 1
+    },
+    {
+      "job_id": 151278332714,
+      "name": "product (ubuntu-latest, 3.11)",
+      "status": "success",
+      "tests_run": 130,
+      "seconds": 8.305,
+      "skipped": 0
+    },
+    {
+      "job_id": 151278332789,
+      "name": "product (windows-latest, 3.11)",
+      "status": "success",
+      "tests_run": 130,
+      "seconds": 16.333,
+      "skipped": 1
+    },
+    {
+      "job_id": 151278332822,
+      "name": "product (ubuntu-latest, 3.13)",
+      "status": "success",
+      "tests_run": 130,
+      "seconds": 10.063,
+      "skipped": 0
+    }
+  ],
+  "artifact_id": 16701483808,
+  "artifact_zip_sha256": "1479c70eb3af2c13bd5184960dc5254002e86ba9cb25033771dc889e069a808c",
+  "first_configuration_attempt": {
+    "source_commit": "629887c80720b5b51046aa3149fe8872c4cefa5c",
+    "run_id": 49175955564,
+    "status": "FAIL_BEFORE_JOBS",
+    "identified_configuration_issue": "runner context used in job-level env; moved to execution step",
+    "experiment_executed": false
+  },
+  "real_model_calls": 0,
+  "qualification": {
+    "engineering": "PASS",
+    "within_window_perception_integrity": "PASS",
+    "persistent_adaptation": "NOT_IMPLEMENTED_IN_CURRENT_SELECTOR",
+    "full_operational_duel": "NOT_RUN",
+    "weaker_model_operational_advantage": "NOT_RUN"
+  }
+}

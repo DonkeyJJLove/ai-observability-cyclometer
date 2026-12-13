@@ -1,0 +1,3 @@
+ Container aioc-lab-49176246871-1-scorer-run-a4cc50b784e6 Creating 
+ Container aioc-lab-49176246871-1-scorer-run-a4cc50b784e6 Created 
+{"manifest_files_verified": 7, "outside_manifest_scope": ["perception-matrix"], "perception_probes_recomputed": 24, "recorded_experiment_status": "PASS", "runtime_calls_verified": 14424, "scope": "artifact consistency and recomputation; no engine replay, transport or host attestation", "seeds_verified": 600, "status": "PASS"}

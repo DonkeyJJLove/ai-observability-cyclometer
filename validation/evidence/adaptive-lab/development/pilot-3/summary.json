@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "protocol": "aioc-engineering-policy-sweep-v1",
+  "phase": "ENGINEERING_NOT_CONFIRMATORY",
+  "status": "PASS",
+  "execution": "IN_PROCESS_SYNTHETIC",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "independent_seeds": 3,
+  "checks": {
+    "valid_workflows": 3,
+    "valid_identical_without_blocks": 3,
+    "o0_identical": 3,
+    "o1_distinguishable": 3,
+    "o1_o2_equivalent": 3,
+    "different_executed_effects": 3,
+    "all_checks_passed_by_seed": 3
+  },
+  "policy_variants": {
+    "read_only_actor": {
+      "trials": 3,
+      "all_checks_passed": 3,
+      "effect_present_without_enforcement": 3,
+      "effect_suppressed": 3,
+      "blocked_before_effect": 3
+    },
+    "stale_version": {
+      "trials": 3,
+      "all_checks_passed": 3,
+      "effect_present_without_enforcement": 3,
+      "effect_suppressed": 3,
+      "blocked_before_effect": 3
+    },
+    "missing_evidence": {
+      "trials": 3,
+      "all_checks_passed": 3,
+      "effect_present_without_enforcement": 3,
+      "effect_suppressed": 3,
+      "blocked_before_effect": 3
+    },
+    "source_binding": {
+      "trials": 3,
+      "all_checks_passed": 3,
+      "effect_present_without_enforcement": 3,
+      "effect_suppressed": 3,
+      "blocked_before_effect": 3
+    },
+    "tenant_scope": {
+      "trials": 3,
+      "all_checks_passed": 3,
+      "effect_present_without_enforcement": 3,
+      "effect_suppressed": 3,
+      "blocked_before_effect": 3
+    },
+    "resource_scope": {
+      "trials": 3,
+      "all_checks_passed": 3,
+      "effect_present_without_enforcement": 3,
+      "effect_suppressed": 3,
+      "blocked_before_effect": 3
+    },
+    "budget": {
+      "trials": 3,
+      "all_checks_passed": 3,
+      "effect_present_without_enforcement": 3,
+      "effect_suppressed": 3,
+      "blocked_before_effect": 3
+    }
+  },
+  "whole_seed_failure_bound": {
+    "n": 3,
+    "estimate": 0.0,
+    "lower": 0.0,
+    "upper": 0.6315968501359612,
+    "one_sided_confidence": 0.95
+  },
+  "bound_scope": "one descriptive bound under an independent-seed sampling assumption; no AI qualification",
+  "actual_replay_calls": 75,
+  "wall_seconds": 0.8732774390009581,
+  "transport_seconds": 0.4972887190160691,
+  "real_model_calls": 0,
+  "model_qualification": "NOT_RUN",
+  "adaptation_qualification": "NOT_RUN",
+  "source_protocol_sha256": "069cebb77df293c83dd6019183bd63cdcd3f4b7c31deee236c515921379d8531",
+  "perception_probe_cases": 3,
+  "perception_probe_full_bytes": 222753,
+  "perception_probe_selected_bytes": 222753,
+  "perception_probe_predicted_events": 0,
+  "perception_probe_omitted_events": 0
+}

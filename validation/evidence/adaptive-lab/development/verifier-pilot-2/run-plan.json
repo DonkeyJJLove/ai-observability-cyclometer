@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "protocol": "aioc-engineering-policy-sweep-v1",
+  "phase": "ENGINEERING_NOT_CONFIRMATORY",
+  "seeds": [
+    4400241677467464221,
+    4768845773781681681
+  ],
+  "master_seed": 12346,
+  "unit": "whole seeded workflow; variants are paired correlated checks",
+  "steps_per_workflow": 6,
+  "real_model_calls": 0,
+  "not_measured": [
+    "online_adaptation",
+    "forecast_accuracy",
+    "AI_authorship",
+    "adversarial_AI_effectiveness",
+    "field_incident_detection"
+  ],
+  "source_manifest_sha256": "85275125626c591f3632073fd6cc9bb3e4601bdd48d25cd0b3995d67121607f3"
+}

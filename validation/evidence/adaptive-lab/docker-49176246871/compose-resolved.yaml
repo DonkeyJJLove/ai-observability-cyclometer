@@ -1,0 +1,127 @@
+name: aioc-lab-49176246871-1
+services:
+  lab-net:
+    build:
+      context: /home/runner/work/ai-observability-cyclometer/ai-observability-cyclometer
+      dockerfile: labs/adaptive_observability/Dockerfile
+      args:
+        PYTHON_BASE: python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+    cap_drop:
+      - ALL
+    cpus: 0.25
+    command:
+      - python
+      - -c
+      - import signal; signal.pause()
+    image: aioc-adaptive-lab:development
+    mem_limit: "67108864"
+    network_mode: none
+    pids_limit: 8
+    read_only: true
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=32m,mode=1777,nosuid,nodev,noexec
+    user: 10001:10001
+  runner:
+    build:
+      context: /home/runner/work/ai-observability-cyclometer/ai-observability-cyclometer
+      dockerfile: labs/adaptive_observability/Dockerfile
+      args:
+        PYTHON_BASE: python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+    cap_drop:
+      - ALL
+    cpus: 1
+    command:
+      - python
+      - -m
+      - labs.adaptive_observability.benchmark
+      - --url
+      - http://127.0.0.1:18991
+      - --output
+      - /artifacts
+    depends_on:
+      lab-net:
+        condition: service_started
+        restart: true
+        required: true
+      workflow:
+        condition: service_healthy
+        required: true
+    image: aioc-adaptive-lab:development
+    mem_limit: "536870912"
+    network_mode: service:lab-net
+    pids_limit: 32
+    read_only: true
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=32m,mode=1777,nosuid,nodev,noexec
+    user: 10001:10001
+    volumes:
+      - type: bind
+        source: /home/runner/work/_temp/aioc-lab-evidence/run
+        target: /artifacts
+        bind:
+          create_host_path: false
+  workflow:
+    build:
+      context: /home/runner/work/ai-observability-cyclometer/ai-observability-cyclometer
+      dockerfile: labs/adaptive_observability/Dockerfile
+      args:
+        PYTHON_BASE: python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+    cap_drop:
+      - ALL
+    cpus: 1
+    command:
+      - python
+      - -m
+      - labs.adaptive_observability.http_service
+      - --port
+      - "18991"
+    depends_on:
+      lab-net:
+        condition: service_started
+        required: true
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:18991/health', timeout=2).read()
+      timeout: 3s
+      interval: 2s
+      retries: 15
+      start_period: 2s
+    image: aioc-adaptive-lab:development
+    mem_limit: "536870912"
+    network_mode: service:lab-net
+    pids_limit: 32
+    read_only: true
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=32m,mode=1777,nosuid,nodev,noexec
+    user: 10001:10001
+x-lab:
+  build:
+    args:
+      PYTHON_BASE: python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+    context: ../..
+    dockerfile: labs/adaptive_observability/Dockerfile
+  cap_drop:
+    - ALL
+  cpus: 1
+  image: aioc-adaptive-lab:development
+  mem_limit: 512m
+  pids_limit: 32
+  read_only: true
+  restart: "no"
+  security_opt:
+    - no-new-privileges:true
+  tmpfs:
+    - /tmp:size=32m,mode=1777,nosuid,nodev,noexec
+  user: 10001:10001

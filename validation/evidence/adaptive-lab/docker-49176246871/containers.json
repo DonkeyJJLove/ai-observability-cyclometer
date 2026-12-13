@@ -1,0 +1,448 @@
+[
+    {
+        "Id": "4ff0801aa7e093f0dcf19b1f5c588a98aeeaa30c5d6cd0d82d744983c2c41b7a",
+        "Created": "2026-12-13T23:03:31.91709476Z",
+        "Path": "python",
+        "Args": [
+            "-c",
+            "import signal; signal.pause()"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 2891,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-13T23:03:31.957327971Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:040c36c9afe0f9524cb086784b1c6485152c4a98bd88951fd65f11c1208bd963",
+        "ResolvConfPath": "/var/lib/docker/containers/4ff0801aa7e093f0dcf19b1f5c588a98aeeaa30c5d6cd0d82d744983c2c41b7a/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/4ff0801aa7e093f0dcf19b1f5c588a98aeeaa30c5d6cd0d82d744983c2c41b7a/hostname",
+        "HostsPath": "/var/lib/docker/containers/4ff0801aa7e093f0dcf19b1f5c588a98aeeaa30c5d6cd0d82d744983c2c41b7a/hosts",
+        "LogPath": "/var/lib/docker/containers/4ff0801aa7e093f0dcf19b1f5c588a98aeeaa30c5d6cd0d82d744983c2c41b7a/4ff0801aa7e093f0dcf19b1f5c588a98aeeaa30c5d6cd0d82d744983c2c41b7a-json.log",
+        "Name": "/aioc-lab-49176246871-1-lab-net-1",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "none",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+                "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "Tmpfs": {
+                "/tmp": "size=32m,mode=1777,nosuid,nodev,noexec"
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 67108864,
+            "NanoCpus": 250000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 134217728,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": 8,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "4ff0801aa7e0",
+            "Domainname": "",
+            "User": "10001:10001",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.13.18",
+                "PYTHON_SHA256=abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68",
+                "PYTHONDONTWRITEBYTECODE=1",
+                "PYTHONUNBUFFERED=1",
+                "PIP_DISABLE_PIP_VERSION_CHECK=1"
+            ],
+            "Cmd": [
+                "python",
+                "-c",
+                "import signal; signal.pause()"
+            ],
+            "Image": "aioc-adaptive-lab:development",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "815f5139c4a8d59db5e448ac294948aaaadac08ee6f95a7144fc2109a5ab1b37",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:040c36c9afe0f9524cb086784b1c6485152c4a98bd88951fd65f11c1208bd963",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "aioc-lab-49176246871-1",
+                "com.docker.compose.project.config_files": "/home/runner/work/ai-observability-cyclometer/ai-observability-cyclometer/labs/adaptive_observability/compose.yaml",
+                "com.docker.compose.project.working_dir": "/home/runner/work/ai-observability-cyclometer/ai-observability-cyclometer/labs/adaptive_observability",
+                "com.docker.compose.service": "lab-net",
+                "com.docker.compose.version": "5.1.3"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "fb0633634fec37b4976dac5a1c747e7d3a39e84a5bd287be64674fdbe7939ca3",
+            "SandboxKey": "/var/run/docker/netns/fb0633634fec",
+            "Ports": {},
+            "Networks": {
+                "none": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "5eab13dc685943a1cc4a27bd5dc9259bc1bf87fe49e35695852942b7686ecd44",
+                    "EndpointID": "59ed3dbda729ae3a65f133d42a26d84b3a5ee67f00d7e0fbe22c3bd8e13de247",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "MacAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:928a9058cc4263f9c36ec114a361d705762793645c619bf63ecf68952caad917",
+            "size": 2001,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "3d7ab8b4915197f667bffba08273c4b82f6a020bdd309c6c135875f7d3007bf8",
+        "Created": "2026-12-13T23:03:31.938378168Z",
+        "Path": "python",
+        "Args": [
+            "-m",
+            "labs.adaptive_observability.http_service",
+            "--port",
+            "18991"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 2935,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-13T23:03:32.016837681Z",
+            "FinishedAt": "0001-01-01T00:00:00Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-12-13T23:03:37.070748832Z",
+                        "End": "2026-12-13T23:03:37.271179464Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:040c36c9afe0f9524cb086784b1c6485152c4a98bd88951fd65f11c1208bd963",
+        "ResolvConfPath": "/var/lib/docker/containers/4ff0801aa7e093f0dcf19b1f5c588a98aeeaa30c5d6cd0d82d744983c2c41b7a/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/4ff0801aa7e093f0dcf19b1f5c588a98aeeaa30c5d6cd0d82d744983c2c41b7a/hostname",
+        "HostsPath": "/var/lib/docker/containers/4ff0801aa7e093f0dcf19b1f5c588a98aeeaa30c5d6cd0d82d744983c2c41b7a/hosts",
+        "LogPath": "/var/lib/docker/containers/3d7ab8b4915197f667bffba08273c4b82f6a020bdd309c6c135875f7d3007bf8/3d7ab8b4915197f667bffba08273c4b82f6a020bdd309c6c135875f7d3007bf8-json.log",
+        "Name": "/aioc-lab-49176246871-1-workflow-1",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "container:4ff0801aa7e093f0dcf19b1f5c588a98aeeaa30c5d6cd0d82d744983c2c41b7a",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+                "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "Tmpfs": {
+                "/tmp": "size=32m,mode=1777,nosuid,nodev,noexec"
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 536870912,
+            "NanoCpus": 1000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 1073741824,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": 32,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "4ff0801aa7e0",
+            "Domainname": "",
+            "User": "10001:10001",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.13.18",
+                "PYTHON_SHA256=abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68",
+                "PYTHONDONTWRITEBYTECODE=1",
+                "PYTHONUNBUFFERED=1",
+                "PIP_DISABLE_PIP_VERSION_CHECK=1"
+            ],
+            "Cmd": [
+                "python",
+                "-m",
+                "labs.adaptive_observability.http_service",
+                "--port",
+                "18991"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD",
+                    "python",
+                    "-c",
+                    "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18991/health', timeout=2).read()"
+                ],
+                "Interval": 2000000000,
+                "Timeout": 3000000000,
+                "StartPeriod": 2000000000,
+                "Retries": 15
+            },
+            "Image": "aioc-adaptive-lab:development",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "940582b0cfba133e991f899b04113054ed469eb68433dddc89c1ecf1986c5fd8",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "lab-net:service_started:false",
+                "com.docker.compose.image": "sha256:040c36c9afe0f9524cb086784b1c6485152c4a98bd88951fd65f11c1208bd963",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "aioc-lab-49176246871-1",
+                "com.docker.compose.project.config_files": "/home/runner/work/ai-observability-cyclometer/ai-observability-cyclometer/labs/adaptive_observability/compose.yaml",
+                "com.docker.compose.project.working_dir": "/home/runner/work/ai-observability-cyclometer/ai-observability-cyclometer/labs/adaptive_observability",
+                "com.docker.compose.service": "workflow",
+                "com.docker.compose.version": "5.1.3"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "",
+            "SandboxKey": "",
+            "Ports": {},
+            "Networks": {}
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:928a9058cc4263f9c36ec114a361d705762793645c619bf63ecf68952caad917",
+            "size": 2001,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]

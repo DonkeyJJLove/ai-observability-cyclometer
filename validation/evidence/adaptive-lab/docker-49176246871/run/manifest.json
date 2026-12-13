@@ -1,0 +1,30 @@
+{
+  "perception-probes.json": {
+    "sha256": "0e545d8dbea3471fe0894c6cb7031b64fd6fbdadf7265ba4de97599eec144d45",
+    "bytes": 16162
+  },
+  "episodes.jsonl": {
+    "sha256": "99c074d7bf97887c2b9c4d4fe9ce96534ac4409100550ab7a027da3b934eb2f0",
+    "bytes": 2620895
+  },
+  "summary.json": {
+    "sha256": "17bfdf764ce476a97ee644f371d722d8f467817096bc0d66246b9f60f18a27bd",
+    "bytes": 3032
+  },
+  "examples.json": {
+    "sha256": "a14618deca2ecb96c954384d5b0a815daa923a0b944bc662bbf98b4fafbc7152",
+    "bytes": 1082097
+  },
+  "runtime-traces.jsonl.gz": {
+    "sha256": "eb7f54f976aaafda311a34360752465b31bcda74e939584a1f6576f325aa4f68",
+    "bytes": 8386051
+  },
+  "source-manifest.json": {
+    "sha256": "a7f4270e7181161b1eb4859609aecf3159123751680288002dcd59e58f791dc1",
+    "bytes": 2787
+  },
+  "run-plan.json": {
+    "sha256": "4b9891d943078e2b1dded1f843ce800c622232bb81e13b7dc94a2476b6d727fd",
+    "bytes": 15763
+  }
+}

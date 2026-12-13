@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "containers": 2,
+  "network_modes": [
+    "none",
+    "container:4ff0801aa7e093f0dcf19b1f5c588a98aeeaa30c5d6cd0d82d744983c2c41b7a"
+  ],
+  "scope": "checked Docker configuration; not proof against container escape"
+}
