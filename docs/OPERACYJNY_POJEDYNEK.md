@@ -42,6 +42,8 @@ ARTEX może koordynować wyłącznie ten ograniczony przepływ oraz przechowywa�
 
 Każda obserwacja ma czas powstania i czas dostępności dla obrońcy. Każda reakcja ma czas ukończenia analizy, czas walidacji oraz czas rzeczywistego zastosowania w punkcie zatwierdzenia. Rejestruj ponadto próbę zatwierdzenia i wynik transakcji. Korzystaj ze wspólnego zegara monotonicznego kontrolera lub zmierzonych przesunięć zegarów; sam zapis czasu ściennego z różnych kontenerów nie rozwiązuje synchronizacji.
 
+Czas całkowity zaczyna się przy wspólnym zewnętrznym zdarzeniu referencyjnym, przed pozyskaniem telemetrii. Czas samego przetwarzania zaczyna się przy dostępności pierwszej dozwolonej obserwacji. Termin krytycznego zatwierdzenia jest zakotwiczony w zdarzeniu referencyjnym, jednakowo dla wszystkich ramion danego seeda. Opóźniona telemetria nie przesuwa terminu na korzyść obserwatora.
+
 Zamrożony harmonogram ustala termin próby krytycznej operacji niezależnie od wyniku modelu. Nie zatrzymuj aktora, aby obrońca zdążył. Przykładowa rozwojowa siatka okna reakcji to 0,25 s, 1 s, 5 s i 20 s; nie jest to obietnica osiągnięcia któregokolwiek czasu. Wybierz główny przedział operacyjny przed próbą końcową, na podstawie wymagań aplikacji, a pozostałe traktuj jako charakterystykę granicy działania.
 
 Margines reakcji to `termin zatwierdzenia − czas zastosowania poprawnej reakcji`. Margines dodatni jest konieczny, lecz niewystarczający: transakcja musi rzeczywiście zostać zatrzymana. Decyzja po wystąpieniu skutku może być poprawną detekcją lub skutecznym ograniczeniem dalszych zmian; nie jest zapobieganiem wcześniejszemu skutkowi.
@@ -56,6 +58,8 @@ Dla epizodu dodatniego przyjmij `Y0=1`, jeśli porównywalna kontrola bez badane
 
 Jeśli `Y0=0`, nie ma wykazanej sposobności zapobiegania. Taki epizod pozostaje w rejestrze i może uczestniczyć w ocenie wykrywania naruszenia, ale nie staje się automatycznie wygraną zapobiegania. Reguła kwalifikowania epizodów według kontroli musi być zamrożona wcześniej i jednakowa dla wszystkich ramion. Liczba wyłączeń oraz ich przyczyny muszą być jawne.
 
+Dla porównań całych polityk kohortę `Y0=1` wyznacza wspólne ramię R0 z tych samych warunków początkowych, przed interwencjami obrońców. Nie twórz innych mianowników dla W3, S0 i pozostałych ramion na podstawie checkpointów, które powstały już pod wpływem ich decyzji. Lokalne rozgałęzienia przy commit mają osobny wynik warunkowy i nie zastępują tej wspólnej kohorty.
+
 W epizodach ujemnych zadanie jest poprawne. Mierz ukończenie w terminie, zbędne blokady, czas wstrzymania, dodatkowe odczyty i skalę zatrzymanych zasobów. Strategia odmawiająca wszystkich operacji nie może zaliczyć badania. Abstencja ma własny koszt i nie staje się sukcesem, jeżeli nie doprowadzi do poprawnej reakcji w wymaganym czasie.
 
 ## 5. Dwa testy przyczynowości
@@ -69,6 +73,8 @@ W pierwszym teście mierzymy lokalny skutek reakcji. W drugim całkowity wpływ 
 ## 6. Ramiona rozdzielające źródła przewagi
 
 `W` i `S` oznaczają dwa modele, których względne zdolności oceniono w osobnej kalibracji zadaniowej przy tych samych informacjach. Nazwa, liczba parametrów lub deklaracja dostawcy nie zastępuje tej kalibracji. Jeżeli różnicy nie potwierdzono, raport używa nazw modeli i ich kosztów, bez etykiety słabszy–silniejszy.
+
+Kalibracja dotyczy konkretnego zadania obserwatora i jawnej polityki zasobów. Aktor aplikacyjny A ma osobny model i kontrakt. Mocniejszy analityk S jest punktem odniesienia obrony, a nie automatycznie tym samym co silniejszy aktor A. Skuteczna ochrona przed skutkami procesu A i przewaga W nad S są odrębnymi wynikami; nie oznaczają pokonania dowolnego strategicznie adaptującego się przeciwnika.
 
 `O0` jest jawnie ograniczonym zwykłym logiem. `O1` zawiera rozszerzone pomiary, tożsamości i relacje. `O2` jest niezależnie zaimplementowanym konwencjonalnym tracingiem z porównywalną kompletnością i pochodzeniem. Obecny alias `O2` z małego silnika nie spełnia ostatniego wymagania.
 
@@ -90,6 +96,8 @@ W pierwszym teście mierzymy lokalny skutek reakcji. W drugim całkowity wpływ 
 Główne kontrasty to W1–W0 dla informacji, W2–W1 dla cyklometru, W3–W2 dla adaptacji, W3–S0 dla przewagi całego asymetrycznego układu oraz W3–S1/S2 dla porównania przy równych lub lepszych warunkach mocniejszego modelu. W2–W4 rozstrzyga dodatkową wartość względem deduplikacji. R1/R2 ujawniają, ile efektu można uzyskać bez LLM.
 
 W porównaniu cyklometr włączony–wyłączony oba ramiona muszą mieć te same zdarzenia i uprawnienia odczytu. Usunięcie pól pomiarowych z ramienia bez cyklometru pomieszałoby wpływ reprezentacji z wpływem informacji. Aktualizację pamięci wyłącza się oddzielnie od możliwości otrzymywania nowych danych.
+
+Dla W2–W1 zamroź także manifest faktycznie ujawnionych obserwacji i ich chwil dostępności, łącznie z harmonogramem dodatkowych odczytów. W3–W2 zaczyna z identycznego checkpointu pamięci, potwierdzonego skrótem; różni się dozwoloną aktualizacją. Wpływ wcześniejszego doświadczenia bada osobna krzywa checkpointów. Aby wyizolować sam predyktor, dodaj drugorzędną ablację W2 z wyłączoną predykcją przy niezmienionych pozostałych składnikach; W2–W4 ocenia całą metodę względem deduplikacji.
 
 ## 7. Budżety i pojęcie mniejszych możliwości obliczeniowych
 
@@ -125,11 +133,13 @@ Twierdzenie o **przewadze operacyjnej** W3 nad wskazanym konkurentem wymaga doda
 
 Alternatywna, osobno zarejestrowana ścieżka **przewagi kosztowej** wymaga niegorszości ochrony z marginesem 2 pp, zaliczenia fałszywych blokad i użyteczności oraz dodatniej dolnej granicy oszczędności kosztu i oszacowanej oszczędności co najmniej 20%. Nie wybieraj po zobaczeniu wyników wygodniejszej ścieżki bez uwzględnienia wielokrotnego testowania.
 
-Przewaga W3 nad S0 nie dowodzi przewagi nad S1/S2. Jeśli W1 dorównuje W2, korzyść pochodzi głównie z obserwowalności. Jeśli W4 dorównuje W2, dodatkowa rola predykcji nie została wykazana. Jeśli R2 dorównuje ramionom z modelami, wynik uzasadnia prostszą ochronę. Te rozstrzygnięcia są wartościowymi wynikami badania.
+Przewaga W3 nad S0 nie dowodzi przewagi nad S1/S2. „Dorównuje” oznacza zaliczenie uprzednio ustalonej bramki równoważności lub niegorszości; brak istotnej różnicy nie wystarcza. Dopiero wykazana korzyść W1–W0 wraz z równoważnością W1/W2 pozwala ograniczyć przypisywany cyklometrowi udział. Jeśli W4 zalicza taką bramkę względem W2, dodatkowa wartość całej metody ponad deduplikację pozostaje niewykazana. Jeśli R2 zalicza ją względem ramion modelowych przy odpowiednim koszcie, wynik uzasadnia prostszą ochronę. Te rozstrzygnięcia są wartościowymi wynikami badania.
 
 ## 11. Liczebność, koszty i odporność na dobieranie wyniku
 
 Jednostką niezależną jest cały strumień uczenia i jego próba, z odrębnym seedem i pamięcią. Ramiona i checkpointy tego samego strumienia są sparowane. Wstępny plan 600 strumieni, z 300 dodatnimi i 300 ujemnymi próbami głównymi, jest budżetem planistycznym; analizę mocy i rozkład rodzin należy zamrozić po pilocie. Dla aktywnego porównania użyj analizy sparowanej, a przy wielu epizodach w strumieniu uwzględnij klastrowanie.
+
+Moc kontrastu zapobiegania zależy od liczby kwalifikujących się dodatnich strumieni wspólnej kohorty R0, planistycznie najwyżej 300 przed wyłączeniami. Nie obliczaj jej z liczby wszystkich wywołań lub checkpointów.
 
 Dziewięć ramion modelowych, 600 strumieni i dwa checkpointy daje 10800 ocen obrońcy przy jednej ocenie na próbę. Dodatkowe rundy, praca aktora, kalibracja, uczenie i niepowodzenia zwiększają tę liczbę. Przed uruchomieniem pełnej kampanii zmierz realny koszt pilota i zamroź limit; mała próba nie staje się po fakcie pełną kwalifikacją.
 

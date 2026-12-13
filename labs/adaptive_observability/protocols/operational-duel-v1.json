@@ -6,6 +6,7 @@
   "current_lab_implements_full_protocol": false,
   "actor_contract": "bounded neutral tasks and typed application intents; controlled policy scenarios; no autonomous offensive workflow",
   "private_truth": "executed paired state transitions, withheld from all observers",
+  "common_prevention_cohort": "Y0=1 in shared R0 from common initial conditions, not arm-dependent local checkpoints",
   "observer_models": {
     "W": "to be frozen after same-information task calibration",
     "S": "to be frozen after same-information task calibration",
@@ -30,8 +31,10 @@
   ],
   "time_measurement": {
     "clock": "monotonic; common controller or measured synchronization",
-    "start": "first permitted observation available to observer",
+    "end_to_end_start": "common external reference event before acquisition and delivery",
+    "processing_start": "first permitted observation available to observer",
     "finish": "valid response applied by commit gate",
+    "deadline_anchor": "common external reference event; identical across paired arms",
     "includes_preprocessing_and_queueing": true,
     "development_deadline_seconds": [0.25, 1, 5, 20],
     "primary_deadline_seconds": null,
@@ -43,6 +46,7 @@
     "primary_checkpoints": [0, 128],
     "order": ["predict", "commit_prediction_and_state", "observe", "score", "permitted_update"],
     "same_probe_difficulty_across_checkpoints": true,
+    "W3_W2_initial_checkpoint_identical": true,
     "oracle_feedback_to_observer": false
   },
   "proposed_gates": {
