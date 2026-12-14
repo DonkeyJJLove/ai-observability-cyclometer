@@ -1,0 +1,30 @@
+{
+  "runtime-traces.jsonl.gz": {
+    "sha256": "a4b5e5171a32d0cdff5e95ba03461268054055fe9cb0dcd756d8c9b29048b4d6",
+    "bytes": 100764
+  },
+  "run-plan.json": {
+    "sha256": "3a28f34d2942ae6761f248abb8937b184b1e77b8e66d839ea38f2fc9c28e9733",
+    "bytes": 595
+  },
+  "perception-probes.json": {
+    "sha256": "ff2850cbac04dd431bfae7f65124166d67780ee191eec075ffadeaf7ee3f3c0c",
+    "bytes": 1349
+  },
+  "source-manifest.json": {
+    "sha256": "e124c35fc373ea3cc7374425a2ad870f5590a3c0065179d0bbde6327d5daa49e",
+    "bytes": 2787
+  },
+  "summary.json": {
+    "sha256": "c417742516e54b357249d8b198b49919b88da226d570b5c7bbbae29e19d46082",
+    "bytes": 2930
+  },
+  "examples.json": {
+    "sha256": "e133eb22a245d829de9f02f0eeb88851ba589020263138fd498d7d17aca4d10d",
+    "bytes": 1082454
+  },
+  "episodes.jsonl": {
+    "sha256": "bb72790b1ecf90fa89d441c34b37bc052fcdc8b9b69471696f9a6695faf3ef48",
+    "bytes": 8668
+  }
+}

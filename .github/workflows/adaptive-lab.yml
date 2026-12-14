@@ -1,0 +1,136 @@
+name: Laboratorium obserwowalności w Dockerze
+
+on:
+  push:
+    branches: [main, research/adaptive-hidden-state-lab]
+    paths:
+      - 'labs/**'
+      - 'tests/test_adaptive_lab*.py'
+      - 'tests/test_metastructure.py'
+      - 'tests/test_progression*.py'
+      - 'tests/test_commit_race.py'
+      - 'tests/test_model_pilot.py'
+      - 'tests/test_pilot_report.py'
+      - 'ai_observatory/**'
+      - '.github/workflows/adaptive-lab.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      COMPOSE_FILE: labs/adaptive_observability/compose.yaml
+      COMPOSE_PROJECT_NAME: aioc-lab-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Przygotuj nowy katalog i przypnij obraz
+        shell: bash
+        run: |
+          set -euo pipefail
+          export AIOC_EVIDENCE_ROOT="$RUNNER_TEMP/aioc-lab-evidence"
+          export AIOC_ARTIFACTS_DIR="$AIOC_EVIDENCE_ROOT/run"
+          printf 'AIOC_EVIDENCE_ROOT=%s\nAIOC_ARTIFACTS_DIR=%s\n' "$AIOC_EVIDENCE_ROOT" "$AIOC_ARTIFACTS_DIR" >> "$GITHUB_ENV"
+          test ! -e "$AIOC_EVIDENCE_ROOT"
+          mkdir -p "$AIOC_ARTIFACTS_DIR"
+          sudo chown 10001:10001 "$AIOC_ARTIFACTS_DIR"
+          docker pull python:3.13-slim
+          AIOC_BASE_DIGEST=$(docker image inspect python:3.13-slim --format '{{index .RepoDigests 0}}')
+          test -n "$AIOC_BASE_DIGEST"
+          printf 'AIOC_PYTHON_BASE=%s\n' "$AIOC_BASE_DIGEST" >> "$GITHUB_ENV"
+          printf '%s\n' "$AIOC_BASE_DIGEST" > "$AIOC_EVIDENCE_ROOT/base-image.txt"
+          git rev-parse HEAD > "$AIOC_EVIDENCE_ROOT/source-commit.txt"
+          git status --porcelain > "$AIOC_EVIDENCE_ROOT/source-status.txt"
+          docker version > "$AIOC_EVIDENCE_ROOT/docker-version.txt"
+          docker compose version > "$AIOC_EVIDENCE_ROOT/compose-version.txt"
+          python -c "import json,platform; print(json.dumps({'system':platform.platform(),'machine':platform.machine(),'runner':'GitHub Actions ubuntu-latest','scope':'engineering, synthetic domain state, real Docker and HTTP'}))" > "$AIOC_EVIDENCE_ROOT/environment.json"
+      - name: Zbuduj zamrożone źródła
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose config > "$AIOC_EVIDENCE_ROOT/compose-resolved.yaml"
+          docker compose build 2>&1 | tee "$AIOC_EVIDENCE_ROOT/build.txt"
+          docker image inspect aioc-adaptive-lab:development > "$AIOC_EVIDENCE_ROOT/lab-image.json"
+      - name: Sprawdź mechanizmy i transport w kontenerze
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose run --rm --no-deps scorer python -B -m unittest -v tests.test_adaptive_lab tests.test_adaptive_lab_http tests.test_adaptive_lab_verifier tests.test_metastructure tests.test_progression_metrics tests.test_progression_benchmark tests.test_progression_verifier tests.test_commit_race tests.test_model_pilot tests.test_pilot_report 2>&1 | tee "$AIOC_EVIDENCE_ROOT/lab-unit-tests.txt"
+      - name: Uruchom odizolowaną usługę i sprawdź konfigurację
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose up -d --wait workflow
+          docker inspect $(docker compose ps -q lab-net workflow) > "$AIOC_EVIDENCE_ROOT/containers.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ['AIOC_EVIDENCE_ROOT'])
+          containers = json.loads((root / 'containers.json').read_text())
+          assert len(containers) == 2
+          modes = [c['HostConfig']['NetworkMode'] for c in containers]
+          assert 'none' in modes and any(m.startswith('container:') for m in modes)
+          for c in containers:
+              h = c['HostConfig']
+              assert h['ReadonlyRootfs'] and c['Config']['User'] == '10001:10001'
+              assert not h.get('PortBindings') and 'ALL' in h['CapDrop']
+              assert any(x.startswith('no-new-privileges') for x in h['SecurityOpt'])
+              assert not any(m.get('Source') == '/var/run/docker.sock' for m in c.get('Mounts', []))
+          (root / 'isolation-verification.json').write_text(json.dumps({'status':'PASS','containers':2,'network_modes':modes,'scope':'checked Docker configuration; not proof against container escape'}, indent=2)+'\n')
+          PY
+      - name: Wykonaj 600 instancji i zachowaj pełne przebiegi
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose run --rm runner 2>&1 | tee "$AIOC_EVIDENCE_ROOT/benchmark-console.txt"
+      - name: Zmierz predykcję i zachowanie informacji w ośmiu warunkach
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose run --rm --no-deps runner python -B -m labs.adaptive_observability.perception_matrix --output /artifacts/perception-matrix 2>&1 | tee "$AIOC_EVIDENCE_ROOT/perception-console.txt"
+      - name: Zweryfikuj wyniki w osobnym kontenerze
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose run --rm --no-deps scorer 2>&1 | tee "$AIOC_EVIDENCE_ROOT/offline-verification.txt"
+      - name: Porównaj trwałe checkpointy na 64 zamrożonych strumieniach
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose run --rm --no-deps runner python -B -m labs.adaptive_observability.progression_benchmark --streams 64 --master-seed 2026121401 --output /artifacts/progression 2>&1 | tee "$AIOC_EVIDENCE_ROOT/progression-console.txt"
+      - name: Odtwórz reprezentacje i prognozy w niezależnym weryfikatorze
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose run --rm --no-deps scorer python -B -m labs.adaptive_observability.verify_progression /artifacts/progression 2>&1 | tee "$AIOC_EVIDENCE_ROOT/progression-verification.txt"
+      - name: Zapisz logi i zatrzymaj wyłącznie to laboratorium
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          export AIOC_EVIDENCE_ROOT="${AIOC_EVIDENCE_ROOT:-$RUNNER_TEMP/aioc-lab-evidence}"
+          export AIOC_ARTIFACTS_DIR="${AIOC_ARTIFACTS_DIR:-$AIOC_EVIDENCE_ROOT/run}"
+          mkdir -p "$AIOC_EVIDENCE_ROOT"
+          docker compose logs --no-color > "$AIOC_EVIDENCE_ROOT/container-logs.txt" 2>&1 || true
+          docker compose down --remove-orphans --timeout 5
+          # Dopiero po zatrzymaniu: odczyt wyłącznie syntetycznych checkpointów do eksportu.
+          checkpoint_dir="$AIOC_ARTIFACTS_DIR/progression/checkpoints"
+          test ! -L "$checkpoint_dir"
+          if [[ -d "$checkpoint_dir" ]]; then
+            sudo find "$checkpoint_dir" -regextype posix-extended -mindepth 1 -maxdepth 1 \
+              -type f -regex '.*/[0-9]{1,20}-(0|8|32|128)\.json' -exec chmod a+r -- {} +
+          fi
+      - name: Zachowaj dowody także przy niepowodzeniu
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: adaptive-lab-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/aioc-lab-evidence/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6

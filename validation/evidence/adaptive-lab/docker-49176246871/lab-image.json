@@ -1,0 +1,73 @@
+[
+    {
+        "Id": "sha256:040c36c9afe0f9524cb086784b1c6485152c4a98bd88951fd65f11c1208bd963",
+        "RepoTags": [
+            "aioc-adaptive-lab:development"
+        ],
+        "RepoDigests": [
+            "aioc-adaptive-lab@sha256:040c36c9afe0f9524cb086784b1c6485152c4a98bd88951fd65f11c1208bd963"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-13T23:03:28.37161746Z",
+        "Config": {
+            "User": "10001:10001",
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.13.18",
+                "PYTHON_SHA256=abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68",
+                "PYTHONDONTWRITEBYTECODE=1",
+                "PYTHONUNBUFFERED=1",
+                "PIP_DISABLE_PIP_VERSION_CHECK=1"
+            ],
+            "Cmd": [
+                "python",
+                "-m",
+                "unittest",
+                "-q",
+                "tests.test_adaptive_lab"
+            ],
+            "WorkingDir": "/app",
+            "Labels": {
+                "com.docker.compose.project": "aioc-lab-49176246871-1",
+                "com.docker.compose.service": "workflow",
+                "com.docker.compose.version": "5.1.3"
+            },
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 43220541,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+                "sha256:44c47efe01a11b4195ee9e7ec5f9a2b5d3470b9d598a60e249274490a466289a",
+                "sha256:4a70c909e606e9b43c928c8e3a4e2597f16851acb82fe02120cd6cf54bc6b79e",
+                "sha256:38d5992455ab6eb72ae9048fbf38b995a0158315199c3be290c129bd76b6f69d",
+                "sha256:cdefcdc9299f76970272341086fc78ef412aa407185406540637d36b1e3147ed",
+                "sha256:51d36facc16d4d318209f74eb85ca163d69b8571e819a5a3358562c17390b0fe",
+                "sha256:01f0aeaad678606996b772af98623b5377f6cc81011342465deef0d2ad0bebbd",
+                "sha256:2e36263323563d27c779a06796d34bf0a62726b5af3c2cb5c125283640c32497",
+                "sha256:94d4ed5e84b9a6c81d41fd7b5f42fcc744352e0fb0462a0fed2e1c2a683cb02e"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-13T23:03:28.437716077Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:040c36c9afe0f9524cb086784b1c6485152c4a98bd88951fd65f11c1208bd963",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "q3rnnz4264gnm1hth813ueuhd",
+                    "CreatedAt": "2026-12-13T23:03:28.506894721Z"
+                }
+            ]
+        }
+    }
+]

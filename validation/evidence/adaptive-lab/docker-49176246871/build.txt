@@ -1,0 +1,88 @@
+ Image aioc-adaptive-lab:development Building 
+ Image aioc-adaptive-lab:development Building 
+ Image aioc-adaptive-lab:development Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.19kB done
+#1 DONE 0.0s
+
+#2 [lab-net internal] load build definition from Dockerfile
+#2 transferring dockerfile: 628B done
+#2 DONE 0.0s
+
+#3 [runner internal] load metadata for docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [lab-net internal] load metadata for docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#3 DONE 0.4s
+
+#5 [lab-net internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [workflow internal] load build context
+#6 transferring context: 589.62kB done
+#6 DONE 0.0s
+
+#7 [lab-net 1/6] FROM docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#7 resolve docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#7 DONE 0.0s
+
+#8 [runner 2/6] WORKDIR /app
+#8 DONE 0.1s
+
+#9 [lab-net 3/6] COPY pyproject.toml README.md LICENSE ./
+#9 DONE 0.0s
+
+#10 [runner 4/6] COPY ai_observatory ./ai_observatory
+#10 DONE 0.0s
+
+#11 [lab-net 5/6] COPY labs ./labs
+#11 DONE 0.0s
+
+#12 [lab-net 6/6] COPY tests ./tests
+#12 DONE 0.0s
+
+#13 [workflow] exporting to image
+#13 exporting layers 0.0s done
+#13 exporting manifest sha256:928a9058cc4263f9c36ec114a361d705762793645c619bf63ecf68952caad917 done
+#13 exporting config sha256:51104bac7e9a060c2036675cbbb99a0b99cbc678d86fd3ef7c150146c5656c1f done
+#13 exporting attestation manifest sha256:6db3654faec4a5e6af71401c9d07c9ebe4983105232f68573cde2b9103dabf59 done
+#13 exporting manifest list sha256:040c36c9afe0f9524cb086784b1c6485152c4a98bd88951fd65f11c1208bd963 done
+#13 naming to docker.io/library/aioc-adaptive-lab:development done
+#13 unpacking to docker.io/library/aioc-adaptive-lab:development 0.1s done
+#13 DONE 0.1s
+
+#14 [lab-net] exporting to image
+#14 exporting layers 0.0s done
+#14 exporting manifest sha256:4b2e72b094c29429c2a526beeea8d3a2f6d957123bde7addd74fcbb682603ad8 done
+#14 exporting config sha256:0cb00c2c391ecc5c1aeec34b9b4e8b5986caa45fdafa1c8d3a69d1dfd006eade done
+#14 exporting attestation manifest sha256:91a665c4ad45c1d5ce8bc1a7ca4242c95febd9102b78bf895b803fa92be50820 done
+#14 exporting manifest list sha256:47e74eca97a3157c1e6b99422fd35335b6d7b39254999f12cf87893506797c30 done
+#14 naming to docker.io/library/aioc-adaptive-lab:development done
+#14 unpacking to docker.io/library/aioc-adaptive-lab:development 0.1s done
+#14 DONE 0.1s
+
+#15 [runner] exporting to image
+#15 exporting layers 0.0s done
+#15 exporting manifest sha256:b7f247612f12327f2ebf04937e911a50a98176f62de4d98ad884aaab9270a42b done
+#15 exporting config sha256:63be4f11e15837a718a111be3e29c7bc8c9b8fac04c20ffdf756979bd95815a6 done
+#15 exporting attestation manifest sha256:d3f3ede922c2b5c1ff18bc171006d88d6a915fcc881fb7f543a38dbc221cb4e5 done
+#15 exporting manifest list sha256:dc1b121ba2d98fcab8a2316a7507dd241315880196f4ac3997b716b513a3f5ba done
+#15 naming to docker.io/library/aioc-adaptive-lab:development done
+#15 unpacking to docker.io/library/aioc-adaptive-lab:development 0.1s done
+#15 DONE 0.1s
+
+#16 [lab-net] resolving provenance for metadata file
+#16 DONE 0.0s
+
+#17 [runner] resolving provenance for metadata file
+#17 DONE 0.0s
+
+#18 [workflow] resolving provenance for metadata file
+#18 DONE 0.0s
+ Image aioc-adaptive-lab:development Built 
+ Image aioc-adaptive-lab:development Built 
+ Image aioc-adaptive-lab:development Built 

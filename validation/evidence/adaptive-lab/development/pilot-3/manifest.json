@@ -1,0 +1,22 @@
+{
+  "run-plan.json": {
+    "sha256": "89dd6b810c41c9d38e1fe98bfc316e95a084a63a8a75f13d29466f20aac23e56",
+    "bytes": 526
+  },
+  "perception-probes.json": {
+    "sha256": "f0c28460d4c0eedd9b9f9c49edfe7dd174e3b37ab7a84e01de19bb61660fe58d",
+    "bytes": 1930
+  },
+  "summary.json": {
+    "sha256": "7f4af50547e46af0d8dc984998cb43b565955f4e09bd6d3c0409dd92eb3856cf",
+    "bytes": 2636
+  },
+  "examples.json": {
+    "sha256": "b0a400ece8ac82e40be19e44bce9763acf7dc909a0a000721259f0eab7415431",
+    "bytes": 1090093
+  },
+  "episodes.jsonl": {
+    "sha256": "dd86e2288a96b213f98e3ee88f3f9958cbdd7f76b791aff49ecaf852ab160fb7",
+    "bytes": 13184
+  }
+}

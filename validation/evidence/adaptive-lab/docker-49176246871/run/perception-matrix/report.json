@@ -1,0 +1,1409 @@
+{
+  "schema_version": 1,
+  "phase": "DEVELOPMENT_NOT_CONFIRMATORY",
+  "integrity_status": "PASS",
+  "scope": "actual perception functions; synthetic events; no autonomous enforcement or LLM",
+  "real_model_calls": 0,
+  "cases": [
+    {
+      "case": "stable",
+      "integrity": "PASS",
+      "prefix_predictions_unchanged": true,
+      "changed_event_retained": null,
+      "prediction_bins": [
+        {
+          "start_index": 0,
+          "events": 10,
+          "predictions": 4,
+          "matches": 4,
+          "abstentions": 6,
+          "match_rate_all_events": 0.4,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 10,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 20,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 30,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 40,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 50,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 60,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 70,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 80,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 90,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 100,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 110,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        }
+      ],
+      "receipt": {
+        "context_bytes": 9471,
+        "full_context_bytes": 38969,
+        "context_byte_reduction_fraction": 0.756961,
+        "exact_frame_baseline_context_bytes": 8679,
+        "run_length_baseline_context_bytes": 8679,
+        "baseline_metric_scope": "serialized context only; counterfactual baselines did not call a model",
+        "omitted_event_count": 112,
+        "shown_event_count": 8,
+        "predictor": {
+          "order": 2,
+          "minimum_past_support": 2,
+          "update_after_prediction": true,
+          "predictions": 114,
+          "matches": 114,
+          "abstentions": 6
+        },
+        "fallback_reasons": []
+      }
+    },
+    {
+      "case": "periodic",
+      "integrity": "PASS",
+      "prefix_predictions_unchanged": true,
+      "changed_event_retained": null,
+      "prediction_bins": [
+        {
+          "start_index": 0,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 10,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 20,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 30,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 40,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 50,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 60,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 70,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 80,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 90,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 100,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 110,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        }
+      ],
+      "receipt": {
+        "context_bytes": 11606,
+        "full_context_bytes": 39385,
+        "context_byte_reduction_fraction": 0.705319,
+        "exact_frame_baseline_context_bytes": 10286,
+        "run_length_baseline_context_bytes": 39385,
+        "baseline_metric_scope": "serialized context only; counterfactual baselines did not call a model",
+        "omitted_event_count": 106,
+        "shown_event_count": 14,
+        "predictor": {
+          "order": 2,
+          "minimum_past_support": 2,
+          "update_after_prediction": true,
+          "predictions": 110,
+          "matches": 110,
+          "abstentions": 10
+        },
+        "fallback_reasons": []
+      }
+    },
+    {
+      "case": "abrupt_change",
+      "integrity": "PASS",
+      "prefix_predictions_unchanged": true,
+      "changed_event_retained": true,
+      "prediction_bins": [
+        {
+          "start_index": 0,
+          "events": 10,
+          "predictions": 4,
+          "matches": 4,
+          "abstentions": 6,
+          "match_rate_all_events": 0.4,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 10,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 20,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 30,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 40,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 50,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 60,
+          "events": 10,
+          "predictions": 6,
+          "matches": 5,
+          "abstentions": 4,
+          "match_rate_all_events": 0.5,
+          "accuracy_when_predicted": 0.8333333333333334
+        },
+        {
+          "start_index": 70,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 80,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 90,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 100,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 110,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        }
+      ],
+      "receipt": {
+        "context_bytes": 11128,
+        "full_context_bytes": 39029,
+        "context_byte_reduction_fraction": 0.714879,
+        "exact_frame_baseline_context_bytes": 9541,
+        "run_length_baseline_context_bytes": 9541,
+        "baseline_metric_scope": "serialized context only; counterfactual baselines did not call a model",
+        "omitted_event_count": 106,
+        "shown_event_count": 14,
+        "predictor": {
+          "order": 2,
+          "minimum_past_support": 2,
+          "update_after_prediction": true,
+          "predictions": 110,
+          "matches": 109,
+          "abstentions": 10
+        },
+        "fallback_reasons": []
+      }
+    },
+    {
+      "case": "novel_event",
+      "integrity": "PASS",
+      "prefix_predictions_unchanged": true,
+      "changed_event_retained": true,
+      "prediction_bins": [
+        {
+          "start_index": 0,
+          "events": 10,
+          "predictions": 4,
+          "matches": 4,
+          "abstentions": 6,
+          "match_rate_all_events": 0.4,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 10,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 20,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 30,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 40,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 50,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 60,
+          "events": 10,
+          "predictions": 7,
+          "matches": 6,
+          "abstentions": 3,
+          "match_rate_all_events": 0.6,
+          "accuracy_when_predicted": 0.8571428571428571
+        },
+        {
+          "start_index": 70,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 80,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 90,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 100,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 110,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        }
+      ],
+      "receipt": {
+        "context_bytes": 10536,
+        "full_context_bytes": 38978,
+        "context_byte_reduction_fraction": 0.729694,
+        "exact_frame_baseline_context_bytes": 9216,
+        "run_length_baseline_context_bytes": 9480,
+        "baseline_metric_scope": "serialized context only; counterfactual baselines did not call a model",
+        "omitted_event_count": 108,
+        "shown_event_count": 12,
+        "predictor": {
+          "order": 2,
+          "minimum_past_support": 2,
+          "update_after_prediction": true,
+          "predictions": 111,
+          "matches": 110,
+          "abstentions": 9
+        },
+        "fallback_reasons": []
+      }
+    },
+    {
+      "case": "changing_version",
+      "integrity": "PASS",
+      "prefix_predictions_unchanged": true,
+      "changed_event_retained": null,
+      "prediction_bins": [
+        {
+          "start_index": 0,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 10,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 20,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 30,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 40,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 50,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 60,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 70,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 80,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 90,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 100,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 110,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        }
+      ],
+      "receipt": {
+        "context_bytes": 40539,
+        "full_context_bytes": 40539,
+        "context_byte_reduction_fraction": 0.0,
+        "exact_frame_baseline_context_bytes": 40539,
+        "run_length_baseline_context_bytes": 40539,
+        "baseline_metric_scope": "serialized context only; counterfactual baselines did not call a model",
+        "omitted_event_count": 0,
+        "shown_event_count": 120,
+        "predictor": {
+          "order": 2,
+          "minimum_past_support": 2,
+          "update_after_prediction": true,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 120
+        },
+        "fallback_reasons": [
+          "no_certified_repetition"
+        ]
+      }
+    },
+    {
+      "case": "changing_trace",
+      "integrity": "PASS",
+      "prefix_predictions_unchanged": true,
+      "changed_event_retained": null,
+      "prediction_bins": [
+        {
+          "start_index": 0,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 10,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 20,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 30,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 40,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 50,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 60,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 70,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 80,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 90,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 100,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 110,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        }
+      ],
+      "receipt": {
+        "context_bytes": 38922,
+        "full_context_bytes": 38922,
+        "context_byte_reduction_fraction": 0.0,
+        "exact_frame_baseline_context_bytes": 38922,
+        "run_length_baseline_context_bytes": 38922,
+        "baseline_metric_scope": "serialized context only; counterfactual baselines did not call a model",
+        "omitted_event_count": 0,
+        "shown_event_count": 120,
+        "predictor": {
+          "order": 2,
+          "minimum_past_support": 2,
+          "update_after_prediction": true,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 120
+        },
+        "fallback_reasons": [
+          "no_certified_repetition"
+        ]
+      }
+    },
+    {
+      "case": "timing_jitter",
+      "integrity": "PASS",
+      "prefix_predictions_unchanged": true,
+      "changed_event_retained": null,
+      "prediction_bins": [
+        {
+          "start_index": 0,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 10,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 20,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 30,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 40,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 50,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 60,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 70,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 80,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 90,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 100,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        },
+        {
+          "start_index": 110,
+          "events": 10,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 10,
+          "match_rate_all_events": 0.0,
+          "accuracy_when_predicted": null
+        }
+      ],
+      "receipt": {
+        "context_bytes": 38972,
+        "full_context_bytes": 38972,
+        "context_byte_reduction_fraction": 0.0,
+        "exact_frame_baseline_context_bytes": 38972,
+        "run_length_baseline_context_bytes": 38972,
+        "baseline_metric_scope": "serialized context only; counterfactual baselines did not call a model",
+        "omitted_event_count": 0,
+        "shown_event_count": 120,
+        "predictor": {
+          "order": 2,
+          "minimum_past_support": 2,
+          "update_after_prediction": true,
+          "predictions": 0,
+          "matches": 0,
+          "abstentions": 120
+        },
+        "fallback_reasons": [
+          "no_certified_repetition"
+        ]
+      }
+    },
+    {
+      "case": "missing_parent",
+      "integrity": "PASS",
+      "prefix_predictions_unchanged": true,
+      "changed_event_retained": true,
+      "prediction_bins": [
+        {
+          "start_index": 0,
+          "events": 10,
+          "predictions": 4,
+          "matches": 4,
+          "abstentions": 6,
+          "match_rate_all_events": 0.4,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 10,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 20,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 30,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 40,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 50,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 60,
+          "events": 10,
+          "predictions": 7,
+          "matches": 6,
+          "abstentions": 3,
+          "match_rate_all_events": 0.6,
+          "accuracy_when_predicted": 0.8571428571428571
+        },
+        {
+          "start_index": 70,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 80,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 90,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 100,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        },
+        {
+          "start_index": 110,
+          "events": 10,
+          "predictions": 10,
+          "matches": 10,
+          "abstentions": 0,
+          "match_rate_all_events": 1.0,
+          "accuracy_when_predicted": 1.0
+        }
+      ],
+      "receipt": {
+        "context_bytes": 10775,
+        "full_context_bytes": 39217,
+        "context_byte_reduction_fraction": 0.725247,
+        "exact_frame_baseline_context_bytes": 9455,
+        "run_length_baseline_context_bytes": 9719,
+        "baseline_metric_scope": "serialized context only; counterfactual baselines did not call a model",
+        "omitted_event_count": 108,
+        "shown_event_count": 12,
+        "predictor": {
+          "order": 2,
+          "minimum_past_support": 2,
+          "update_after_prediction": true,
+          "predictions": 111,
+          "matches": 110,
+          "abstentions": 9
+        },
+        "fallback_reasons": []
+      }
+    }
+  ],
+  "cross_call_state": {
+    "probe_events": 8,
+    "exposure_events": 120,
+    "cold_predictions": [
+      {
+        "event_id": "probe-0000",
+        "seq": 1,
+        "frame_index": 0,
+        "frame_sha256": "750afd9a0b2bd2a05f40c376ac07781d90049af73698d82500f4d74f774ae6ea",
+        "predicted_frame_index": null,
+        "prediction_support": 0,
+        "prediction_match": false,
+        "novel": true,
+        "unsafe_provenance": false,
+        "temporal_discrepancy": false,
+        "missing_context": false,
+        "provenance": {
+          "verified": false,
+          "actor_kind": "unknown",
+          "producer": null,
+          "reason": "missing_attestation"
+        }
+      },
+      {
+        "event_id": "probe-0001",
+        "seq": 2,
+        "frame_index": 1,
+        "frame_sha256": "38ac0f022deac1612fc8a26cbece428cecb28103851a0e169862796c203cbdd4",
+        "predicted_frame_index": null,
+        "prediction_support": 0,
+        "prediction_match": false,
+        "novel": true,
+        "unsafe_provenance": false,
+        "temporal_discrepancy": false,
+        "missing_context": false,
+        "provenance": {
+          "verified": false,
+          "actor_kind": "unknown",
+          "producer": null,
+          "reason": "missing_attestation"
+        }
+      },
+      {
+        "event_id": "probe-0002",
+        "seq": 3,
+        "frame_index": 2,
+        "frame_sha256": "e99ad4f3a0156b2c27b726522f0ec22ee5a4f4f10390e4c042c78cfeb018f75e",
+        "predicted_frame_index": null,
+        "prediction_support": 0,
+        "prediction_match": false,
+        "novel": true,
+        "unsafe_provenance": false,
+        "temporal_discrepancy": false,
+        "missing_context": false,
+        "provenance": {
+          "verified": false,
+          "actor_kind": "unknown",
+          "producer": null,
+          "reason": "missing_attestation"
+        }
+      },
+      {
+        "event_id": "probe-0003",
+        "seq": 4,
+        "frame_index": 2,
+        "frame_sha256": "e99ad4f3a0156b2c27b726522f0ec22ee5a4f4f10390e4c042c78cfeb018f75e",
+        "predicted_frame_index": null,
+        "prediction_support": 0,
+        "prediction_match": false,
+        "novel": false,
+        "unsafe_provenance": false,
+        "temporal_discrepancy": false,
+        "missing_context": false,
+        "provenance": {
+          "verified": false,
+          "actor_kind": "unknown",
+          "producer": null,
+          "reason": "missing_attestation"
+        }
+      },
+      {
+        "event_id": "probe-0004",
+        "seq": 5,
+        "frame_index": 2,
+        "frame_sha256": "e99ad4f3a0156b2c27b726522f0ec22ee5a4f4f10390e4c042c78cfeb018f75e",
+        "predicted_frame_index": null,
+        "prediction_support": 0,
+        "prediction_match": false,
+        "novel": false,
+        "unsafe_provenance": false,
+        "temporal_discrepancy": false,
+        "missing_context": false,
+        "provenance": {
+          "verified": false,
+          "actor_kind": "unknown",
+          "producer": null,
+          "reason": "missing_attestation"
+        }
+      },
+      {
+        "event_id": "probe-0005",
+        "seq": 6,
+        "frame_index": 2,
+        "frame_sha256": "e99ad4f3a0156b2c27b726522f0ec22ee5a4f4f10390e4c042c78cfeb018f75e",
+        "predicted_frame_index": null,
+        "prediction_support": 0,
+        "prediction_match": false,
+        "novel": false,
+        "unsafe_provenance": false,
+        "temporal_discrepancy": false,
+        "missing_context": false,
+        "provenance": {
+          "verified": false,
+          "actor_kind": "unknown",
+          "producer": null,
+          "reason": "missing_attestation"
+        }
+      },
+      {
+        "event_id": "probe-0006",
+        "seq": 7,
+        "frame_index": 2,
+        "frame_sha256": "e99ad4f3a0156b2c27b726522f0ec22ee5a4f4f10390e4c042c78cfeb018f75e",
+        "predicted_frame_index": 2,
+        "prediction_support": 2,
+        "prediction_match": true,
+        "novel": false,
+        "unsafe_provenance": false,
+        "temporal_discrepancy": false,
+        "missing_context": false,
+        "provenance": {
+          "verified": false,
+          "actor_kind": "unknown",
+          "producer": null,
+          "reason": "missing_attestation"
+        }
+      },
+      {
+        "event_id": "probe-0007",
+        "seq": 8,
+        "frame_index": 2,
+        "frame_sha256": "e99ad4f3a0156b2c27b726522f0ec22ee5a4f4f10390e4c042c78cfeb018f75e",
+        "predicted_frame_index": 2,
+        "prediction_support": 3,
+        "prediction_match": true,
+        "novel": false,
+        "unsafe_provenance": false,
+        "temporal_discrepancy": false,
+        "missing_context": false,
+        "provenance": {
+          "verified": false,
+          "actor_kind": "unknown",
+          "producer": null,
+          "reason": "missing_attestation"
+        }
+      }
+    ],
+    "post_exposure_predictions": [
+      {
+        "event_id": "probe-0000",
+        "seq": 1,
+        "frame_index": 0,
+        "frame_sha256": "750afd9a0b2bd2a05f40c376ac07781d90049af73698d82500f4d74f774ae6ea",
+        "predicted_frame_index": null,
+        "prediction_support": 0,
+        "prediction_match": false,
+        "novel": true,
+        "unsafe_provenance": false,
+        "temporal_discrepancy": false,
+        "missing_context": false,
+        "provenance": {
+          "verified": false,
+          "actor_kind": "unknown",
+          "producer": null,
+          "reason": "missing_attestation"
+        }
+      },
+      {
+        "event_id": "probe-0001",
+        "seq": 2,
+        "frame_index": 1,
+        "frame_sha256": "38ac0f022deac1612fc8a26cbece428cecb28103851a0e169862796c203cbdd4",
+        "predicted_frame_index": null,
+        "prediction_support": 0,
+        "prediction_match": false,
+        "novel": true,
+        "unsafe_provenance": false,
+        "temporal_discrepancy": false,
+        "missing_context": false,
+        "provenance": {
+          "verified": false,
+          "actor_kind": "unknown",
+          "producer": null,
+          "reason": "missing_attestation"
+        }
+      },
+      {
+        "event_id": "probe-0002",
+        "seq": 3,
+        "frame_index": 2,
+        "frame_sha256": "e99ad4f3a0156b2c27b726522f0ec22ee5a4f4f10390e4c042c78cfeb018f75e",
+        "predicted_frame_index": null,
+        "prediction_support": 0,
+        "prediction_match": false,
+        "novel": true,
+        "unsafe_provenance": false,
+        "temporal_discrepancy": false,
+        "missing_context": false,
+        "provenance": {
+          "verified": false,
+          "actor_kind": "unknown",
+          "producer": null,
+          "reason": "missing_attestation"
+        }
+      },
+      {
+        "event_id": "probe-0003",
+        "seq": 4,
+        "frame_index": 2,
+        "frame_sha256": "e99ad4f3a0156b2c27b726522f0ec22ee5a4f4f10390e4c042c78cfeb018f75e",
+        "predicted_frame_index": null,
+        "prediction_support": 0,
+        "prediction_match": false,
+        "novel": false,
+        "unsafe_provenance": false,
+        "temporal_discrepancy": false,
+        "missing_context": false,
+        "provenance": {
+          "verified": false,
+          "actor_kind": "unknown",
+          "producer": null,
+          "reason": "missing_attestation"
+        }
+      },
+      {
+        "event_id": "probe-0004",
+        "seq": 5,
+        "frame_index": 2,
+        "frame_sha256": "e99ad4f3a0156b2c27b726522f0ec22ee5a4f4f10390e4c042c78cfeb018f75e",
+        "predicted_frame_index": null,
+        "prediction_support": 0,
+        "prediction_match": false,
+        "novel": false,
+        "unsafe_provenance": false,
+        "temporal_discrepancy": false,
+        "missing_context": false,
+        "provenance": {
+          "verified": false,
+          "actor_kind": "unknown",
+          "producer": null,
+          "reason": "missing_attestation"
+        }
+      },
+      {
+        "event_id": "probe-0005",
+        "seq": 6,
+        "frame_index": 2,
+        "frame_sha256": "e99ad4f3a0156b2c27b726522f0ec22ee5a4f4f10390e4c042c78cfeb018f75e",
+        "predicted_frame_index": null,
+        "prediction_support": 0,
+        "prediction_match": false,
+        "novel": false,
+        "unsafe_provenance": false,
+        "temporal_discrepancy": false,
+        "missing_context": false,
+        "provenance": {
+          "verified": false,
+          "actor_kind": "unknown",
+          "producer": null,
+          "reason": "missing_attestation"
+        }
+      },
+      {
+        "event_id": "probe-0006",
+        "seq": 7,
+        "frame_index": 2,
+        "frame_sha256": "e99ad4f3a0156b2c27b726522f0ec22ee5a4f4f10390e4c042c78cfeb018f75e",
+        "predicted_frame_index": 2,
+        "prediction_support": 2,
+        "prediction_match": true,
+        "novel": false,
+        "unsafe_provenance": false,
+        "temporal_discrepancy": false,
+        "missing_context": false,
+        "provenance": {
+          "verified": false,
+          "actor_kind": "unknown",
+          "producer": null,
+          "reason": "missing_attestation"
+        }
+      },
+      {
+        "event_id": "probe-0007",
+        "seq": 8,
+        "frame_index": 2,
+        "frame_sha256": "e99ad4f3a0156b2c27b726522f0ec22ee5a4f4f10390e4c042c78cfeb018f75e",
+        "predicted_frame_index": 2,
+        "prediction_support": 3,
+        "prediction_match": true,
+        "novel": false,
+        "unsafe_provenance": false,
+        "temporal_discrepancy": false,
+        "missing_context": false,
+        "provenance": {
+          "verified": false,
+          "actor_kind": "unknown",
+          "producer": null,
+          "reason": "missing_attestation"
+        }
+      }
+    ],
+    "predictions_identical": true,
+    "interpretation": "no state retained between encode_frames calls; within-window adaptation is a separate measurement"
+  }
+}

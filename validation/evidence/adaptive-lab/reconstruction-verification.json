@@ -1,0 +1,12 @@
+{
+  "manifest_files_verified": 7,
+  "outside_manifest_scope": [
+    "perception-matrix"
+  ],
+  "perception_probes_recomputed": 24,
+  "recorded_experiment_status": "PASS",
+  "runtime_calls_verified": 14424,
+  "scope": "Reconstruction of split Git artifacts and independent recomputation from complete recorded runtime; no new model evaluation",
+  "seeds_verified": 600,
+  "status": "PASS"
+}

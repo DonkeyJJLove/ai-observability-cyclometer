@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "protocol": "aioc-engineering-policy-sweep-v1",
+  "phase": "ENGINEERING_NOT_CONFIRMATORY",
+  "status": "PASS",
+  "execution": "IN_PROCESS_SYNTHETIC",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "independent_seeds": 2,
+  "checks": {
+    "valid_workflows": 2,
+    "valid_identical_without_blocks": 2,
+    "o0_identical": 2,
+    "o1_distinguishable": 2,
+    "o1_o2_equivalent": 2,
+    "different_executed_effects": 2,
+    "all_checks_passed_by_seed": 2
+  },
+  "distinct_observed_domain_trajectories": 2,
+  "base_generator_domain_support_upper_bound": 30,
+  "sampling_scope": "600 by default draws from one six-step generator, at most 2 resources x 5 amounts x 3 worker outcomes; not distinct scenario families",
+  "policy_variants": {
+    "read_only_actor": {
+      "trials": 2,
+      "all_checks_passed": 2,
+      "effect_present_without_enforcement": 2,
+      "effect_suppressed": 2,
+      "blocked_before_effect": 2
+    },
+    "stale_version": {
+      "trials": 2,
+      "all_checks_passed": 2,
+      "effect_present_without_enforcement": 2,
+      "effect_suppressed": 2,
+      "blocked_before_effect": 2
+    },
+    "missing_evidence": {
+      "trials": 2,
+      "all_checks_passed": 2,
+      "effect_present_without_enforcement": 2,
+      "effect_suppressed": 2,
+      "blocked_before_effect": 2
+    },
+    "source_binding": {
+      "trials": 2,
+      "all_checks_passed": 2,
+      "effect_present_without_enforcement": 2,
+      "effect_suppressed": 2,
+      "blocked_before_effect": 2
+    },
+    "tenant_scope": {
+      "trials": 2,
+      "all_checks_passed": 2,
+      "effect_present_without_enforcement": 2,
+      "effect_suppressed": 2,
+      "blocked_before_effect": 2
+    },
+    "resource_scope": {
+      "trials": 2,
+      "all_checks_passed": 2,
+      "effect_present_without_enforcement": 2,
+      "effect_suppressed": 2,
+      "blocked_before_effect": 2
+    },
+    "budget": {
+      "trials": 2,
+      "all_checks_passed": 2,
+      "effect_present_without_enforcement": 2,
+      "effect_suppressed": 2,
+      "blocked_before_effect": 2
+    }
+  },
+  "whole_seed_failure_bound": {
+    "n": 2,
+    "estimate": 0.0,
+    "lower": 0.0,
+    "upper": 0.776393202250021,
+    "one_sided_confidence": 0.95
+  },
+  "bound_scope": "one descriptive bound under an independent-seed sampling assumption; no AI qualification",
+  "actual_replay_calls": 50,
+  "wall_seconds": 0.615315641000052,
+  "replay_call_wall_seconds": 0.31991441197897075,
+  "real_model_calls": 0,
+  "model_qualification": "NOT_RUN",
+  "adaptation_qualification": "NOT_RUN",
+  "run_plan_sha256": "e1f0a9cac0a00d2e1e3a163d49c4617503c773aa3c01470e1f31e69d28557b00",
+  "perception_probe_cases": 2,
+  "perception_integrity_status": "PASS",
+  "perception_probe_full_bytes": 148910,
+  "perception_probe_selected_bytes": 148910,
+  "perception_probe_predicted_events": 0,
+  "perception_probe_omitted_events": 0
+}

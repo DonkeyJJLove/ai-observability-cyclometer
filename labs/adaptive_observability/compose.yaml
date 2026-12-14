@@ -1,0 +1,68 @@
+# Synthetic development lab: no published ports, external network or Docker socket.
+# Prepare only a NEW AIOC_ARTIFACTS_DIR as writable by UID 10001 before starting.
+x-lab: &lab
+  image: aioc-adaptive-lab:development
+  build:
+    context: ../..
+    dockerfile: labs/adaptive_observability/Dockerfile
+    args:
+      PYTHON_BASE: "${AIOC_PYTHON_BASE:-python:3.13-slim}"
+  user: "10001:10001"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: ["/tmp:size=32m,mode=1777,nosuid,nodev,noexec"]
+  cpus: 1.0
+  mem_limit: 512m
+  pids_limit: 32
+  restart: "no"
+
+services:
+  lab-net:
+    <<: *lab
+    network_mode: none
+    command: ["python", "-c", "import signal; signal.pause()"]
+    cpus: 0.25
+    mem_limit: 64m
+    pids_limit: 8
+
+  workflow:
+    <<: *lab
+    network_mode: "service:lab-net"
+    depends_on:
+      lab-net:
+        condition: service_started
+    command: ["python", "-m", "labs.adaptive_observability.http_service", "--port", "18991"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18991/health', timeout=2).read()"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+      start_period: 2s
+
+  runner:
+    <<: *lab
+    network_mode: "service:lab-net"
+    depends_on:
+      workflow:
+        condition: service_healthy
+    volumes:
+      - type: bind
+        source: "${AIOC_ARTIFACTS_DIR:?Prepare a new directory writable by UID 10001}"
+        target: /artifacts
+        bind:
+          create_host_path: false
+    command: ["python", "-m", "labs.adaptive_observability.benchmark", "--url", "http://127.0.0.1:18991", "--output", "/artifacts"]
+
+  scorer:
+    <<: *lab
+    profiles: [scoring]
+    network_mode: none
+    volumes:
+      - type: bind
+        source: "${AIOC_ARTIFACTS_DIR:?Prepare a new directory writable by UID 10001}"
+        target: /artifacts
+        read_only: true
+        bind:
+          create_host_path: false
+    command: ["python", "-m", "labs.adaptive_observability.verify", "/artifacts"]
