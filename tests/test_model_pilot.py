@@ -76,7 +76,11 @@ class PilotContract(unittest.TestCase):
         self.assertIsNone(timed_out["decision"])
         self.assertEqual(timed_out["receipt"]["status"], "timeout")
         self.assertLess(timed_out["receipt"]["wall_ns"], 500_000_000)
-        self.assertEqual(len(requests), 1)
+        # The absolute deadline includes connecting and dispatching. A loaded
+        # Windows runner may exhaust this 15 ms budget before the handler sees
+        # the request. Both zero and one delivered request are valid; retries
+        # remain forbidden. The successful-response test separately requires one.
+        self.assertLessEqual(len(requests), 1)
 
     def test_no_server_tools_or_retries(self):
         envelope = self.envelope()
