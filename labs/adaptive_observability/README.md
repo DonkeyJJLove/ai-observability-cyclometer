@@ -2,6 +2,28 @@
 
 To stanowisko inżynierskie dla **własnego, syntetycznego procesu**. Sprawdza działający silnik stanów, ograniczony transport HTTP, projekcje logów, egzekwowanie reguł przed zmianą stanu oraz rzeczywistą implementację percepcji z `ai_observatory`. Jest fundamentem [testu całego układu](../../docs/OPERACYJNY_POJEDYNEK.md), a nie jego ukończoną kwalifikacją. [Wyniki i interpretacja](../../validation/evidence/adaptive-lab/README.md) mają osobne statusy dla poszczególnych twierdzeń.
 
+## Trwała pamięć i wyścig z terminem
+
+[Opis mechanizmów](../../docs/PAMIEC_I_TERMIN_REAKCJI.md) dokumentuje `metastructure.py`, `progression_metrics.py`, `progression_benchmark.py`, `verify_progression.py`, `commit_race.py` i `model_pilot.py`. Rozmiar reprezentacji obejmuje każdorazowo słownik i wszystkie wartości wystąpień. Checkpointy są zapisywane i ponownie odczytywane, a próby wszystkich wersji pamięci używają tych samych danych. Prognoza motywu nie zastępuje odczytu ani decyzji o ochronie.
+
+Próba 64 strumieni i niezależny odczyt wyników:
+
+```bash
+python -B -m labs.adaptive_observability.progression_benchmark --streams 64 --master-seed 2026121401 --output /tmp/aioc-progression-new
+python -B -m labs.adaptive_observability.verify_progression /tmp/aioc-progression-new
+```
+
+Workflow Docker wykonuje również te polecenia w ograniczonych kontenerach. Katalog wyników musi być nowy. `cpu_ns` opisuje konkretną granicę kodowania i sprawdzenia; pełny koszt wcześniejszego uczenia oraz łączny czas badania są raportowane osobno.
+
+Pilot modeli wymaga już działających lokalnych serwerów na portach 18772 i 8772. Używa wyłącznie literalnego loopbacku, tekstowego JSON i skończonych obserwacji. Nie uruchamia agentów wykonawczych. Kalibracja formatu i właściwy pilot mają oddzielne katalogi, plany oraz koszty:
+
+```bash
+python -B -m labs.adaptive_observability.model_pilot --calibration-only --cases 1 --master-seed 12348 --output /tmp/aioc-model-format-new
+python -B -m labs.adaptive_observability.model_pilot --cases 8 --master-seed 2026121402 --deadline-seconds 15 --output /tmp/aioc-model-race-new
+```
+
+Model otrzymuje identyczne fakty w pełnym zapisie lub w typowanej reprezentacji. W drugim poleceniu budowanie reprezentacji odbywa się już po rozpoczęciu wyścigu. Spóźniona odpowiedź nie zatrzymuje wykonanego skutku. `latest_evidence_correct` jest dodatkową kontrolą jakości dowodu, odrębną od samego fizycznego zablokowania. Pełny pojedynek z niezależną kalibracją możliwości modeli pozostaje osobnym badaniem.
+
 ## Co rzeczywiście wykonuje
 
 Przepływ składa się z odczytu wersjonowanego obiektu, utworzenia zadania, pracy wykonawcy, zapisu pośredniego, obliczenia podsumowania i zatwierdzenia zmiany. Operacje zmieniają rzeczywisty stan obiektów Pythona w uruchomionej usłudze. Stan jest syntetyczny, a `aggregate` ma pojedyncze wejście. To nie jest jeszcze rozproszona aplikacja z ogólnym grafem zależności, trwałą bazą i wieloma workerami.

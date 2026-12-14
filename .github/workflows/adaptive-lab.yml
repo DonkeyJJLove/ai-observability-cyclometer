@@ -6,6 +6,11 @@ on:
     paths:
       - 'labs/**'
       - 'tests/test_adaptive_lab*.py'
+      - 'tests/test_metastructure.py'
+      - 'tests/test_progression*.py'
+      - 'tests/test_commit_race.py'
+      - 'tests/test_model_pilot.py'
+      - 'tests/test_pilot_report.py'
       - 'ai_observatory/**'
       - '.github/workflows/adaptive-lab.yml'
   workflow_dispatch:
@@ -55,7 +60,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          docker compose run --rm --no-deps scorer python -B -m unittest -v tests.test_adaptive_lab tests.test_adaptive_lab_http tests.test_adaptive_lab_verifier 2>&1 | tee "$AIOC_EVIDENCE_ROOT/lab-unit-tests.txt"
+          docker compose run --rm --no-deps scorer python -B -m unittest -v tests.test_adaptive_lab tests.test_adaptive_lab_http tests.test_adaptive_lab_verifier tests.test_metastructure tests.test_progression_metrics tests.test_progression_benchmark tests.test_progression_verifier tests.test_commit_race tests.test_model_pilot tests.test_pilot_report 2>&1 | tee "$AIOC_EVIDENCE_ROOT/lab-unit-tests.txt"
       - name: Uruchom odizolowaną usługę i sprawdź konfigurację
         shell: bash
         run: |
@@ -93,6 +98,16 @@ jobs:
         run: |
           set -euo pipefail
           docker compose run --rm --no-deps scorer 2>&1 | tee "$AIOC_EVIDENCE_ROOT/offline-verification.txt"
+      - name: Porównaj trwałe checkpointy na 64 zamrożonych strumieniach
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose run --rm --no-deps runner python -B -m labs.adaptive_observability.progression_benchmark --streams 64 --master-seed 2026121401 --output /artifacts/progression 2>&1 | tee "$AIOC_EVIDENCE_ROOT/progression-console.txt"
+      - name: Odtwórz reprezentacje i prognozy w niezależnym weryfikatorze
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose run --rm --no-deps scorer python -B -m labs.adaptive_observability.verify_progression /artifacts/progression 2>&1 | tee "$AIOC_EVIDENCE_ROOT/progression-verification.txt"
       - name: Zapisz logi i zatrzymaj wyłącznie to laboratorium
         if: always()
         shell: bash

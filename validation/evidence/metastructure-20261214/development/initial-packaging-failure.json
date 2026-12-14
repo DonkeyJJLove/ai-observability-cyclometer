@@ -1,0 +1,10 @@
+{
+  "phase": "DEVELOPMENT_PACKAGING",
+  "status": "FAILED_BEFORE_MODEL_REQUEST",
+  "model_requests": 0,
+  "archive_sha256": "d6592a7817cbb6f6073032b6c019075ca00c9898985f7f1a0301e884c9217ae9",
+  "error": "ModuleNotFoundError: labs.adaptive_observability.engine",
+  "cause": "required module omitted from the first transfer archive",
+  "correction": "include engine.py and check extracted archive imports in isolated Python before the second upload",
+  "next_archive_sha256": "1cc1267400cea3e4500cf939f386823b2f6298c57285e31558015c7b3fecc82d"
+}

@@ -26,6 +26,8 @@ Historyczne 17/17 bramek i 21,23% redukcji tokenów dotyczą zamrożenia wersji 
 
 [Laboratorium inżynierskie](labs/adaptive_observability/README.md) obejmuje kontrolowany proces, rzeczywisty transport HTTP, kontenery, niezależną ocenę skutków oraz próby obecnej percepcji. **Nie jest jeszcze wykonaniem pełnego pojedynku modeli ani dowodem trwałej adaptacji.** Reguły blokowania w tym laboratorium należą do stanowiska testowego; nie włączają automatycznej prewencji do aplikacji 0.1.2. [Raport](validation/evidence/adaptive-lab/README.md) rozdziela wyniki wykonane od zaprojektowanych.
 
+[Kolejny etap implementacji](docs/PAMIEC_I_TERMIN_REAKCJI.md) dodaje trwałą pamięć motywów, samowystarczalne kodowanie struktur i wartości, checkpointy 0/8/32/128 oraz rzeczywisty wyścig reakcji z terminem wykonania syntetycznej operacji. Niezależny weryfikator odtwarza dane i prognozy z zapisanych śladów. Kod rozdziela poprawę prognozowania od oszczędności kosztu i od terminowej ochrony; samo istnienie pamięci nie spełnia bramki przewagi operacyjnej.
+
 ## Praktyczne zastosowania
 
 **Nadzór nad własnymi agentami AI.** Zarejestruj producenta logów związanego z konkretnym komponentem agenta. Podpisane zdarzenia jego rzeczywistych wywołań łączą się z obserwacjami lokalnego proxy. Operator otrzymuje potwierdzone pochodzenie zarejestrowanego producenta, listę śladów i powiązane wyniki. Sam napis „AI” w logu nigdy nie wystarcza do potwierdzenia pochodzenia.

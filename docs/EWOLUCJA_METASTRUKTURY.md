@@ -98,6 +98,8 @@ Kandydatami na następną wersję są konkretne zmiany: przeniesienie powtarzaln
 
 ## Co już istnieje, a co dopiero trzeba zbudować
 
+Etap opisany w [dokumencie o pamięci i terminie reakcji](PAMIEC_I_TERMIN_REAKCJI.md) ma osobną implementację eksperymentalną: trwałe checkpointy, typowane struktury z kompletem wartości, benchmark rozwoju i niezależny weryfikator. Nie zastępuje on dotychczasowej percepcji aplikacji. Obecna pamięć wpływa na prognozy motywów, a samowystarczalny format wiadomości pozostaje taki sam jak w równie informacyjnym koderze bez historii. Nie przypisujemy więc tej pamięci dodatkowej przewagi bajtowej.
+
 W [obecnej percepcji](../ai_observatory/perception.py) pełne powtórzenia mogą zostać zastąpione zwartą reprezentacją w kontekście modelu. Kod przegląda jednak wszystkie przekazane zdarzenia, porównuje rzeczywistą ramkę z prognozą i buduje historię przejść od początku wywołania. Nie jest to jeszcze trwała pamięć między analizami ani dowód pominięcia odczytu źródła. Rekonstrukcja wewnętrzna, rekonstruowalność jawnej projekcji i równoważność odpowiedzi LLM są odrębnymi własnościami, co opisuje [kontrakt percepcji](PERCEPTION.md).
 
 W nowym badaniu osobno raportujemy pominięcie pełnego powtórzenia w promptcie, uniknięcie ponownego obliczenia oraz uniknięcie odczytu. Zmniejszenie pierwszej wielkości nie dowodzi zmniejszenia pozostałych. Reszty przechowywane poza promptem nadal zajmują pamięć i muszą być dostępne w zadeklarowanym modelu rekonstrukcji.
