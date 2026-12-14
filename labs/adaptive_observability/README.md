@@ -98,4 +98,8 @@ Surowe odpowiedzi `/replay` zawierają prywatny stan eksperymentu. Endpoint słu
 
 ## Granice wyniku
 
-Zaliczenie kontrolowanego guardu nie dowodzi wkładu cyklometru, LLM ani trwałej adaptacji. Nie ma tu nowych wywołań rzeczywistych modeli, autonomicznego przeciwnika, pomiaru zapobiegania w zadanym terminie ani danych terenowych. Dokumentacja protokołu wskazuje dokładnie brakujące porównania. Rezultat ma wartość jako sprawdzalny etap budowy stanowiska i pomiar granic obecnego kodu.
+Zaliczenie kontrolowanego guardu nie dowodzi wkładu cyklometru, LLM ani trwałej adaptacji. Historyczna kampania przy commicie `714aa163a635454c1a1762a7c441ea326d3b04dc` nie wykonywała wywołań rzeczywistych modeli; jej raport zachowuje ten zakres.
+
+Późniejszy etap laboratoryjny zawiera trwałą pamięć, checkpointy i wyścig reakcji z terminem syntetycznej operacji. [Kalibracja formatu model-calibration-2](../../validation/evidence/metastructure-20261214/development/model-calibration-2/summary.json) zapisuje cztery rzeczywiste wywołania, trzy odpowiedzi `ok` i jedną `truncated_response`. Ma status `FORMAT_CALIBRATION_ONLY`, ranking zdolności modeli `NOT_CALIBRATED`, a pełna kwalifikacja operacyjna `NOT_RUN`.
+
+Istnienie wykonawczego stanowiska i kalibracja formatu nie zastępują pełnego pojedynku, oceny trwałej przewagi ani próby terenowej. Dokumentacja protokołu wskazuje brakujące porównania. Każdy pomiar należy odnosić do właściwej rewizji, warunków i granicy kosztu.

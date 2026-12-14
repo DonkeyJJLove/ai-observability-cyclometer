@@ -4,35 +4,62 @@
 
 Autor: **Sebastian Wieremiejczyk / DonkeyJJLove**. Python 3.11+, Windows i Linux, bez zewnętrznych zależności wykonawczych. Bielik działa przez lokalny interfejs zgodny z `/v1/chat/completions`. System obejmuje CLI, uwierzytelnione API, panel operatora, odczyt dopisywanych plików i lokalny load balancer z markerami.
 
-## Cel obserwacji
+## Cel i pytania operacyjne
 
-Słabszy obliczeniowo analityk może dostać lepsze warunki obserwacji: identyfikatory rzeczywistych przejść, poświadczone pochodzenie zdarzeń, kontekst komponentów oraz możliwość odczytania brakującego fragmentu śladu. Jeżeli dwa wykonania pozostawiają identyczny zwykły log, nawet idealny analityk tego logu nie rozstrzygnie ich różnicy z pewnością. Dodatkowy kanał obserwacji może tę różnicę ujawnić.
+Projekt tworzy lokalnemu analitykowi AI lepsze warunki rozpoznawania procesów: wiąże obserwacje z ich producentami, komponentami i śladami, zachowuje podstawę ustaleń oraz udostępnia kontrolowane odczyty uzupełniające. Operator może dzięki temu sprawdzić:
 
-Projekt realizuje ten mechanizm w działającej aplikacji. Jego przewaga jest **warunkowa i informacyjna**. Porównanie ze zwykłym logiem o zdefiniowanych polach, porównanie z kompletnym konwencjonalnym tracingiem oraz koszt pełnego i skróconego kontekstu są osobnymi ocenami. Pełny tracing z równoważnymi dowodami może dostarczyć tych samych odpowiedzi.
+- **Jakie jest pochodzenie zdarzenia?** Czy istnieje poświadczenie skonfigurowanego producenta AI, czy dostępna jest jedynie wskazówka behawioralna?
+- **Jakie działania należą do tej samej sprawy?** Które ślady, sesje, komponenty i deklarowane zależności są powiązane, a gdzie brakuje dowodu lub występuje niespójność?
+- **Czego jeszcze trzeba się dowiedzieć?** Jaki dodatkowy odczyt z dozwolonego katalogu może pomóc rozstrzygnąć sprawę?
+- **Na czym opiera się odpowiedź i ile kosztowała?** Które zdarzenia zacytowano, które szczegóły pozostawiono poza kontekstem modelu i jakie rzeczywiste wywołania wykonano?
+
+Słabszy obliczeniowo analityk może wykorzystać identyfikatory rzeczywistych przejść, poświadczone pochodzenie i kontekst relacji. Jeżeli dwa wykonania pozostawiają identyczny zwykły log, dodatkowy kanał obserwacji może ujawnić ich rozstrzygającą różnicę. Ocenę wartości nowych danych, ocenę reprezentacji tych samych danych i ocenę kosztu całego układu przeprowadza się oddzielnie. Pełny tracing z równoważnymi dowodami może dostarczyć tych samych odpowiedzi.
+
+## Wspólna metoda i rola repozytoriów
+
+**Kanoniczne źródło metody: [Predykcyjna obserwowalność — metoda, warsztat i kwalifikacja](https://github.com/DonkeyJJLove/writeups/tree/master/badania/predictive-observability).** Wspólny pakiet we `writeups` opisuje analizę procesów, dobór rozstrzygających obserwacji, budowę metastruktury i sprawdzanie jej przewagi. Zawiera rozwinięcie metody (`METODOLOGIA.md`), warsztat jej zastosowania (`WARSZTAT.md`) oraz zasady oceny (`KWALIFIKACJA.md`). Ten README prowadzi przez produkt, jego uruchomienie i dowody dla konkretnych wersji.
+
+**AI Observability Cyclometer** jest aplikacją do instrumentacji i analizy własnych procesów z AI: łączy lokalny load balancer, pochodzenie zdarzeń, analizę relacji, dobór obserwacji przez model oraz pokwitowania spraw. To miejsce integracji mechanizmów i oceny ich działania w całym układzie.
+
+**[DO-T Log Observatory](https://github.com/DonkeyJJLove/do-t-log-observatory)** bada granice redukcji obserwacji w zastanych logach HDFS i OpenSSH. **[DO-T Semantic Cyclometer](https://github.com/DonkeyJJLove/do-t-semantic-cyclometer)** bada obserwowalność stanów ukrytych w pomiarach fizycznych: relacje między pomiarami, rozróżnianie błędu czujnika i przecieku, warunkowe drugie okno obserwacji oraz transfer między stanowiskami. Wspólne są kontrakty obserwacji, metastruktury i kwalifikacji; każdy projekt zachowuje własną domenę, implementację, dane, protokoły i wyniki. Wynik jednego projektu nie stanowi automatycznie kwalifikacji pozostałych.
+
+**[0n](https://github.com/DonkeyJJLove/0n)** służy do modelowania metaprzestrzeni, relacji i wariantów reprezentacji. Wspólna metoda pozwala przechodzić od takiego modelu do pytań, par nierozróżnialnych i planu pomiarów. Relacja modelowa wymaga odrębnego potwierdzenia w obserwowanym środowisku.
+
+## Mapa metawarstw i obecny zakres produktu
+
+Oznaczenia M0–M6 odnoszą się do wspólnej metody. Poniższa mapa pokazuje mechanizmy aplikacji 0.1.2 i granice ich interpretacji. Osobne mechanizmy laboratoryjne opisano w sekcji badań.
+
+| Warstwa | Mechanizm w produkcie | Granica rozstrzygnięcia |
+| --- | --- | --- |
+| **M0 — instrumentacja** | Lokalny load balancer nadaje markery i zapisuje obserwacje trasy; instrumentowany producent dostarcza własne zdarzenia. | Marker trasy poświadcza obserwację proxy; sam nie potwierdza udziału AI ani prawa do działania. |
+| **M1 — pochodzenie i integralność** | Weryfikacja producentów oraz uwierzytelnione pokwitowania wiążą zdarzenia i zapisane materiały. | Zaufanie zależy od instrumentacji i kluczy; poprawny podpis nie gwarantuje prawdziwości dowolnej interpretacji. |
+| **M2 — relacje** | Ślady, sesje, `parent_id` i komponenty pozwalają zestawiać powiązania oraz wskazywać braki i niespójności. | Deklarowane powiązanie wymaga podstawy w obserwacjach; sam timestamp nie odtwarza zależności semantycznej lub przyczynowej. |
+| **M3 — ramy semantyczne** | Zdarzenia otrzymują reprezentację obejmującą ich właściwości, pochodzenie i kontekst relacyjny. | Dokładne powtórzenia ram nie są jeszcze ogólnym mechanizmem współdzielenia schematu przy dowolnie zmiennych wystąpieniach. |
+| **M4 — predykcja zbędności** | Prognoza powtórzenia i kontrola nowości pozwalają ograniczać szczegóły kontekstu LLM. | Wszystkie pozyskane rekordy nadal przechodzą kontrolę; oszczędność kontekstu nie oznacza oszczędności odczytów źródłowych. |
+| **M5 — dobór obserwacji** | Bielik może wskazać dodatkowy odczyt z ograniczonego katalogu, przy zadanym budżecie i liczbie rund. | Jest to kontrolowane uzupełnianie sprawy; pełna adaptacyjna polityka obserwowania środowiska wymaga osobnej kwalifikacji. |
+| **M6 — obserwacja obserwatora** | Sprawa zachowuje cytowania, odczyty, certyfikat kontekstu i ślady kosztu wywołań modelu. | Materiał audytowy pozwala oceniać metodę; sam nie dowodzi automatycznego doskonalenia metastruktury. |
+
+Laboratorium zawiera prototyp trwałej pamięci motywów i kodowania wspólnej struktury z wartościami wystąpień. Ich wpływ na koszt i wynik operacyjny wymaga odrębnej kwalifikacji; obecność tych mechanizmów nie oznacza wykazanej przewagi w pełnym pojedynku modeli.
+
+## Stan kodu, badań i wydania
+
+**Kod w `main`: wersja 0.1.2.** [PR #1](https://github.com/DonkeyJJLove/ai-observability-cyclometer/pull/1) został scalony do `main`. [Weryfikacja po scaleniu](validation/evidence/maintenance-0.1.2/README.md) dokumentuje 4/4 warianty końcowego CI i sprawdzoną instalację na MOON. [Stan po publikacji](validation/evidence/POST_PUBLICATION_STATUS.md) zachowuje historię wykrycia i naprawienia problemu na Windows.
+
+**Historyczna kwalifikacja: wersja 0.1.1.** Wyniki 17/17 bramek i 21,23% redukcji tokenów dotyczą zamrożenia przy commicie `b16acd67ff8fd13b455e5afb45b28d9acf9f9946`; nowa kwalifikacja modelowa ma status **NOT_RUN**. [Opis mechanizmów z diagramami](validation/evidence/Mechanizmy_obserwacji_i_powstawanie_przewagi.md) przedstawia mechanizmy i zakres interpretacji wyników.
+
+**Laboratorium badawcze jest zintegrowane w `main`: [PR #2](https://github.com/DonkeyJJLove/ai-observability-cyclometer/pull/2) został scalony 14 grudnia 2026 r.** Obejmuje kontrolowane procesy, protokół pojedynku operacyjnego, trwałą pamięć motywów i rozwój metastruktury. Materiały zachowują własne rewizje, wyniki i ograniczenia. Pełna kwalifikacja operacyjna pozostaje **NOT_RUN**, a ranking zdolności modeli **NOT_CALIBRATED**. Scalenie laboratorium nie włącza automatycznych blokad do aplikacji 0.1.2.
+
+[Metaprompt wykonawczy](docs/METAPROMPT_BADAN_ADAPTACYJNYCH.md), [protokół pojedynku](docs/OPERACYJNY_POJEDYNEK.md) i [ewolucja metastruktury](docs/EWOLUCJA_METASTRUKTURY.md) określają zadania oraz domenowe warunki oceny. [Instrukcja laboratorium](labs/adaptive_observability/README.md) prowadzi przez odtworzenie, [raport historycznej kampanii](validation/evidence/adaptive-lab/README.md) zachowuje jej zakres, a [pamięć i termin reakcji](docs/PAMIEC_I_TERMIN_REAKCJI.md) opisują checkpointy, kodowanie struktur oraz wyścig ze skutkiem.
+
+Historyczna kampania HTTP nie wykonywała wywołań LLM. Późniejsza [kalibracja formatu](validation/evidence/metastructure-20261214/development/model-calibration-2/summary.json) zawiera cztery rzeczywiste wywołania, trzy odpowiedzi `ok` i jedną uciętą. To kalibracja formatu, a nie pełny pojedynek modeli.
 
 **Warunek wydania:** publikację dopuszcza dopiero komplet bramek z [PRODUCT_RELEASE_GATES.json](PRODUCT_RELEASE_GATES.json). Samo uruchomienie aplikacji, liczba testów ani dowód na skończonym modelu nie stanowią spełnienia wszystkich warunków wydania. Wyniki należy czytać wraz z zamrożonym protokołem, zakresem danych i rejestrem niepowodzeń. [Opis dowodu](docs/STRUCTURAL_ADVANTAGE.md) wyjaśnia dokładnie, co można rozstrzygnąć.
 
-Materiały dopuszczonego wydania znajdują się w [validation/evidence](validation/evidence/): wynik natywny, zamrożenie źródeł, certyfikat strukturalny i jawne ograniczenia. Brak takiego materiału lub bramka inna niż PASS oznacza, że danej wersji nie wolno przedstawiać jako dopuszczonego wydania.
-
-## Stan wydania i dokumentacja
-
-**Aktualna wersja kodu: 0.1.2.** [PR #1](https://github.com/DonkeyJJLove/ai-observability-cyclometer/pull/1) został scalony do `main`. [Weryfikacja po scaleniu](validation/evidence/maintenance-0.1.2/README.md) potwierdza 4/4 warianty końcowego CI i sprawdzoną instalację na MOON. [Stan po publikacji](validation/evidence/POST_PUBLICATION_STATUS.md) zachowuje historię wykrycia i naprawienia problemu na Windows.
-
-Historyczne 17/17 bramek i 21,23% redukcji tokenów dotyczą zamrożenia wersji 0.1.1 przy commicie `b16acd67ff8fd13b455e5afb45b28d9acf9f9946`; nowa kwalifikacja modelowa ma status **NOT_RUN**. [Pełny opis mechanizmów z diagramami](validation/evidence/Mechanizmy_obserwacji_i_powstawanie_przewagi.md) wyjaśnia powstawanie przewagi.
-
-## Nowe badanie: przewaga operacyjna i adaptacja
-
-[Metaprompt wykonawczy](docs/METAPROMPT_BADAN_ADAPTACYJNYCH.md), [model pojedynku operacyjnego](docs/OPERACYJNY_POJEDYNEK.md) i [metody ewolucji metastruktury](docs/EWOLUCJA_METASTRUKTURY.md) wyznaczają następny etap. Pytanie dotyczy całej drogi od obserwacji do poprawnej reakcji przed skutkiem, z osobnym pomiarem wkładu informacji, cyklometru i adaptacji.
-
-[Laboratorium inżynierskie](labs/adaptive_observability/README.md) obejmuje kontrolowany proces, rzeczywisty transport HTTP, kontenery, niezależną ocenę skutków oraz próby obecnej percepcji. **Nie jest jeszcze wykonaniem pełnego pojedynku modeli ani dowodem trwałej adaptacji.** Reguły blokowania w tym laboratorium należą do stanowiska testowego; nie włączają automatycznej prewencji do aplikacji 0.1.2. [Raport](validation/evidence/adaptive-lab/README.md) rozdziela wyniki wykonane od zaprojektowanych.
-
-[Kolejny etap implementacji](docs/PAMIEC_I_TERMIN_REAKCJI.md) dodaje trwałą pamięć motywów, samowystarczalne kodowanie struktur i wartości, checkpointy 0/8/32/128 oraz rzeczywisty wyścig reakcji z terminem wykonania syntetycznej operacji. Niezależny weryfikator odtwarza dane i prognozy z zapisanych śladów. Kod rozdziela poprawę prognozowania od oszczędności kosztu i od terminowej ochrony; samo istnienie pamięci nie spełnia bramki przewagi operacyjnej.
+Materiał uzasadniający dopuszczenie danej wersji musi znajdować się w [validation/evidence](validation/evidence/): wynik natywny, zamrożenie źródeł, certyfikat strukturalny i jawne ograniczenia. Brak takiego materiału lub bramka inna niż PASS oznacza, że danej wersji nie wolno przedstawiać jako dopuszczonego wydania.
 
 ## Praktyczne zastosowania
 
-**Nadzór nad własnymi agentami AI.** Zarejestruj producenta logów związanego z konkretnym komponentem agenta. Podpisane zdarzenia jego rzeczywistych wywołań łączą się z obserwacjami lokalnego proxy. Operator otrzymuje potwierdzone pochodzenie zarejestrowanego producenta, listę śladów i powiązane wyniki. Sam napis „AI” w logu nigdy nie wystarcza do potwierdzenia pochodzenia.
-
-**Odtwarzanie rozproszonego przebiegu działania.** Ten sam agent może korzystać z kilku komponentów i backendów. Markery load balancera wiążą przyjęty ruch z wybraną trasą; `trace_id`, `parent_id` i sesja pozwalają zestawić decyzję, wykonanie oraz odpowiedź. Brak rodzica, niespójny marker albo zmiana deklarowanego komponentu zostają wskazane wraz z identyfikatorami dowodów.
+**Nadzór nad własnymi agentami AI i ich śladami.** Zarejestrowany producent wiąże podpisane zdarzenia z konkretnym komponentem. Obserwacje proxy i deklarowane zależności pozwalają zestawiać przejścia między usługami. Brak rodzica, niespójny marker albo zmiana deklarowanego komponentu zostają wskazane wraz z identyfikatorami dowodów. Sam napis „AI” w logu nigdy nie wystarcza do potwierdzenia pochodzenia.
 
 **Oszczędzanie uwagi i kontekstu modelu.** Predyktor relacji rozpoznaje dokładne, wcześniej przewidziane powtórzenie. Kontrola nowości sprawdza aktualny rekord, zanim powtarzalny szczegół może zniknąć z kontekstu LLM. Oryginał przyjętego, znormalizowanego zdarzenia pozostaje w magazynie, a kontrola pochodzenia i relacji obejmuje wszystkie pozyskane rekordy. Zmienione dane, nieznane podpisy, anomalie i potrzebne cytowania pozostają widoczne. Przy braku potwierdzonej oszczędności wybierany jest pełny kontekst.
 
