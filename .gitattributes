@@ -1,2 +1,4 @@
 validation/evidence/adaptive-lab/docker-*/** linguist-generated=true
 validation/evidence/adaptive-lab/development/*/*.json* linguist-generated=true
+
+ai_observatory/*.py text eol=lf

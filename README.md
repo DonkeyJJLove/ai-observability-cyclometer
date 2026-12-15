@@ -4,6 +4,8 @@
 
 Autor: **Sebastian Wieremiejczyk / DonkeyJJLove**. Python 3.11+, Windows i Linux, bez zewnętrznych zależności wykonawczych. Bielik działa przez lokalny interfejs zgodny z `/v1/chat/completions`. System obejmuje CLI, uwierzytelnione API, panel operatora, odczyt dopisywanych plików i lokalny load balancer z markerami.
 
+[Cyklometr relacyjny i próba w Arenie](docs/CYKLOMETR_RELACYJNY.md) opisuje sposób łączenia deklaracji z pomiarem, ponowne użycie pokwitowania oraz testy zmian wartości i pochodzenia danych.
+
 ## Cel i pytania operacyjne
 
 Projekt tworzy lokalnemu analitykowi AI lepsze warunki rozpoznawania procesów: wiąże obserwacje z ich producentami, komponentami i śladami, zachowuje podstawę ustaleń oraz udostępnia kontrolowane odczyty uzupełniające. Operator może dzięki temu sprawdzić:
