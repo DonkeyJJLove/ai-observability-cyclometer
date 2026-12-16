@@ -27,6 +27,8 @@ Słabszy obliczeniowo analityk może wykorzystać identyfikatory rzeczywistych p
 
 **[0n](https://github.com/DonkeyJJLove/0n)** służy do modelowania metaprzestrzeni, relacji i wariantów reprezentacji. Wspólna metoda pozwala przechodzić od takiego modelu do pytań, par nierozróżnialnych i planu pomiarów. Relacja modelowa wymaga odrębnego potwierdzenia w obserwowanym środowisku.
 
+**Jak odróżnić zgodę modeli od niezależności źródeł?** W [studium MOON ŁOŚ 16.0.3 DEV](https://github.com/DonkeyJJLove/writeups/blob/6aa64144911dbd9f4137e67bf0a5edaaf8ccc875/badania/predictive-observability/MOON-LOS-16.0.3-DEV.md) dwa modele otrzymują ten sam zestaw dowodów. Jeżeli oba przywołają nieistniejący pomiar, odrzuć oba uzasadnienia. Gdy wskażą ten sam poprawny odczyt, zapisz dwie opinie i jedno źródło. Porównując wyjaśnienia, sprawdź też, czy dotyczą tego samego pytania i tej samej chwili. To propozycja kontroli pochodzenia dowodów. Użyteczność podpowiedzi wymaga osobnego badania w każdym projekcie.
+
 ## Mapa metawarstw i obecny zakres produktu
 
 Oznaczenia M0–M6 odnoszą się do wspólnej metody. Poniższa mapa pokazuje mechanizmy aplikacji 0.1.2 i granice ich interpretacji. Osobne mechanizmy laboratoryjne opisano w sekcji badań.
