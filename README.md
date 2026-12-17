@@ -152,3 +152,7 @@ Pełna próba natywna ma osobny, prywatny katalog i rzeczywiście wywołuje dwa 
 To lokalne narzędzie obserwacji i wspomagania decyzji operatora. Nie wykonuje automatycznych blokad, poleceń powłoki ani działań zaproponowanych w logu. Granica instrumentacji, zaufanie do kluczy i kompletność pozyskanych danych wyznaczają granicę rozstrzygnięcia. Ogromny strumień wymaga rozdzielenia na okna i źródła oraz własnej polityki retencji; ta wersja nie obiecuje nieograniczonej skali ani zgodności dowolnego parsera z dowolnym formatem.
 
 Licencja jest dostępna w [LICENSE](LICENSE). Publiczna dostępność kodu nie oznacza licencji open source. Zakres własnych prób i warunki wdrożeń innych podmiotów określa tekst licencji.
+
+## Najnowszy wynik i granice
+
+R20 kwalifikuje ograniczoną oszczędność kosztu planowania w syntetycznych rodzinach, nie wykrywanie ukrytej AI. R20F uzyskał 46,87% mniej CPU niż silny grupowany planista przy identycznych śladach i decyzjach. W osobnym teście Collector Contrib v0.167.0 oszczędność analizy planowania wyniosła 30,65%, ale całego przebiegu tylko 3,15% CPU i 2,97% czasu ściennego. Test był izolowany; wynik nie jest jeszcze kwalifikacją aplikacji ani przewagą całego systemu. Kryteria obserwowalności czytelnej dla człowieka są hipotezą badawczą i wymagają osobnego pomiaru. [Raport R20 i kierunek kontroli człowieka](https://github.com/DonkeyJJLove/writeups/blob/master/badania/predictive-observability/R20-wyniki-i-koncepcja-kontroli-czlowieka.md).
